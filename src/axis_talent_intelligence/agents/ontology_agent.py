@@ -1,71 +1,285 @@
+"""
+ontology_agent.py  (PSF-AAI edition)
+====================================
+Translates academic course titles into the *closed* PSF-AAI functional
+competency vocabulary. This is the bridge between how a university labels a
+course and how the framework labels the underlying competency.
+
+What changed and why
+--------------------
+The previous version returned free-text skill strings from either an
+unconstrained LLM call or a 5-branch keyword ladder. That produced three bugs:
+
+  1. Substring collisions ("go" matched "corporate goVernance", "triGOnometry").
+  2. First-match-wins `elif` (a "Database Programming" course got Python credit
+     but never SQL credit).
+  3. A "General Analysis" sinkhole — any unmatched course became a phantom skill
+     that no role requires, silently dragging readiness scores down.
+
+Worst of all, the LLM path and the fallback path emitted *different*
+vocabularies, so a candidate's score depended on whether the API quota was alive.
+
+This version fixes all of that by mapping into ONE vocabulary — the 78 PSF
+functional competencies loaded by psf_repository. Both paths return only
+canonical competency names. An unmapped course returns [] (invisible to
+scoring) instead of a poisoning placeholder.
+
+Public interface is unchanged: `map_course_to_skills(course_name) -> List[str]`,
+so app.py needs no edits.
+"""
+from __future__ import annotations
+
+import re
 from typing import Dict, List
-import os
 from pydantic import BaseModel, Field
 
 try:
-    from google import genai
-    HAS_GENAI = True
-except ImportError:
-    HAS_GENAI = False
+    from .llm_chain import generate_structured, detect_providers
+except ImportError:  # pragma: no cover
+    from agents.llm_chain import generate_structured, detect_providers
+
+try:
+    from .psf_repository import get_repository
+except ImportError:  # pragma: no cover
+    from agents.psf_repository import get_repository
+
 
 class CourseMapping(BaseModel):
-    mapped_skills: List[str] = Field(..., description="List of corporate standard skills this course maps to.")
+    # NOTE: the LLM is instructed to choose ONLY from the supplied competency
+    # list. We still validate every returned name against the repository below,
+    # so anything invented off-list is dropped rather than trusted.
+    mapped_competencies: List[str] = Field(
+        default_factory=list,
+        description="PSF functional competencies this course maps to, chosen ONLY from the provided list.",
+    )
+
+
+class _CourseMap(BaseModel):
+    course: str = Field(..., description="The course name.")
+    competencies: List[str] = Field(default_factory=list, description="0-3 PSF competencies.")
+
+
+class BatchCourseMapping(BaseModel):
+    mappings: List[_CourseMap] = Field(default_factory=list)
+
+
+# Deterministic fallback: keyword -> canonical PSF competency name.
+# Keys are matched on WORD BOUNDARIES (see _tokens) so short tokens like "go"
+# or "ai" can never match inside another word. A course may match several
+# entries — we accumulate, we do not stop at the first.
+_KEYWORD_TO_COMPETENCY: Dict[str, List[str]] = {
+    # data / analytics
+    "analytics": ["Data Analytics"],
+    "analysis": ["Data Analytics", "Business Needs Analysis"],
+    "statistics": ["Data Analytics", "Computational Modeling"],
+    "statistical": ["Data Analytics", "Computational Modeling"],
+    "visualization": ["Data Visualization and Storytelling"],
+    "visualisation": ["Data Visualization and Storytelling"],
+    "dashboard": ["Data Visualization and Storytelling", "Data Analytics"],
+    "reporting": ["Data Visualization and Storytelling"],
+    # data engineering / db
+    "database": ["Data Engineering", "Data Analytics"],
+    "databases": ["Data Engineering", "Data Analytics"],
+    "dbms": ["Data Engineering"],
+    "sql": ["Data Engineering", "Data Analytics"],
+    "etl": ["Data Engineering"],
+    "pipeline": ["Data Engineering"],
+    "pipelines": ["Data Engineering"],
+    "warehouse": ["Data Engineering"],
+    "warehousing": ["Data Engineering"],
+    "spark": ["Data Engineering"],
+    "hadoop": ["Data Engineering"],
+    "big": ["Data Engineering"],          # "big data"
+    # software / programming
+    "programming": ["Applications Development", "Applications Integration"],
+    "coding": ["Applications Development"],
+    "software": ["Applications Development", "Software Testing"],
+    "python": ["Applications Development", "Data Analytics"],
+    "java": ["Applications Development"],
+    "development": ["Applications Development"],
+    "web": ["Applications Development"],
+    "mobile": ["Applications Development"],
+    "object": ["Applications Development"],   # "object-oriented"
+    "data structures": ["Applications Development"],
+    "algorithms": ["Applications Development", "Computational Modeling"],
+    # ai / ml
+    "machine": ["Computational Modeling", "Self-Learning Systems"],
+    "learning": ["Self-Learning Systems"],
+    "deep": ["Self-Learning Systems"],
+    "neural": ["Self-Learning Systems"],
+    "artificial": ["Artificial Intelligence Ethics and Governance", "Self-Learning Systems"],
+    "intelligence": ["Artificial Intelligence Ethics and Governance"],
+    # cloud / infra
+    "cloud": ["Cloud Computing"],
+    "aws": ["Cloud Computing"],
+    "azure": ["Cloud Computing"],
+    "devops": ["Cloud Computing"],
+    "network": ["Networking"],
+    "networking": ["Networking"],
+    # security / governance
+    "security": ["Cyber and Data Breach Incident Management"],
+    "cybersecurity": ["Cyber and Data Breach Incident Management"],
+    "cyber": ["Cyber and Data Breach Incident Management"],
+    "governance": ["Data Governance"],
+    "privacy": ["Data Ethics", "Data Governance"],
+    "ethics": ["Data Ethics"],
+    "quality": ["Software Testing", "Data Governance"],
+    "assurance": ["Software Testing"],
+    # testing
+    "testing": ["Software Testing"],
+    # business / management
+    "business": ["Business Needs Analysis", "Business Environment Analysis"],
+    "requirements": ["Business Needs Analysis"],
+    "stakeholder": ["Stakeholder Management"],
+    "project": ["Project Management", "Stakeholder Management"],
+    "management": ["Project Management"],
+    "agile": ["Project Management"],
+    "scrum": ["Project Management"],
+    "finance": ["Business Needs Analysis"],
+    "financial": ["Business Needs Analysis", "Data Analytics"],
+    "economics": ["Business Environment Analysis"],
+    "risk": ["Business Risk Management"],
+    "audit": ["Audit and Compliance"],
+    "compliance": ["Audit and Compliance"],
+    "capstone": ["Applications Development", "Project Management"],
+    "thesis": ["Research", "Data Analytics"],
+    "research": ["Research"],
+    # security / pentesting / devsecops
+    "pentesting": ["Cyber and Data Breach Incident Management"],
+    "pentest": ["Cyber and Data Breach Incident Management"],
+    "penetration": ["Cyber and Data Breach Incident Management"],
+    "exploitation": ["Cyber and Data Breach Incident Management"],
+    "vulnerability": ["Cyber and Data Breach Incident Management"],
+    "hacking": ["Cyber and Data Breach Incident Management"],
+    "oscp": ["Cyber and Data Breach Incident Management"],
+    "ceh": ["Cyber and Data Breach Incident Management"],
+    "iam": ["Cyber and Data Breach Incident Management", "Cloud Computing"],
+    "sast": ["Software Testing", "Cyber and Data Breach Incident Management"],
+    "dast": ["Software Testing", "Cyber and Data Breach Incident Management"],
+    "devsecops": ["Cyber and Data Breach Incident Management", "Applications Integration"],
+    # devops / infra / containers
+    "docker": ["Cloud Computing", "Applications Integration"],
+    "kubernetes": ["Cloud Computing", "Applications Integration"],
+    "k8s": ["Cloud Computing", "Applications Integration"],
+    "container": ["Cloud Computing"],
+    "terraform": ["Cloud Computing"],
+    "ansible": ["Cloud Computing"],
+    "gitlab": ["Applications Integration"],
+    "jenkins": ["Applications Integration"],
+    "ci/cd": ["Applications Integration"],
+    "cicd": ["Applications Integration"],
+    "linux": ["Networking"],
+    "bash": ["Applications Development"],
+    "shell": ["Applications Development"],
+    # web frameworks / apis
+    "django": ["Applications Development"],
+    "flask": ["Applications Development"],
+    "react": ["Applications Development"],
+    "node": ["Applications Development"],
+    "api": ["Applications Integration"],
+    "rest": ["Applications Integration"],
+}
+
+
+def _tokens(text: str) -> set:
+    """Lowercase word tokens; keeps '+'/'#' so 'c++'/'c#' survive."""
+    return set(re.findall(r"[a-z0-9+#]+", str(text).lower()))
+
 
 class OntologyAgent:
-    """
-    Universal Skills Taxonomy builder mapping academic rubrics to corporate frameworks.
-    Provides standardized definitions and mappings between academia and corporate demand.
-    """
-    def __init__(self):
-        self.api_key = os.environ.get("GEMINI_API_KEY")
-        if HAS_GENAI and self.api_key:
-            try:
-                self.client = genai.Client(api_key=self.api_key)
-            except Exception:
-                self.client = None
-        else:
-            self.client = None
+    """Maps academic courses onto the PSF functional-competency vocabulary."""
 
+    def __init__(self) -> None:
+        self.repo = get_repository()
+
+    # ------------------------------------------------------------------ public
     def map_course_to_skills(self, course_name: str) -> List[str]:
-        """
-        Translates a single academic course title/rubric keyword to standard corporate skills.
-        """
-        if self.client:
-            prompt = f"Map the academic course '{course_name}' to standard corporate skills."
+        """Return canonical PSF competency names for a course (possibly empty)."""
+        if not course_name:
+            return []
+
+        # --- LLM path: constrained to the closed vocabulary ---
+        if detect_providers():
             try:
-                response = self.client.models.generate_content(
-                    model='gemini-2.5-flash',
-                    contents=prompt,
-                    config={
-                        'response_mime_type': 'application/json',
-                        'response_schema': CourseMapping,
-                        'temperature': 0.2,
-                    }
+                vocab = ", ".join(sorted(self.repo.functional.keys()))
+                prompt = (
+                    "You map university courses to competencies from the Philippine "
+                    "Skills Framework for Analytics & AI.\n"
+                    f"Course title: '{course_name}'.\n"
+                    "Choose ONLY competencies from this list (return the exact names, "
+                    "1-3 of them, or an empty list if none genuinely apply):\n"
+                    f"{vocab}"
                 )
-                data = CourseMapping.model_validate_json(response.text)
-                return data.mapped_skills
+                data = generate_structured(prompt, CourseMapping, label=f"Ontology[{course_name}]")
+                # validate every returned name against the repository; drop unknowns
+                valid = []
+                for name in data.mapped_competencies:
+                    canon = self.repo.match_functional(name)
+                    if canon and canon not in valid:
+                        valid.append(canon)
+                if valid:
+                    return valid
+                # fall through to deterministic mapping if the model returned nothing usable
+            except Exception:
+                pass  # provider failure already logged by the chain
+
+        # --- Deterministic fallback: word-boundary keyword accumulation ---
+        toks = _tokens(course_name)
+        low = str(course_name).lower()
+        found: List[str] = []
+        for keyword, competencies in _KEYWORD_TO_COMPETENCY.items():
+            hit = keyword in toks if " " not in keyword else keyword in low
+            if not hit:
+                continue
+            for competency in competencies:
+                if self.repo.is_functional(competency) and competency not in found:
+                    found.append(competency)
+        # An unmapped course returns [] on purpose: it should be invisible to
+        # scoring, never a phantom "General Analysis" that poisons readiness.
+        return found
+
+    def map_courses_batch(self, course_names: List[str]) -> Dict[str, List[str]]:
+        """Map MANY courses in ONE LLM call (avoids one request per course, which
+        is slow on big models). Returns {course_name: [competencies]}. Falls back
+        to the per-course deterministic mapper for anything the batch misses."""
+        courses = [c for c in course_names if c]
+        if not courses:
+            return {}
+        result: Dict[str, List[str]] = {}
+        if detect_providers():
+            try:
+                vocab = ", ".join(sorted(self.repo.functional.keys()))
+                listing = "\n".join(f"{i+1}. {c}" for i, c in enumerate(courses))
+                prompt = (
+                    "Map each university course to competencies from the Philippine "
+                    "Skills Framework for Analytics & AI. Choose ONLY from this list "
+                    "(exact names), 0-3 per course:\n" + vocab + "\n\nCourses:\n" + listing +
+                    "\n\nReturn a mappings array; each item has course and competencies."
+                )
+                data = generate_structured(prompt, BatchCourseMapping, label=f"Ontology[{len(courses)} courses]")
+                for m in data.mappings:
+                    valid = []
+                    for nm in m.competencies:
+                        canon = self.repo.match_functional(nm)
+                        if canon and canon not in valid:
+                            valid.append(canon)
+                    if valid:
+                        result[m.course] = valid
             except Exception:
                 pass
-                
-        # Institutional local rule-based fallback mappings optimized for domain matching
-        course_lower = str(course_name).lower()
-        if any(k in course_lower for k in ["python", "programming", "software", "development", "coding", "java", "c++", "c#", "javascript", "typescript", "go", "rust"]):
-            return ["Python", "Software Engineering"]
-        elif any(k in course_lower for k in ["sql", "database", "data modeling", "postgresql", "mysql", "nosql", "mongodb", "dbms"]):
-            return ["SQL", "Data Modeling"]
-        elif any(k in course_lower for k in ["risk", "quantitative", "monte carlo", "finance", "valuing", "derivatives"]):
-            return ["Financial Risk Analysis", "Quantitative Modeling"]
-        elif any(k in course_lower for k in ["agile", "scrum", "project management", "stakeholder", "jira", "kanban"]):
-            return ["Agile Methodologies", "Stakeholder Management", "Jira"]
-        elif any(k in course_lower for k in ["spark", "pipeline", "etl", "data engineering", "kinesis", "streaming"]):
-            return ["Python", "Spark", "Data Pipelines"]
-        return ["General Analysis"]
+        for c in courses:  # deterministic fill-in for anything the batch missed
+            if c not in result:
+                mapped = self.map_course_to_skills(c)
+                if mapped:
+                    result[c] = mapped
+        return result
 
     def get_skill_details(self, skill_name: str) -> Dict[str, str]:
-        """
-        Retrieves description and domain metadata for a mapped corporate skill.
-        """
+        """Description + range-of-application for a mapped PSF competency."""
+        c = self.repo.functional.get(skill_name)
+        if not c:
+            return {"description": "Not a recognised PSF competency.", "domain": "Unknown"}
         return {
-            "description": "General professional skill mapped from academic records.",
-            "domain": "Cross-Functional"
+            "description": c["description"],
+            "domain": c.get("range_of_application", "") or "PSF-AAI Functional Competency",
         }

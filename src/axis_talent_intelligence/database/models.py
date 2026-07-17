@@ -27,7 +27,13 @@ class TalentRoster(Base):
     academic_records = Column(JSON, nullable=False)
     certifications = Column(JSON, nullable=False)
     gaps = Column(JSON, nullable=True)
+    projects = Column(JSON, nullable=True)
+    extracurriculars = Column(JSON, nullable=True)
     pathway_overrides = Column(JSON, nullable=True)
+    # Cached result of the agent pipeline: {"passport": {...}, "pathway": [...]}.
+    # Computed on write (seed/add/reassess/reset) and read back on GET endpoints
+    # so dashboard loads never re-run the AI.
+    passport_json = Column(JSON, nullable=True)
 
 class BUDemand(Base):
     __tablename__ = "bu_demand"

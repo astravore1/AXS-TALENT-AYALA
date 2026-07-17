@@ -1,0 +1,883 @@
+role_id,role,competency,required_level
+ROLE_associate_data_analyst,Associate Data Analyst,Applications Development,3
+ROLE_associate_data_analyst,Associate Data Analyst,Artificial Intelligence Ethics and Governance,2
+ROLE_associate_data_analyst,Associate Data Analyst,Business Needs Analysis,2
+ROLE_associate_data_analyst,Associate Data Analyst,Configuration Tracking,1
+ROLE_associate_data_analyst,Associate Data Analyst,Cyber and Data Breach Incident Management,2
+ROLE_associate_data_analyst,Associate Data Analyst,Data Analytics,2
+ROLE_associate_data_analyst,Associate Data Analyst,Data Engineering,2
+ROLE_associate_data_analyst,Associate Data Analyst,Data Ethics,3
+ROLE_associate_data_analyst,Associate Data Analyst,Data Visualization and Storytelling,3
+ROLE_associate_data_analyst,Associate Data Analyst,Software Testing,2
+ROLE_associate_data_analyst,Associate Data Analyst,Stakeholder Management,2
+ROLE_data_analyst,Data Analyst,Applications Development,3
+ROLE_data_analyst,Data Analyst,Applications Integration,3
+ROLE_data_analyst,Data Analyst,Artificial Intelligence Ethics and Governance,2
+ROLE_data_analyst,Data Analyst,Business Needs Analysis,2
+ROLE_data_analyst,Data Analyst,Configuration Tracking,2
+ROLE_data_analyst,Data Analyst,Cyber and Data Breach Incident Management,2
+ROLE_data_analyst,Data Analyst,Data Analytics,2
+ROLE_data_analyst,Data Analyst,Data Engineering,2
+ROLE_data_analyst,Data Analyst,Data Ethics,3
+ROLE_data_analyst,Data Analyst,Data Visualization and Storytelling,3
+ROLE_data_analyst,Data Analyst,Design Thinking Practice,3
+ROLE_data_analyst,Data Analyst,Software Testing,2
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Applications Development,3
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Artificial Intelligence Ethics and Governance,3
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Business Environment Analysis,2
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Business Needs Analysis,3
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Data Ethics,3
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Data Visualization and Storytelling,4
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Design Thinking Practice,3
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Software Testing,3
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Stakeholder Management,2
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Test Planning,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Artificial Intelligence Ethics and Governance,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Business Environment Analysis,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Business Needs Analysis,4
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Business Negotiation,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Business Performance Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Business Requirements Mapping,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Business Risk Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Change Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Data Ethics,4
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Data Visualization and Storytelling,4
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Design Thinking Practice,4
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Emerging Technology Synthesis,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Learning and Development,4
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Manpower Planning,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Networking,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Partnership Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,People and Performance Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Problem Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Process Improvement and Optimization,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Project Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Software Testing,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Stakeholder Management,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Systems Thinking,3
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Test Planning,3
+ROLE_business_analytics_manager,Business Analytics Manager,Artificial Intelligence Ethics and Governance,3
+ROLE_business_analytics_manager,Business Analytics Manager,Budgeting,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Agility,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Continuity,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Environment Analysis,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Innovation,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Needs Analysis,5
+ROLE_business_analytics_manager,Business Analytics Manager,Business Negotiation,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Performance Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Process Re-Engineering,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Requirements Mapping,4
+ROLE_business_analytics_manager,Business Analytics Manager,Business Risk Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,Change Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,Data Analytics,4
+ROLE_business_analytics_manager,Business Analytics Manager,Data Ethics,4
+ROLE_business_analytics_manager,Business Analytics Manager,Data Visualization and Storytelling,5
+ROLE_business_analytics_manager,Business Analytics Manager,Design Thinking Practice,4
+ROLE_business_analytics_manager,Business Analytics Manager,Emerging Technology Synthesis,4
+ROLE_business_analytics_manager,Business Analytics Manager,Enterprise Architecture,4
+ROLE_business_analytics_manager,Business Analytics Manager,Learning and Development,5
+ROLE_business_analytics_manager,Business Analytics Manager,Manpower Planning,4
+ROLE_business_analytics_manager,Business Analytics Manager,Networking,4
+ROLE_business_analytics_manager,Business Analytics Manager,Organizational Analysis,4
+ROLE_business_analytics_manager,Business Analytics Manager,Organizational Design,4
+ROLE_business_analytics_manager,Business Analytics Manager,Partnership Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,People and Performance Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,Problem Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,Process Improvement and Optimization,4
+ROLE_business_analytics_manager,Business Analytics Manager,Project Feasibility Assessment,4
+ROLE_business_analytics_manager,Business Analytics Manager,Project Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,Software Testing,4
+ROLE_business_analytics_manager,Business Analytics Manager,Solution Architecture,4
+ROLE_business_analytics_manager,Business Analytics Manager,Stakeholder Management,4
+ROLE_business_analytics_manager,Business Analytics Manager,Strategy Implementation,3
+ROLE_business_analytics_manager,Business Analytics Manager,Strategy Planning,4
+ROLE_business_analytics_manager,Business Analytics Manager,Systems Thinking,4
+ROLE_business_analytics_manager,Business Analytics Manager,Test Planning,4
+ROLE_business_analytics_director,Business Analytics Director,Artificial Intelligence Ethics and Governance,3
+ROLE_business_analytics_director,Business Analytics Director,Budgeting,5
+ROLE_business_analytics_director,Business Analytics Director,Business Agility,5
+ROLE_business_analytics_director,Business Analytics Director,Business Continuity,5
+ROLE_business_analytics_director,Business Analytics Director,Business Environment Analysis,5
+ROLE_business_analytics_director,Business Analytics Director,Business Innovation,5
+ROLE_business_analytics_director,Business Analytics Director,Business Needs Analysis,5
+ROLE_business_analytics_director,Business Analytics Director,Business Negotiation,5
+ROLE_business_analytics_director,Business Analytics Director,Business Performance Management,5
+ROLE_business_analytics_director,Business Analytics Director,Business Process Re-Engineering,5
+ROLE_business_analytics_director,Business Analytics Director,Business Requirements Mapping,5
+ROLE_business_analytics_director,Business Analytics Director,Business Risk Management,5
+ROLE_business_analytics_director,Business Analytics Director,Change Management,5
+ROLE_business_analytics_director,Business Analytics Director,Data Analytics,5
+ROLE_business_analytics_director,Business Analytics Director,Data Ethics,4
+ROLE_business_analytics_director,Business Analytics Director,Data Visualization and Storytelling,5
+ROLE_business_analytics_director,Business Analytics Director,Design Thinking Practice,5
+ROLE_business_analytics_director,Business Analytics Director,Emerging Technology Synthesis,5
+ROLE_business_analytics_director,Business Analytics Director,Enterprise Architecture,5
+ROLE_business_analytics_director,Business Analytics Director,Learning and Development,6
+ROLE_business_analytics_director,Business Analytics Director,Manpower Planning,5
+ROLE_business_analytics_director,Business Analytics Director,Networking,5
+ROLE_business_analytics_director,Business Analytics Director,Organizational Analysis,5
+ROLE_business_analytics_director,Business Analytics Director,Organizational Design,5
+ROLE_business_analytics_director,Business Analytics Director,Partnership Management,5
+ROLE_business_analytics_director,Business Analytics Director,People and Performance Management,5
+ROLE_business_analytics_director,Business Analytics Director,Problem Management,5
+ROLE_business_analytics_director,Business Analytics Director,Process Improvement and Optimization,5
+ROLE_business_analytics_director,Business Analytics Director,Project Feasibility Assessment,5
+ROLE_business_analytics_director,Business Analytics Director,Project Management,5
+ROLE_business_analytics_director,Business Analytics Director,Software Testing,4
+ROLE_business_analytics_director,Business Analytics Director,Solution Architecture,5
+ROLE_business_analytics_director,Business Analytics Director,Stakeholder Management,5
+ROLE_business_analytics_director,Business Analytics Director,Strategy Implementation,4
+ROLE_business_analytics_director,Business Analytics Director,Strategy Planning,5
+ROLE_business_analytics_director,Business Analytics Director,Systems Thinking,4
+ROLE_business_analytics_director,Business Analytics Director,Test Planning,4
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Artificial Intelligence Ethics and Governance,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Budgeting,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Business Agility,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Business Continuity,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Business Innovation,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Business Negotiation,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Business Performance Management,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Business Risk Management,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Change Management,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Data Ethics,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Design Thinking Practice,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Emerging Technology Synthesis,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Enterprise Architecture,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,IT Strategy,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Infrastructure Strategy,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Organizational Analysis,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Organizational Design,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Partnership Management,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Performance Management,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Project Management,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Quality Standards,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Solution Architecture,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Strategy Planning,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Sustainability Management,6
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Systems Thinking,5
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Technical Sales Support,5
+ROLE_data_quality_specialist,Data Quality Specialist,Artificial Intelligence Ethics and Governance,3
+ROLE_data_quality_specialist,Data Quality Specialist,Audit and Compliance,3
+ROLE_data_quality_specialist,Data Quality Specialist,Business Risk Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Change Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Cyber and Data Breach Incident Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Data Ethics,3
+ROLE_data_quality_specialist,Data Quality Specialist,Data Protection Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Data Sharing,3
+ROLE_data_quality_specialist,Data Quality Specialist,Design Thinking Practice,4
+ROLE_data_quality_specialist,Data Quality Specialist,Learning and Development,4
+ROLE_data_quality_specialist,Data Quality Specialist,Manpower Planning,3
+ROLE_data_quality_specialist,Data Quality Specialist,People and Performance Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Problem Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Project Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Stakeholder Management,3
+ROLE_data_quality_specialist,Data Quality Specialist,Systems Thinking,3
+ROLE_data_governance_manager,Data Governance Manager,Artificial Intelligence Ethics and Governance,4
+ROLE_data_governance_manager,Data Governance Manager,Audit and Compliance,4
+ROLE_data_governance_manager,Data Governance Manager,Business Agility,4
+ROLE_data_governance_manager,Data Governance Manager,Business Continuity,4
+ROLE_data_governance_manager,Data Governance Manager,Business Negotiation,4
+ROLE_data_governance_manager,Data Governance Manager,Business Performance Management,4
+ROLE_data_governance_manager,Data Governance Manager,Business Risk Management,4
+ROLE_data_governance_manager,Data Governance Manager,Change Management,4
+ROLE_data_governance_manager,Data Governance Manager,Crisis Management,3
+ROLE_data_governance_manager,Data Governance Manager,Cyber Risk Management,4
+ROLE_data_governance_manager,Data Governance Manager,Cyber and Data Breach Incident Management,4
+ROLE_data_governance_manager,Data Governance Manager,Data Ethics,4
+ROLE_data_governance_manager,Data Governance Manager,Data Governance,4
+ROLE_data_governance_manager,Data Governance Manager,Data Protection Management,4
+ROLE_data_governance_manager,Data Governance Manager,Data Sharing,4
+ROLE_data_governance_manager,Data Governance Manager,Data Strategy,4
+ROLE_data_governance_manager,Data Governance Manager,Design Thinking Practice,4
+ROLE_data_governance_manager,Data Governance Manager,Disaster Recovery Management,4
+ROLE_data_governance_manager,Data Governance Manager,IT Standards,4
+ROLE_data_governance_manager,Data Governance Manager,Learning and Development,5
+ROLE_data_governance_manager,Data Governance Manager,Manpower Planning,4
+ROLE_data_governance_manager,Data Governance Manager,People and Performance Management,4
+ROLE_data_governance_manager,Data Governance Manager,Problem Management,4
+ROLE_data_governance_manager,Data Governance Manager,Project Management,4
+ROLE_data_governance_manager,Data Governance Manager,Stakeholder Management,4
+ROLE_data_governance_manager,Data Governance Manager,Strategy Implementation,3
+ROLE_data_governance_manager,Data Governance Manager,Strategy Planning,4
+ROLE_data_governance_manager,Data Governance Manager,Systems Thinking,4
+ROLE_data_governance_officer,Data Governance Officer,Artificial Intelligence Ethics and Governance,5
+ROLE_data_governance_officer,Data Governance Officer,Audit and Compliance,5
+ROLE_data_governance_officer,Data Governance Officer,Budgeting,5
+ROLE_data_governance_officer,Data Governance Officer,Business Agility,5
+ROLE_data_governance_officer,Data Governance Officer,Business Continuity,5
+ROLE_data_governance_officer,Data Governance Officer,Business Performance Management,5
+ROLE_data_governance_officer,Data Governance Officer,Business Risk Management,5
+ROLE_data_governance_officer,Data Governance Officer,Change Management,5
+ROLE_data_governance_officer,Data Governance Officer,Crisis Management,4
+ROLE_data_governance_officer,Data Governance Officer,Cyber Risk Management,5
+ROLE_data_governance_officer,Data Governance Officer,Cyber and Data Breach Incident Management,5
+ROLE_data_governance_officer,Data Governance Officer,Data Ethics,5
+ROLE_data_governance_officer,Data Governance Officer,Data Governance,5
+ROLE_data_governance_officer,Data Governance Officer,Data Protection Management,5
+ROLE_data_governance_officer,Data Governance Officer,Data Sharing,5
+ROLE_data_governance_officer,Data Governance Officer,Data Strategy,5
+ROLE_data_governance_officer,Data Governance Officer,Design Thinking Practice,5
+ROLE_data_governance_officer,Data Governance Officer,Disaster Recovery Management,5
+ROLE_data_governance_officer,Data Governance Officer,IT Standards,5
+ROLE_data_governance_officer,Data Governance Officer,Learning and Development,6
+ROLE_data_governance_officer,Data Governance Officer,Manpower Planning,5
+ROLE_data_governance_officer,Data Governance Officer,Organizational Analysis,5
+ROLE_data_governance_officer,Data Governance Officer,People and Performance Management,5
+ROLE_data_governance_officer,Data Governance Officer,Problem Management,5
+ROLE_data_governance_officer,Data Governance Officer,Project Management,5
+ROLE_data_governance_officer,Data Governance Officer,Research,5
+ROLE_data_governance_officer,Data Governance Officer,Stakeholder Management,5
+ROLE_data_governance_officer,Data Governance Officer,Strategy Implementation,4
+ROLE_data_governance_officer,Data Governance Officer,Strategy Planning,5
+ROLE_data_governance_officer,Data Governance Officer,Systems Thinking,4
+ROLE_chief_data_officer,Chief Data Officer,Artificial Intelligence Ethics and Governance,6
+ROLE_chief_data_officer,Chief Data Officer,Budgeting,6
+ROLE_chief_data_officer,Chief Data Officer,Business Agility,6
+ROLE_chief_data_officer,Chief Data Officer,Business Continuity,6
+ROLE_chief_data_officer,Chief Data Officer,Business Risk Management,6
+ROLE_chief_data_officer,Chief Data Officer,Change Management,6
+ROLE_chief_data_officer,Chief Data Officer,Crisis Management,5
+ROLE_chief_data_officer,Chief Data Officer,Cyber Risk Management,6
+ROLE_chief_data_officer,Chief Data Officer,Cyber and Data Breach Incident Management,6
+ROLE_chief_data_officer,Chief Data Officer,Data Ethics,6
+ROLE_chief_data_officer,Chief Data Officer,Data Governance,6
+ROLE_chief_data_officer,Chief Data Officer,Data Protection Management,5
+ROLE_chief_data_officer,Chief Data Officer,Data Sharing,5
+ROLE_chief_data_officer,Chief Data Officer,Data Strategy,6
+ROLE_chief_data_officer,Chief Data Officer,Design Thinking Practice,6
+ROLE_chief_data_officer,Chief Data Officer,Disaster Recovery Management,6
+ROLE_chief_data_officer,Chief Data Officer,Enterprise Architecture,6
+ROLE_chief_data_officer,Chief Data Officer,IT Governance,6
+ROLE_chief_data_officer,Chief Data Officer,IT Standards,6
+ROLE_chief_data_officer,Chief Data Officer,IT Strategy,6
+ROLE_chief_data_officer,Chief Data Officer,Infrastructure Strategy,6
+ROLE_chief_data_officer,Chief Data Officer,Organizational Analysis,6
+ROLE_chief_data_officer,Chief Data Officer,Organizational Design,6
+ROLE_chief_data_officer,Chief Data Officer,Partnership Management,6
+ROLE_chief_data_officer,Chief Data Officer,Performance Management,6
+ROLE_chief_data_officer,Chief Data Officer,Project Management,6
+ROLE_chief_data_officer,Chief Data Officer,Quality Standards,6
+ROLE_chief_data_officer,Chief Data Officer,Research,5
+ROLE_chief_data_officer,Chief Data Officer,Stakeholder Management,6
+ROLE_chief_data_officer,Chief Data Officer,Strategy Planning,6
+ROLE_chief_data_officer,Chief Data Officer,Sustainability Management,6
+ROLE_chief_data_officer,Chief Data Officer,Systems Thinking,5
+ROLE_associate_data_engineer,Associate Data Engineer,Applications Development,3
+ROLE_associate_data_engineer,Associate Data Engineer,Applications Integration,3
+ROLE_associate_data_engineer,Associate Data Engineer,Artificial Intelligence Ethics and Governance,2
+ROLE_associate_data_engineer,Associate Data Engineer,Business Needs Analysis,2
+ROLE_associate_data_engineer,Associate Data Engineer,Cloud Computing,3
+ROLE_associate_data_engineer,Associate Data Engineer,Configuration Tracking,2
+ROLE_associate_data_engineer,Associate Data Engineer,Continuous Integration and Continuous,3
+ROLE_associate_data_engineer,Associate Data Engineer,Cyber and Data Breach Incident Management,2
+ROLE_associate_data_engineer,Associate Data Engineer,Data Design,3
+ROLE_associate_data_engineer,Associate Data Engineer,Data Engineering,2
+ROLE_associate_data_engineer,Associate Data Engineer,Data Ethics,3
+ROLE_associate_data_engineer,Associate Data Engineer,Data Migration,3
+ROLE_associate_data_engineer,Associate Data Engineer,Data Visualization and Storytelling,3
+ROLE_associate_data_engineer,Associate Data Engineer,Database Administration,2
+ROLE_associate_data_engineer,Associate Data Engineer,Design Thinking Practice,3
+ROLE_associate_data_engineer,Associate Data Engineer,Software Configuration,2
+ROLE_associate_data_engineer,Associate Data Engineer,Software Testing,2
+ROLE_associate_data_engineer,Associate Data Engineer,Stakeholder Management,2
+ROLE_associate_data_engineer,Associate Data Engineer,System Integration,2
+ROLE_associate_data_engineer,Associate Data Engineer,Test Planning,2
+ROLE_data_engineer,Data Engineer,Agile Software Development,3
+ROLE_data_engineer,Data Engineer,Applications Development,3
+ROLE_data_engineer,Data Engineer,Applications Integration,3
+ROLE_data_engineer,Data Engineer,Artificial Intelligence Ethics and Governance,3
+ROLE_data_engineer,Data Engineer,Business Needs Analysis,3
+ROLE_data_engineer,Data Engineer,Change Management,3
+ROLE_data_engineer,Data Engineer,Cloud Computing,3
+ROLE_data_engineer,Data Engineer,Configuration Tracking,2
+ROLE_data_engineer,Data Engineer,Continuous Integration and Continuous,3
+ROLE_data_engineer,Data Engineer,Cyber and Data Breach Incident Management,2
+ROLE_data_engineer,Data Engineer,Data Design,3
+ROLE_data_engineer,Data Engineer,Data Engineering,3
+ROLE_data_engineer,Data Engineer,Data Ethics,3
+ROLE_data_engineer,Data Engineer,Data Migration,3
+ROLE_data_engineer,Data Engineer,Data Visualization and Storytelling,3
+ROLE_data_engineer,Data Engineer,Database Administration,3
+ROLE_data_engineer,Data Engineer,Design Thinking Practice,3
+ROLE_data_engineer,Data Engineer,Security Architecture,3
+ROLE_data_engineer,Data Engineer,Software Configuration,2
+ROLE_data_engineer,Data Engineer,Software Design,3
+ROLE_data_engineer,Data Engineer,Software Testing,3
+ROLE_data_engineer,Data Engineer,Stakeholder Management,2
+ROLE_data_engineer,Data Engineer,System Integration,3
+ROLE_data_engineer,Data Engineer,Test Planning,3
+ROLE_senior_data_engineer,Senior Data Engineer,Agile Software Development,3
+ROLE_senior_data_engineer,Senior Data Engineer,Applications Development,4
+ROLE_senior_data_engineer,Senior Data Engineer,Applications Integration,4
+ROLE_senior_data_engineer,Senior Data Engineer,Artificial Intelligence Ethics and Governance,3
+ROLE_senior_data_engineer,Senior Data Engineer,Business Needs Analysis,4
+ROLE_senior_data_engineer,Senior Data Engineer,Change Management,3
+ROLE_senior_data_engineer,Senior Data Engineer,Cloud Computing,4
+ROLE_senior_data_engineer,Senior Data Engineer,Configuration Tracking,3
+ROLE_senior_data_engineer,Senior Data Engineer,Continuous Integration and Continuous,4
+ROLE_senior_data_engineer,Senior Data Engineer,Cyber and Data Breach Incident Management,3
+ROLE_senior_data_engineer,Senior Data Engineer,Data Design,4
+ROLE_senior_data_engineer,Senior Data Engineer,Data Engineering,4
+ROLE_senior_data_engineer,Senior Data Engineer,Data Ethics,4
+ROLE_senior_data_engineer,Senior Data Engineer,Data Migration,4
+ROLE_senior_data_engineer,Senior Data Engineer,Data Visualization and Storytelling,3
+ROLE_senior_data_engineer,Senior Data Engineer,Database Administration,3
+ROLE_senior_data_engineer,Senior Data Engineer,Design Thinking Practice,4
+ROLE_senior_data_engineer,Senior Data Engineer,Emerging Technology Synthesis,3
+ROLE_senior_data_engineer,Senior Data Engineer,Learning and Development,4
+ROLE_senior_data_engineer,Senior Data Engineer,Manpower Planning,3
+ROLE_senior_data_engineer,Senior Data Engineer,People and Performance Management,3
+ROLE_senior_data_engineer,Senior Data Engineer,Problem Management,3
+ROLE_senior_data_engineer,Senior Data Engineer,Project Management,3
+ROLE_senior_data_engineer,Senior Data Engineer,Security Architecture,3
+ROLE_senior_data_engineer,Senior Data Engineer,Software Configuration,3
+ROLE_senior_data_engineer,Senior Data Engineer,Software Design,4
+ROLE_senior_data_engineer,Senior Data Engineer,Software Testing,3
+ROLE_senior_data_engineer,Senior Data Engineer,Stakeholder Management,3
+ROLE_senior_data_engineer,Senior Data Engineer,System Integration,4
+ROLE_senior_data_engineer,Senior Data Engineer,Systems Thinking,3
+ROLE_senior_data_engineer,Senior Data Engineer,Test Planning,3
+ROLE_data_architect,Data Architect,Agile Software Development,4
+ROLE_data_architect,Data Architect,Applications Development,5
+ROLE_data_architect,Data Architect,Applications Integration,5
+ROLE_data_architect,Data Architect,Artificial Intelligence Ethics and Governance,3
+ROLE_data_architect,Data Architect,Business Agility,4
+ROLE_data_architect,Data Architect,Business Continuity,4
+ROLE_data_architect,Data Architect,Business Innovation,4
+ROLE_data_architect,Data Architect,Business Needs Analysis,5
+ROLE_data_architect,Data Architect,Change Management,4
+ROLE_data_architect,Data Architect,Cloud Computing,4
+ROLE_data_architect,Data Architect,Configuration Tracking,4
+ROLE_data_architect,Data Architect,Continuous Integration and Continuous,4
+ROLE_data_architect,Data Architect,Data Design,5
+ROLE_data_architect,Data Architect,Data Engineering,5
+ROLE_data_architect,Data Architect,Data Ethics,4
+ROLE_data_architect,Data Architect,Data Migration,4
+ROLE_data_architect,Data Architect,Database Administration,4
+ROLE_data_architect,Data Architect,Design Thinking Practice,4
+ROLE_data_architect,Data Architect,Disaster Recovery Management,4
+ROLE_data_architect,Data Architect,Emerging Technology Synthesis,4
+ROLE_data_architect,Data Architect,Learning and Development,5
+ROLE_data_architect,Data Architect,Manpower Planning,4
+ROLE_data_architect,Data Architect,People and Performance Management,4
+ROLE_data_architect,Data Architect,Portfolio Management,4
+ROLE_data_architect,Data Architect,Problem Management,4
+ROLE_data_architect,Data Architect,Project Management,4
+ROLE_data_architect,Data Architect,Security Architecture,4
+ROLE_data_architect,Data Architect,Software Configuration,4
+ROLE_data_architect,Data Architect,Software Design,5
+ROLE_data_architect,Data Architect,Software Testing,4
+ROLE_data_architect,Data Architect,Solution Architecture,4
+ROLE_data_architect,Data Architect,Stakeholder Management,4
+ROLE_data_architect,Data Architect,Strategy Planning,4
+ROLE_data_architect,Data Architect,System Integration,4
+ROLE_data_architect,Data Architect,Systems Design,4
+ROLE_data_architect,Data Architect,Systems Thinking,4
+ROLE_data_architect,Data Architect,Test Planning,4
+ROLE_chief_data_architect,Chief Data Architect,Agile Software Development,5
+ROLE_chief_data_architect,Chief Data Architect,Applications Development,5
+ROLE_chief_data_architect,Chief Data Architect,Applications Integration,5
+ROLE_chief_data_architect,Chief Data Architect,Artificial Intelligence Ethics and Governance,3
+ROLE_chief_data_architect,Chief Data Architect,Budgeting,5
+ROLE_chief_data_architect,Chief Data Architect,Business Agility,5
+ROLE_chief_data_architect,Chief Data Architect,Business Continuity,5
+ROLE_chief_data_architect,Chief Data Architect,Business Innovation,5
+ROLE_chief_data_architect,Chief Data Architect,Business Needs Analysis,5
+ROLE_chief_data_architect,Chief Data Architect,Change Management,5
+ROLE_chief_data_architect,Chief Data Architect,Cloud Computing,5
+ROLE_chief_data_architect,Chief Data Architect,Configuration Tracking,4
+ROLE_chief_data_architect,Chief Data Architect,Continuous Integration and Continuous,5
+ROLE_chief_data_architect,Chief Data Architect,Data Design,5
+ROLE_chief_data_architect,Chief Data Architect,Data Engineering,5
+ROLE_chief_data_architect,Chief Data Architect,Data Ethics,4
+ROLE_chief_data_architect,Chief Data Architect,Database Administration,5
+ROLE_chief_data_architect,Chief Data Architect,Design Thinking Practice,5
+ROLE_chief_data_architect,Chief Data Architect,Disaster Recovery Management,5
+ROLE_chief_data_architect,Chief Data Architect,Emerging Technology Synthesis,5
+ROLE_chief_data_architect,Chief Data Architect,Learning and Development,6
+ROLE_chief_data_architect,Chief Data Architect,Manpower Planning,5
+ROLE_chief_data_architect,Chief Data Architect,Organizational Analysis,5
+ROLE_chief_data_architect,Chief Data Architect,People and Performance Management,5
+ROLE_chief_data_architect,Chief Data Architect,Portfolio Management,5
+ROLE_chief_data_architect,Chief Data Architect,Problem Management,5
+ROLE_chief_data_architect,Chief Data Architect,Project Management,5
+ROLE_chief_data_architect,Chief Data Architect,Security Architecture,5
+ROLE_chief_data_architect,Chief Data Architect,Software Design,6
+ROLE_chief_data_architect,Chief Data Architect,Software Testing,4
+ROLE_chief_data_architect,Chief Data Architect,Solution Architecture,5
+ROLE_chief_data_architect,Chief Data Architect,Stakeholder Management,5
+ROLE_chief_data_architect,Chief Data Architect,Strategy Planning,5
+ROLE_chief_data_architect,Chief Data Architect,System Integration,5
+ROLE_chief_data_architect,Chief Data Architect,Systems Design,5
+ROLE_chief_data_architect,Chief Data Architect,Systems Thinking,4
+ROLE_chief_data_architect,Chief Data Architect,Test Planning,4
+ROLE_chief_information_officer,Chief Information Officer,Artificial Intelligence Ethics and Governance,6
+ROLE_chief_information_officer,Chief Information Officer,Budgeting,6
+ROLE_chief_information_officer,Chief Information Officer,Business Agility,6
+ROLE_chief_information_officer,Chief Information Officer,Business Continuity,6
+ROLE_chief_information_officer,Chief Information Officer,Business Innovation,6
+ROLE_chief_information_officer,Chief Information Officer,Business Performance Management,6
+ROLE_chief_information_officer,Chief Information Officer,Change Management,6
+ROLE_chief_information_officer,Chief Information Officer,Cyber and Data Breach Incident Management,6
+ROLE_chief_information_officer,Chief Information Officer,Data Ethics,6
+ROLE_chief_information_officer,Chief Information Officer,Design Thinking Practice,6
+ROLE_chief_information_officer,Chief Information Officer,Disaster Recovery Management,6
+ROLE_chief_information_officer,Chief Information Officer,Emerging Technology Synthesis,6
+ROLE_chief_information_officer,Chief Information Officer,Enterprise Architecture,6
+ROLE_chief_information_officer,Chief Information Officer,IT Governance,6
+ROLE_chief_information_officer,Chief Information Officer,IT Standards,6
+ROLE_chief_information_officer,Chief Information Officer,IT Strategy,6
+ROLE_chief_information_officer,Chief Information Officer,Infrastructure Strategy,6
+ROLE_chief_information_officer,Chief Information Officer,Networking,5
+ROLE_chief_information_officer,Chief Information Officer,Organizational Analysis,6
+ROLE_chief_information_officer,Chief Information Officer,Organizational Design,6
+ROLE_chief_information_officer,Chief Information Officer,Performance Management,6
+ROLE_chief_information_officer,Chief Information Officer,Portfolio Management,6
+ROLE_chief_information_officer,Chief Information Officer,Project Management,6
+ROLE_chief_information_officer,Chief Information Officer,Quality Standards,6
+ROLE_chief_information_officer,Chief Information Officer,Solution Architecture,6
+ROLE_chief_information_officer,Chief Information Officer,Stakeholder Management,6
+ROLE_chief_information_officer,Chief Information Officer,Strategy Planning,6
+ROLE_chief_information_officer,Chief Information Officer,Sustainability Management,6
+ROLE_chief_information_officer,Chief Information Officer,System Integration,6
+ROLE_chief_information_officer,Chief Information Officer,Systems Design,6
+ROLE_chief_information_officer,Chief Information Officer,Systems Thinking,5
+ROLE_machine_learning_engineer,Machine Learning Engineer,Agile Software Development,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Applications Development,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Applications Integration,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Artificial Intelligence Ethics and Governance,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Business Needs Analysis,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Change Management,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Cloud Computing,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Computational Modeling,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Computer Vision Technology,4
+ROLE_machine_learning_engineer,Machine Learning Engineer,Configuration Tracking,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,Continuous Integration and Continuous,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Cyber and Data Breach Incident Management,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,Data Analytics,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,Data Engineering,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,Data Ethics,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Data Visualization and Storytelling,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Design Thinking Practice,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Intelligent Reasoning,4
+ROLE_machine_learning_engineer,Machine Learning Engineer,Pattern Recognition Systems,4
+ROLE_machine_learning_engineer,Machine Learning Engineer,Research,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Security Architecture,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Self-Learning Systems,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Software Configuration,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,Software Design,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Software Testing,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,Stakeholder Management,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,System Integration,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Test Planning,2
+ROLE_machine_learning_engineer,Machine Learning Engineer,Text Analytics and Processing,4
+ROLE_data_scientist,Data Scientist,Agile Software Development,3
+ROLE_data_scientist,Data Scientist,Applications Development,4
+ROLE_data_scientist,Data Scientist,Applications Integration,4
+ROLE_data_scientist,Data Scientist,Artificial Intelligence Ethics and Governance,3
+ROLE_data_scientist,Data Scientist,Business Needs Analysis,4
+ROLE_data_scientist,Data Scientist,Change Management,3
+ROLE_data_scientist,Data Scientist,Cloud Computing,4
+ROLE_data_scientist,Data Scientist,Computational Modeling,4
+ROLE_data_scientist,Data Scientist,Computer Vision Technology,4
+ROLE_data_scientist,Data Scientist,Configuration Tracking,3
+ROLE_data_scientist,Data Scientist,Continuous Integration and Continuous,4
+ROLE_data_scientist,Data Scientist,Cyber and Data Breach Incident Management,3
+ROLE_data_scientist,Data Scientist,Data Analytics,3
+ROLE_data_scientist,Data Scientist,Data Engineering,3
+ROLE_data_scientist,Data Scientist,Data Ethics,4
+ROLE_data_scientist,Data Scientist,Data Visualization and Storytelling,3
+ROLE_data_scientist,Data Scientist,Design Thinking Practice,4
+ROLE_data_scientist,Data Scientist,Emerging Technology Synthesis,3
+ROLE_data_scientist,Data Scientist,Intelligent Reasoning,4
+ROLE_data_scientist,Data Scientist,Learning and Development,4
+ROLE_data_scientist,Data Scientist,Manpower Planning,3
+ROLE_data_scientist,Data Scientist,Pattern Recognition Systems,4
+ROLE_data_scientist,Data Scientist,People and Performance Management,3
+ROLE_data_scientist,Data Scientist,Problem Management,3
+ROLE_data_scientist,Data Scientist,Project Management,3
+ROLE_data_scientist,Data Scientist,Research,3
+ROLE_data_scientist,Data Scientist,Security Architecture,3
+ROLE_data_scientist,Data Scientist,Self-Learning Systems,4
+ROLE_data_scientist,Data Scientist,Software Configuration,3
+ROLE_data_scientist,Data Scientist,Software Design,4
+ROLE_data_scientist,Data Scientist,Software Testing,3
+ROLE_data_scientist,Data Scientist,Stakeholder Management,3
+ROLE_data_scientist,Data Scientist,System Integration,4
+ROLE_data_scientist,Data Scientist,Systems Thinking,3
+ROLE_data_scientist,Data Scientist,Test Planning,3
+ROLE_data_scientist,Data Scientist,Text Analytics and Processing,4
+ROLE_senior_data_scientist,Senior Data Scientist,Agile Software Development,4
+ROLE_senior_data_scientist,Senior Data Scientist,Applications Development,5
+ROLE_senior_data_scientist,Senior Data Scientist,Applications Integration,5
+ROLE_senior_data_scientist,Senior Data Scientist,Artificial Intelligence Ethics and Governance,3
+ROLE_senior_data_scientist,Senior Data Scientist,Business Agility,4
+ROLE_senior_data_scientist,Senior Data Scientist,Business Continuity,4
+ROLE_senior_data_scientist,Senior Data Scientist,Business Innovation,4
+ROLE_senior_data_scientist,Senior Data Scientist,Business Needs Analysis,5
+ROLE_senior_data_scientist,Senior Data Scientist,Change Management,4
+ROLE_senior_data_scientist,Senior Data Scientist,Cloud Computing,4
+ROLE_senior_data_scientist,Senior Data Scientist,Computational Modeling,5
+ROLE_senior_data_scientist,Senior Data Scientist,Computer Vision Technology,5
+ROLE_senior_data_scientist,Senior Data Scientist,Configuration Tracking,4
+ROLE_senior_data_scientist,Senior Data Scientist,Continuous Integration and Continuous,4
+ROLE_senior_data_scientist,Senior Data Scientist,Data Analytics,4
+ROLE_senior_data_scientist,Senior Data Scientist,Data Engineering,3
+ROLE_senior_data_scientist,Senior Data Scientist,Data Ethics,4
+ROLE_senior_data_scientist,Senior Data Scientist,Design Thinking Practice,4
+ROLE_senior_data_scientist,Senior Data Scientist,Emerging Technology Synthesis,4
+ROLE_senior_data_scientist,Senior Data Scientist,Intelligent Reasoning,5
+ROLE_senior_data_scientist,Senior Data Scientist,Learning and Development,5
+ROLE_senior_data_scientist,Senior Data Scientist,Manpower Planning,4
+ROLE_senior_data_scientist,Senior Data Scientist,Pattern Recognition Systems,5
+ROLE_senior_data_scientist,Senior Data Scientist,People and Performance Management,4
+ROLE_senior_data_scientist,Senior Data Scientist,Problem Management,4
+ROLE_senior_data_scientist,Senior Data Scientist,Project Management,4
+ROLE_senior_data_scientist,Senior Data Scientist,Research,4
+ROLE_senior_data_scientist,Senior Data Scientist,Security Architecture,4
+ROLE_senior_data_scientist,Senior Data Scientist,Self-Learning Systems,4
+ROLE_senior_data_scientist,Senior Data Scientist,Software Configuration,4
+ROLE_senior_data_scientist,Senior Data Scientist,Software Design,5
+ROLE_senior_data_scientist,Senior Data Scientist,Software Testing,4
+ROLE_senior_data_scientist,Senior Data Scientist,Solution Architecture,4
+ROLE_senior_data_scientist,Senior Data Scientist,Stakeholder Management,4
+ROLE_senior_data_scientist,Senior Data Scientist,Strategy Planning,4
+ROLE_senior_data_scientist,Senior Data Scientist,System Integration,4
+ROLE_senior_data_scientist,Senior Data Scientist,Systems Design,4
+ROLE_senior_data_scientist,Senior Data Scientist,Systems Thinking,4
+ROLE_senior_data_scientist,Senior Data Scientist,Test Planning,4
+ROLE_chief_data_scientist,Chief Data Scientist,Agile Software Development,5
+ROLE_chief_data_scientist,Chief Data Scientist,Applications Development,5
+ROLE_chief_data_scientist,Chief Data Scientist,Applications Integration,5
+ROLE_chief_data_scientist,Chief Data Scientist,Artificial Intelligence Ethics and Governance,3
+ROLE_chief_data_scientist,Chief Data Scientist,Budgeting,5
+ROLE_chief_data_scientist,Chief Data Scientist,Business Agility,5
+ROLE_chief_data_scientist,Chief Data Scientist,Business Continuity,5
+ROLE_chief_data_scientist,Chief Data Scientist,Business Innovation,5
+ROLE_chief_data_scientist,Chief Data Scientist,Business Needs Analysis,5
+ROLE_chief_data_scientist,Chief Data Scientist,Change Management,5
+ROLE_chief_data_scientist,Chief Data Scientist,Cloud Computing,5
+ROLE_chief_data_scientist,Chief Data Scientist,Computational Modeling,5
+ROLE_chief_data_scientist,Chief Data Scientist,Computer Vision Technology,5
+ROLE_chief_data_scientist,Chief Data Scientist,Configuration Tracking,4
+ROLE_chief_data_scientist,Chief Data Scientist,Continuous Integration and Continuous,5
+ROLE_chief_data_scientist,Chief Data Scientist,Data Analytics,5
+ROLE_chief_data_scientist,Chief Data Scientist,Data Ethics,4
+ROLE_chief_data_scientist,Chief Data Scientist,Design Thinking Practice,5
+ROLE_chief_data_scientist,Chief Data Scientist,Emerging Technology Synthesis,5
+ROLE_chief_data_scientist,Chief Data Scientist,Intelligent Reasoning,5
+ROLE_chief_data_scientist,Chief Data Scientist,Learning and Development,6
+ROLE_chief_data_scientist,Chief Data Scientist,Manpower Planning,5
+ROLE_chief_data_scientist,Chief Data Scientist,Organizational Analysis,5
+ROLE_chief_data_scientist,Chief Data Scientist,Pattern Recognition Systems,5
+ROLE_chief_data_scientist,Chief Data Scientist,People and Performance Management,5
+ROLE_chief_data_scientist,Chief Data Scientist,Performance Management,5
+ROLE_chief_data_scientist,Chief Data Scientist,Problem Management,5
+ROLE_chief_data_scientist,Chief Data Scientist,Project Management,5
+ROLE_chief_data_scientist,Chief Data Scientist,Research,5
+ROLE_chief_data_scientist,Chief Data Scientist,Security Architecture,5
+ROLE_chief_data_scientist,Chief Data Scientist,Self-Learning Systems,5
+ROLE_chief_data_scientist,Chief Data Scientist,Software Design,6
+ROLE_chief_data_scientist,Chief Data Scientist,Software Testing,4
+ROLE_chief_data_scientist,Chief Data Scientist,Solution Architecture,5
+ROLE_chief_data_scientist,Chief Data Scientist,Stakeholder Management,5
+ROLE_chief_data_scientist,Chief Data Scientist,Strategy Planning,5
+ROLE_chief_data_scientist,Chief Data Scientist,System Integration,5
+ROLE_chief_data_scientist,Chief Data Scientist,Systems Design,5
+ROLE_chief_data_scientist,Chief Data Scientist,Systems Thinking,4
+ROLE_chief_analytics_officer,Chief Analytics Officer,Artificial Intelligence Ethics and Governance,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Budgeting,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Business Agility,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Business Continuity,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Business Innovation,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Business Performance Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Business Risk Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Change Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Cyber and Data Breach Incident Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Data Ethics,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Design Thinking Practice,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Emerging Technology Synthesis,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Enterprise Architecture,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,IT Governance,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,IT Standards,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,IT Strategy,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Infrastructure Strategy,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Networking,5
+ROLE_chief_analytics_officer,Chief Analytics Officer,Organizational Analysis,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Organizational Design,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Partnership Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Performance Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Project Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Quality Standards,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Solution Architecture,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Stakeholder Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Strategy Planning,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Sustainability Management,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,System Integration,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Systems Design,6
+ROLE_chief_analytics_officer,Chief Analytics Officer,Systems Thinking,5
+ROLE_ai_engineer,AI Engineer,Agile Software Development,3
+ROLE_ai_engineer,AI Engineer,Applications Development,4
+ROLE_ai_engineer,AI Engineer,Applications Integration,4
+ROLE_ai_engineer,AI Engineer,Artificial Intelligence Ethics and Governance,3
+ROLE_ai_engineer,AI Engineer,Business Needs Analysis,4
+ROLE_ai_engineer,AI Engineer,Change Management,3
+ROLE_ai_engineer,AI Engineer,Cloud Computing,4
+ROLE_ai_engineer,AI Engineer,Computational Modeling,4
+ROLE_ai_engineer,AI Engineer,Computer Vision Technology,4
+ROLE_ai_engineer,AI Engineer,Configuration Tracking,3
+ROLE_ai_engineer,AI Engineer,Continuous Integration and Continuous,4
+ROLE_ai_engineer,AI Engineer,Cyber and Data Breach Incident Management,3
+ROLE_ai_engineer,AI Engineer,Data Analytics,3
+ROLE_ai_engineer,AI Engineer,Data Engineering,3
+ROLE_ai_engineer,AI Engineer,Data Ethics,4
+ROLE_ai_engineer,AI Engineer,Data Visualization and Storytelling,3
+ROLE_ai_engineer,AI Engineer,Design Thinking Practice,4
+ROLE_ai_engineer,AI Engineer,Emerging Technology Synthesis,3
+ROLE_ai_engineer,AI Engineer,Intelligent Reasoning,4
+ROLE_ai_engineer,AI Engineer,Learning and Development,4
+ROLE_ai_engineer,AI Engineer,Manpower Planning,3
+ROLE_ai_engineer,AI Engineer,Pattern Recognition Systems,4
+ROLE_ai_engineer,AI Engineer,People and Performance Management,3
+ROLE_ai_engineer,AI Engineer,Problem Management,3
+ROLE_ai_engineer,AI Engineer,Product Management,3
+ROLE_ai_engineer,AI Engineer,Project Management,3
+ROLE_ai_engineer,AI Engineer,Research,3
+ROLE_ai_engineer,AI Engineer,Security Architecture,3
+ROLE_ai_engineer,AI Engineer,Self-Learning Systems,4
+ROLE_ai_engineer,AI Engineer,Software Configuration,3
+ROLE_ai_engineer,AI Engineer,Software Design,4
+ROLE_ai_engineer,AI Engineer,Software Testing,3
+ROLE_ai_engineer,AI Engineer,Stakeholder Management,3
+ROLE_ai_engineer,AI Engineer,System Integration,4
+ROLE_ai_engineer,AI Engineer,Systems Thinking,3
+ROLE_ai_engineer,AI Engineer,Test Planning,3
+ROLE_ai_engineer,AI Engineer,Text Analytics and Processing,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Agile Software Development,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Applications Development,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Applications Integration,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Artificial Intelligence Ethics and Governance,3
+ROLE_senior_ai_engineer,Senior AI Engineer,Business Agility,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Business Continuity,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Business Innovation,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Business Needs Analysis,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Change Management,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Cloud Computing,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Computational Modeling,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Computer Vision Technology,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Configuration Tracking,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Continuous Integration and Continuous,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Data Analytics,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Data Engineering,3
+ROLE_senior_ai_engineer,Senior AI Engineer,Data Ethics,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Design Thinking Practice,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Emerging Technology Synthesis,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Intelligent Reasoning,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Learning and Development,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Manpower Planning,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Pattern Recognition Systems,5
+ROLE_senior_ai_engineer,Senior AI Engineer,People and Performance Management,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Portfolio Management,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Problem Management,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Product Management,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Project Management,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Research,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Security Architecture,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Self-Learning Systems,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Software Configuration,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Software Design,5
+ROLE_senior_ai_engineer,Senior AI Engineer,Software Testing,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Solution Architecture,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Stakeholder Management,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Strategy Planning,4
+ROLE_senior_ai_engineer,Senior AI Engineer,System Integration,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Systems Design,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Systems Thinking,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Test Planning,4
+ROLE_senior_ai_engineer,Senior AI Engineer,Text Analytics and Processing,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Agile Software Development,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Applications Development,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Applications Integration,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Artificial Intelligence Ethics and Governance,3
+ROLE_chief_ai_engineer,Chief AI Engineer,Budgeting,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Business Agility,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Business Continuity,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Business Innovation,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Business Needs Analysis,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Change Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Cloud Computing,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Computational Modeling,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Computer Vision Technology,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Configuration Tracking,4
+ROLE_chief_ai_engineer,Chief AI Engineer,Continuous Integration and Continuous,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Data Analytics,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Data Ethics,4
+ROLE_chief_ai_engineer,Chief AI Engineer,Design Thinking Practice,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Emerging Technology Synthesis,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Intelligent Reasoning,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Learning and Development,6
+ROLE_chief_ai_engineer,Chief AI Engineer,Manpower Planning,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Organizational Analysis,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Pattern Recognition Systems,5
+ROLE_chief_ai_engineer,Chief AI Engineer,People and Performance Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Performance Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Portfolio Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Problem Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Product Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Project Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Research,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Security Architecture,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Self-Learning Systems,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Software Design,6
+ROLE_chief_ai_engineer,Chief AI Engineer,Software Testing,4
+ROLE_chief_ai_engineer,Chief AI Engineer,Solution Architecture,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Stakeholder Management,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Strategy Planning,5
+ROLE_chief_ai_engineer,Chief AI Engineer,System Integration,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Systems Design,5
+ROLE_chief_ai_engineer,Chief AI Engineer,Systems Thinking,4
+ROLE_chief_ai_engineer,Chief AI Engineer,Test Planning,4
+ROLE_chief_ai_engineer,Chief AI Engineer,Text Analytics and Processing,6
+ROLE_chief_technology_officer,Chief Technology Officer,Artificial Intelligence Ethics and Governance,6
+ROLE_chief_technology_officer,Chief Technology Officer,Budgeting,6
+ROLE_chief_technology_officer,Chief Technology Officer,Business Agility,6
+ROLE_chief_technology_officer,Chief Technology Officer,Business Continuity,6
+ROLE_chief_technology_officer,Chief Technology Officer,Business Innovation,6
+ROLE_chief_technology_officer,Chief Technology Officer,Business Performance Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Business Risk Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Change Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Cyber and Data Breach Incident Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Data Ethics,6
+ROLE_chief_technology_officer,Chief Technology Officer,Design Thinking Practice,6
+ROLE_chief_technology_officer,Chief Technology Officer,Emerging Technology Synthesis,6
+ROLE_chief_technology_officer,Chief Technology Officer,Enterprise Architecture,6
+ROLE_chief_technology_officer,Chief Technology Officer,IT Governance,6
+ROLE_chief_technology_officer,Chief Technology Officer,IT Standards,6
+ROLE_chief_technology_officer,Chief Technology Officer,IT Strategy,6
+ROLE_chief_technology_officer,Chief Technology Officer,Infrastructure Strategy,6
+ROLE_chief_technology_officer,Chief Technology Officer,Networking,5
+ROLE_chief_technology_officer,Chief Technology Officer,Organizational Analysis,6
+ROLE_chief_technology_officer,Chief Technology Officer,Organizational Design,6
+ROLE_chief_technology_officer,Chief Technology Officer,Partnership Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Performance Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Portfolio Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Product Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Project Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Quality Standards,6
+ROLE_chief_technology_officer,Chief Technology Officer,Solution Architecture,6
+ROLE_chief_technology_officer,Chief Technology Officer,Stakeholder Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,Strategy Planning,6
+ROLE_chief_technology_officer,Chief Technology Officer,Sustainability Management,6
+ROLE_chief_technology_officer,Chief Technology Officer,System Integration,6
+ROLE_chief_technology_officer,Chief Technology Officer,Systems Design,6
+ROLE_chief_technology_officer,Chief Technology Officer,Systems Thinking,5
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Artificial Intelligence Ethics and Governance,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Business Needs Analysis,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Computer Vision Technology,4
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Cyber and Data Breach Incident Management,2
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Data Analytics,2
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Data Ethics,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Data Visualization and Storytelling,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Design Thinking Practice,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Intelligent Reasoning,4
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Pattern Recognition Systems,4
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Research,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Self-Learning Systems,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Software Configuration,2
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Software Testing,2
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Stakeholder Management,2
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Test Planning,2
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Text Analytics and Processing,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Artificial Intelligence Ethics and Governance,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Business Needs Analysis,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Computer Vision Technology,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Cyber and Data Breach Incident Management,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Data Analytics,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Data Ethics,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Data Visualization and Storytelling,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Design Thinking Practice,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Emerging Technology Synthesis,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Intelligent Reasoning,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Learning and Development,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Pattern Recognition Systems,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,People and Performance Management,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Problem Management,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Project Management,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Research,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Self-Learning Systems,4
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Software Configuration,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Software Testing,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Stakeholder Management,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Systems Thinking,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Test Planning,3
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Text Analytics and Processing,4
+ROLE_research_manager,Research Manager,Artificial Intelligence Ethics and Governance,3
+ROLE_research_manager,Research Manager,Business Agility,4
+ROLE_research_manager,Research Manager,Business Continuity,4
+ROLE_research_manager,Research Manager,Business Innovation,4
+ROLE_research_manager,Research Manager,Business Needs Analysis,5
+ROLE_research_manager,Research Manager,Computer Vision Technology,5
+ROLE_research_manager,Research Manager,Data Analytics,4
+ROLE_research_manager,Research Manager,Data Ethics,4
+ROLE_research_manager,Research Manager,Design Thinking Practice,4
+ROLE_research_manager,Research Manager,Emerging Technology Synthesis,4
+ROLE_research_manager,Research Manager,Intelligent Reasoning,5
+ROLE_research_manager,Research Manager,Learning and Development,5
+ROLE_research_manager,Research Manager,Pattern Recognition Systems,5
+ROLE_research_manager,Research Manager,People and Performance Management,4
+ROLE_research_manager,Research Manager,Problem Management,4
+ROLE_research_manager,Research Manager,Project Management,4
+ROLE_research_manager,Research Manager,Research,4
+ROLE_research_manager,Research Manager,Self-Learning Systems,5
+ROLE_research_manager,Research Manager,Software Configuration,4
+ROLE_research_manager,Research Manager,Software Testing,4
+ROLE_research_manager,Research Manager,Stakeholder Management,4
+ROLE_research_manager,Research Manager,Strategy Planning,4
+ROLE_research_manager,Research Manager,Systems Thinking,4
+ROLE_research_manager,Research Manager,Test Planning,4
+ROLE_research_manager,Research Manager,Text Analytics and Processing,5
+ROLE_director_of_research,Director of Research,Artificial Intelligence Ethics and Governance,3
+ROLE_director_of_research,Director of Research,Budgeting,5
+ROLE_director_of_research,Director of Research,Business Agility,5
+ROLE_director_of_research,Director of Research,Business Continuity,5
+ROLE_director_of_research,Director of Research,Business Innovation,5
+ROLE_director_of_research,Director of Research,Business Needs Analysis,5
+ROLE_director_of_research,Director of Research,Computer Vision Technology,5
+ROLE_director_of_research,Director of Research,Data Analytics,5
+ROLE_director_of_research,Director of Research,Data Ethics,4
+ROLE_director_of_research,Director of Research,Design Thinking Practice,5
+ROLE_director_of_research,Director of Research,Emerging Technology Synthesis,5
+ROLE_director_of_research,Director of Research,Intelligent Reasoning,5
+ROLE_director_of_research,Director of Research,Learning and Development,6
+ROLE_director_of_research,Director of Research,Pattern Recognition Systems,5
+ROLE_director_of_research,Director of Research,People and Performance Management,5
+ROLE_director_of_research,Director of Research,Problem Management,5
+ROLE_director_of_research,Director of Research,Project Management,5
+ROLE_director_of_research,Director of Research,Research,4
+ROLE_director_of_research,Director of Research,Self-Learning Systems,5
+ROLE_director_of_research,Director of Research,Stakeholder Management,5
+ROLE_director_of_research,Director of Research,Strategy Planning,5
+ROLE_director_of_research,Director of Research,Systems Thinking,4
+ROLE_director_of_research,Director of Research,Text Analytics and Processing,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Artificial Intelligence Ethics and Governance,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Budgeting,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Business Agility,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Business Continuity,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Business Innovation,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Business Performance Management,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Cyber and Data Breach Incident Management,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Data Ethics,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Design Thinking Practice,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Emerging Technology Synthesis,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Enterprise Architecture,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,IT Strategy,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Infrastructure Strategy,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Organizational Analysis,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Organizational Design,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Project Management,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Quality Standards,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Research,5
+ROLE_chief_scientific_officer,Chief Scientific Officer,Stakeholder Management,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Strategy Planning,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Sustainability Management,6
+ROLE_chief_scientific_officer,Chief Scientific Officer,Systems Thinking,5

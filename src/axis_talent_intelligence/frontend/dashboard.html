@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AXIS - Talent Intelligence Platform</title>
+    <!-- Suppress Tailwind Play CDN Warning -->
+    <script>
+        (function() {
+            const originalWarn = console.warn;
+            console.warn = function(...args) {
+                if (args[0] && typeof args[0] === 'string' && args[0].includes('Tailwind Play CDN')) {
+                    return;
+                }
+                originalWarn.apply(console, args);
+            };
+        })();
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js CDN for Radar Chart -->
@@ -106,9 +118,35 @@
     <header class="border-b border-slate-200 bg-white text-slate-800 sticky top-0 z-30 px-6 py-3 shadow-sm">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             
-            <!-- Left: Signed in Status -->
-            <div id="header-signed-in" class="flex items-center space-x-1.5 text-xs md:text-sm text-slate-500 font-medium shrink-0">
-                Signed in as <span class="font-bold text-slate-800">Gerard Mendoza</span> · L&D Program Lead
+            <!-- Left: Signed in Status & API Indicators -->
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+                <div id="header-signed-in" class="flex items-center space-x-1.5 text-xs md:text-sm text-slate-500 font-medium shrink-0">
+                    Signed in as <span class="font-bold text-slate-800">Gerard Mendoza</span> · L&D Program Lead
+                </div>
+                
+                <!-- API Connectivity Indicators -->
+                <div class="flex items-center space-x-2 text-[10px] bg-slate-50 border border-slate-200/60 px-2.5 py-1 rounded-lg select-none">
+                    <span class="font-bold text-slate-400 uppercase tracking-wider mr-1">APIs:</span>
+                    
+                    <span id="api-status-backend" class="flex items-center gap-1 font-semibold text-slate-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Backend
+                    </span>
+                    <span class="text-slate-200">|</span>
+                    
+                    <span id="api-status-gemini" class="flex items-center gap-1 font-semibold text-slate-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Gemini
+                    </span>
+                    <span class="text-slate-200">|</span>
+                    
+                    <span id="api-status-groq" class="flex items-center gap-1 font-semibold text-slate-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Groq
+                    </span>
+                    <span class="text-slate-200">|</span>
+                    
+                    <span id="api-status-openai" class="flex items-center gap-1 font-semibold text-slate-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> OpenAI
+                    </span>
+                </div>
             </div>
 
             <!-- Right: Tab Navigation and Actions -->
@@ -830,6 +868,29 @@
                         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
                             <h4 class="font-outfit font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">Register New Talent Profile</h4>
                             <form onsubmit="submitRegisterTalent(event)" class="space-y-3 text-xs">
+                                <div class="border border-dashed border-slate-300 rounded-lg p-3 bg-slate-50/60 space-y-3">
+                                    <div>
+                                        <label class="font-extrabold text-slate-500 uppercase tracking-wider block mb-1">1. Upload CV / Resume (PDF only)</label>
+                                        <input id="reg-cv-file" type="file" accept=".pdf,application/pdf" class="block w-full text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-600 file:text-white file:font-bold hover:file:bg-blue-700 file:cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <label class="font-extrabold text-slate-500 uppercase tracking-wider block mb-1">2. Upload Transcript / TOR (PDF only)</label>
+                                        <input id="reg-tor-file" type="file" accept=".pdf,application/pdf" class="block w-full text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-slate-600 file:text-white file:font-bold hover:file:bg-slate-700 file:cursor-pointer">
+                                        <p class="text-[10px] text-slate-400 mt-1">Grades are read from the CV if printed there, otherwise from the transcript. If neither has grades, course records stay blank.</p>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-2">
+                                        <div>
+                                            <span class="font-extrabold text-slate-500 uppercase tracking-wider block text-[10px]">Extraction Mode</span>
+                                            <span id="extract-mode-hint" class="text-[10px] text-slate-400">AI: smartest, needs a provider. Offline: instant, no AI.</span>
+                                        </div>
+                                        <div class="flex rounded-lg border border-slate-200 overflow-hidden text-[11px] font-bold">
+                                            <button type="button" id="extract-mode-ai" onclick="setExtractMode('ai')" class="px-3 py-1.5 bg-blue-600 text-white">AI</button>
+                                            <button type="button" id="extract-mode-offline" onclick="setExtractMode('offline')" class="px-3 py-1.5 bg-white text-slate-600">Offline</button>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="handleDocExtract(event)" class="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg text-[11px]">Extract &amp; Auto-fill</button>
+                                    <p id="reg-cv-status" class="text-[11px] text-slate-500 hidden"></p>
+                                </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div class="space-y-1">
                                         <label class="font-extrabold text-slate-500 uppercase tracking-wider block">Candidate Name</label>
@@ -859,7 +920,7 @@
                                 </div>
                                 <div class="space-y-1">
                                     <label class="font-extrabold text-slate-500 uppercase tracking-wider block">Certifications (Format: SkillName:Score, separated by commas)</label>
-                                    <input id="reg-certs" type="text" placeholder="e.g. Python:0.90, SQL:0.88" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-brand-blue">
+                                    <input id="reg-certs" type="text" placeholder="e.g. OSCP, AWS Security, Python, Docker" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-brand-blue">
                                 </div>
                                 <button type="submit" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow transition-all active:scale-[0.98]">
                                     Register & Execute Competency Agent Assess
@@ -1083,9 +1144,12 @@
             <div class="space-y-2 flex-grow">
                 <div class="flex justify-between items-center mb-1 font-sans">
                     <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">AI Live Telemetry Stream</label>
-                    <button onclick="runMatchmakingAction(event)" class="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 font-bold font-sans">
-                        Run Diagnostics
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <span id="workspace-candidate-label" class="text-[10px] font-bold text-indigo-650"></span>
+                        <button onclick="refreshDiagnosticForCurrent(event)" class="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 font-bold font-sans">
+                            Re-run
+                        </button>
+                    </div>
                 </div>
                 
                 <!-- Modern Visual Processing Layout -->
@@ -1184,6 +1248,7 @@
                     <div>
                         <h3 id="detail-name" class="font-outfit font-bold text-lg text-slate-800">Talent Name</h3>
                         <p id="detail-role" class="text-xs text-slate-500">Target Role & BU</p>
+                        <span id="detail-role-slots" class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
                     </div>
                 </div>
                 <button onclick="closeTalentDetailModal()" class="text-slate-400 hover:text-slate-650 p-1 rounded-lg hover:bg-slate-100 transition-colors font-bold">
@@ -1211,9 +1276,9 @@
                             <thead>
                                 <tr class="bg-slate-100 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
                                     <th class="p-3">Required Competency</th>
-                                    <th class="p-3 text-center">Required Level</th>
-                                    <th class="p-3 text-center">Current Level</th>
-                                    <th class="p-3 text-right">Deployment Status</th>
+                                    <th class="p-3 text-center">Required</th>
+                                    <th class="p-3 text-center">Candidate</th>
+                                    <th class="p-3 text-right">Status</th>
                                 </tr>
                             </thead>
                             <tbody id="detail-gaps-table" class="divide-y divide-slate-200/60">
@@ -1233,6 +1298,11 @@
                         <span class="text-[9px] bg-indigo-100/85 text-indigo-850 font-black px-2.5 py-0.5 rounded-full uppercase border border-indigo-200/50">
                             Predictive Agent Logic
                         </span>
+                    </div>
+
+                    <!-- Cached Placement Matchmaking (compute-once; re-run on demand) -->
+                    <div id="detail-placement-match" class="flex flex-wrap items-center justify-between gap-2 bg-white/70 border border-indigo-100 rounded-xl px-3.5 py-2.5">
+                        <!-- Filled by viewTalentProfile() from the cached match -->
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
                         <div class="space-y-3">
@@ -1269,6 +1339,20 @@
                     </div>
                 </div>
 
+                <!-- Row: Top 3 Best-Fit Roles (Same Company) -->
+                <div class="space-y-4 bg-gradient-to-br from-emerald-50/40 via-slate-50 to-teal-50/30 p-5 rounded-2xl border border-emerald-100/80">
+                    <div class="flex items-center justify-between border-b border-slate-200/60 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-1.5 h-5 bg-emerald-600 rounded-full animate-pulse"></span>
+                            <h4 class="font-outfit font-bold text-sm text-slate-800">Top Best-Fit Roles <span id="detail-topmatch-company" class="text-slate-400 font-medium"></span></h4>
+                        </div>
+                        <span class="text-[9px] bg-emerald-100/85 text-emerald-850 font-black px-2.5 py-0.5 rounded-full uppercase border border-emerald-200/50">Same Company</span>
+                    </div>
+                    <div id="detail-top-matches" class="space-y-3">
+                        <p class="text-slate-400 italic text-xs text-center py-4">Ranking roles…</p>
+                    </div>
+                </div>
+
                 <!-- Row: Interactive Career Path Simulator -->
                 <div class="space-y-4 bg-slate-50 border border-slate-200 p-5 rounded-2xl shadow-inner font-sans">
                     <div class="flex items-center justify-between border-b border-slate-200/60 pb-2">
@@ -1285,10 +1369,7 @@
                         <div class="space-y-2">
                             <label class="font-extrabold text-slate-550 uppercase tracking-wider block text-[10px]">Select Target Career Goal</label>
                             <select id="detail-career-goal" onchange="simulateCareerPath()" class="w-full bg-white border border-slate-250 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
-                                <option value="">-- Choose Target Role --</option>
-                                <option value="lead-analyst">Lead Risk Architect</option>
-                                <option value="director">Director of Business Intelligence</option>
-                                <option value="lead-engineer">Principal Systems Architect</option>
+                                <option value="">-- Choose a same-company role --</option>
                             </select>
                         </div>
                         
@@ -1409,6 +1490,159 @@
     <!-- JavaScript Client -->
     <script>
         const API_BASE = "http://127.0.0.1:8000";
+
+        // ===== AXIS additions =====
+        let CURRENT_DIAG_ID = null;
+
+        async function openDiagnosticFor(talentId, opts) {
+            opts = opts || {};
+            if (!axisBeginBusy('the assessment')) return;
+            CURRENT_DIAG_ID = talentId;
+            openAgentLifecycleModal();
+            showWorkspaceView('visual');
+            const visual = document.getElementById('agent-visual-workspace');
+            const label = document.getElementById('workspace-candidate-label');
+            if (visual) visual.innerHTML = '<p class="text-xs text-slate-500 p-6">Loading assessment...</p>';
+            try {
+                const url = API_BASE + '/api/v1/ld/diagnostic_view/' + talentId + (opts.refresh ? '?refresh=true' : '');
+                const res = await fetch(url);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Failed to load diagnostic.');
+                if (label) label.textContent = data.name + ' - ' + data.role + ' @ ' + data.target_bu;
+                renderVisualMatchmakingResults(data);
+                loadInlineMatches(talentId);  // PSF same-company top-3 → inline section + simulator
+            } catch (e) {
+                if (visual) visual.innerHTML = '<p class="text-xs text-red-600 p-6">Could not load diagnostic: ' + e.message + '</p>';
+            } finally {
+                axisEndBusy();
+            }
+        }
+
+        function refreshDiagnosticForCurrent(event) {
+            if (event) event.preventDefault();
+            if (!CURRENT_DIAG_ID) return;
+            openDiagnosticFor(CURRENT_DIAG_ID, { refresh: true });
+        }
+
+        function axisValidateDoc(file, label) {
+            const okType = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+            if (!okType) return label + ': only PDF files are accepted.';
+            if (file.size > 10 * 1024 * 1024) return label + ': file too large (max 10 MB).';
+            return null;
+        }
+
+        window.axisExtractMode = 'ai';
+        function setExtractMode(mode) {
+            window.axisExtractMode = mode;
+            const ai = document.getElementById('extract-mode-ai');
+            const off = document.getElementById('extract-mode-offline');
+            const hint = document.getElementById('extract-mode-hint');
+            if (mode === 'offline') {
+                off.className = 'px-3 py-1.5 bg-slate-800 text-white';
+                ai.className = 'px-3 py-1.5 bg-white text-slate-600';
+                if (hint) hint.textContent = 'Offline: instant regex parser, no AI, nothing pops up.';
+            } else {
+                ai.className = 'px-3 py-1.5 bg-blue-600 text-white';
+                off.className = 'px-3 py-1.5 bg-white text-slate-600';
+                if (hint) hint.textContent = 'AI: smartest. If no provider is available it falls back to offline (flagged).';
+            }
+        }
+
+        async function handleDocExtract(event) {
+            if (event) event.preventDefault();
+            const status = document.getElementById('reg-cv-status');
+            function show(msg, cls) {
+                status.className = 'text-[11px] ' + (cls || 'text-slate-500');
+                status.textContent = msg;
+                status.classList.remove('hidden');
+            }
+            const cvInput = document.getElementById('reg-cv-file');
+            const torInput = document.getElementById('reg-tor-file');
+            const cvFile = cvInput && cvInput.files ? cvInput.files[0] : null;
+            const torFile = torInput && torInput.files ? torInput.files[0] : null;
+
+            if (!cvFile && !torFile) { show('Please choose a CV and/or a transcript first.', 'text-red-600 font-semibold'); return; }
+            const checks = [[cvFile, 'CV'], [torFile, 'Transcript']];
+            for (let i = 0; i < checks.length; i++) {
+                const f = checks[i][0];
+                if (!f) continue;
+                const err = axisValidateDoc(f, checks[i][1]);
+                if (err) { show(err, 'text-red-600 font-semibold'); return; }
+            }
+
+            const mode = (window.axisExtractMode || 'ai');
+            show(mode === 'offline' ? 'Reading documents (offline)...' : 'Reading documents...');
+            try {
+                const fd = new FormData();
+                if (cvFile) fd.append('cv', cvFile);
+                if (torFile) fd.append('transcript', torFile);
+                fd.append('mode', mode);
+                const res = await fetch(API_BASE + '/api/v1/ld/talents/extract_cv', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (!res.ok) { show(data.detail || 'Could not read the documents.', 'text-red-600 font-semibold'); return; }
+                if (data.name) document.getElementById('reg-name').value = data.name;
+                document.getElementById('reg-courses').value = data.courses_str || '';
+                document.getElementById('reg-certs').value = data.certs_str || '';
+
+                // Report exactly which parts used AI vs offline — never over-claim.
+                if (mode === 'ai' && data.used_offline_fallback) {
+                    const off = (data.offline_parts || []).join(' & ') || 'some parts';
+                    const ai = (data.ai_parts || []);
+                    if (ai.length) {
+                        show(`⚠ ${ai.join(' & ')} used AI; ${off} fell back to offline (AI unavailable for it). Review the ${off.toLowerCase()}.`,
+                             'text-amber-600 font-semibold');
+                    } else {
+                        show('⚠ AI was unavailable — extracted in offline mode (less accurate). Review carefully.',
+                             'text-amber-600 font-semibold');
+                    }
+                } else {
+                    const noGrades = !data.courses_str;
+                    show(data.note || 'Auto-filled. Review before registering.',
+                         noGrades ? 'text-amber-600 font-semibold' : 'text-green-700 font-semibold');
+                }
+            } catch (e) {
+                show('Upload failed: ' + e.message, 'text-red-600 font-semibold');
+            }
+        }
+
+        function axisShowInitOverlay() {
+            if (document.getElementById('axis-init-overlay')) return;
+            const ov = document.createElement('div');
+            ov.id = 'axis-init-overlay';
+            ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#f3f2f0;display:flex;align-items:center;justify-content:center;';
+            ov.innerHTML = '<div style="text-align:center;font-family:Outfit,ui-sans-serif,sans-serif;color:#1e293b;">'
+                + '<div style="width:44px;height:44px;border:4px solid #d1d5db;border-top-color:#2563eb;border-radius:50%;margin:0 auto 20px;animation:axisspin 0.9s linear infinite;"></div>'
+                + '<div style="font-size:18px;font-weight:800;">Initializing AXIS Intelligence</div>'
+                + '<div id="axis-init-sub" style="font-size:13px;color:#64748b;margin-top:6px;">Processing candidate data...</div>'
+                + '</div><style>@keyframes axisspin{to{transform:rotate(360deg)}}</style>';
+            document.body.appendChild(ov);
+        }
+
+        function axisUpdateInit(done, total) {
+            const sub = document.getElementById('axis-init-sub');
+            if (!sub) return;
+            sub.textContent = total ? ('Processing candidate data... (' + done + '/' + total + ')') : 'Processing candidate data...';
+        }
+
+        function axisHideInitOverlay() {
+            const ov = document.getElementById('axis-init-overlay');
+            if (ov) ov.remove();
+        }
+
+        async function axisInitGate() {
+            axisShowInitOverlay();
+            for (;;) {
+                try {
+                    const r = await fetch(API_BASE + '/api/v1/status');
+                    const st = await r.json();
+                    axisUpdateInit(st.done, st.total);
+                    if (st.ready) break;
+                } catch (e) { /* server still booting */ }
+                await new Promise(function (res) { setTimeout(res, 1200); });
+            }
+            axisHideInitOverlay();
+        }
+        // ===== end AXIS additions =====
         let currentTab = 'ld';
         let radarChart = null;
 
@@ -1455,6 +1689,25 @@
         ];
 
         // Display beautiful toast banner
+        // ---- Global in-flight guard ----
+        // Blocks overlapping evaluation requests (spam-clicks / double-clicks) that
+        // would otherwise each start their own AI compute before the first finishes
+        // and caches (a cache stampede). Shows a "please wait" popup instead. Always
+        // cleared in a finally{} so the UI can never get stuck.
+        function axisBeginBusy(label) {
+            if (window._axisBusy) {
+                showToast('Please wait', 'Still loading ' + (window._axisBusyLabel || 'the previous request') + ' — let it finish before starting another.', false);
+                return false;
+            }
+            window._axisBusy = true;
+            window._axisBusyLabel = label || 'the previous request';
+            return true;
+        }
+        function axisEndBusy() {
+            window._axisBusy = false;
+            window._axisBusyLabel = null;
+        }
+
         function showToast(title, message, isSuccess = true) {
             const toast = document.getElementById('toast');
             const icon = document.getElementById('toast-icon');
@@ -1856,6 +2109,7 @@
 
             } catch (err) {
                 console.error("Talent view load error:", err);
+                showToast('Load Error', 'Failed to load talent profile data.', false);
             }
         }
 
@@ -1990,6 +2244,9 @@
                     if (data.agent_traces) {
                         streamTelemetryLog(data.agent_traces, 'agent-telemetry-log');
                     }
+
+                    const newId = (data.candidate && data.candidate.id) || data.id;
+                    if (newId) { openDiagnosticFor(newId); }
                 } else {
                     showToast('Remediation Failed', data.detail || 'Could not re-route agents.', false);
                 }
@@ -2041,6 +2298,7 @@
 
             } catch (err) {
                 console.error("Failed loading analytics ledger & drift logs:", err);
+                showToast('Load Error', 'Failed to load analytics data.', false);
             }
         }
 
@@ -2095,6 +2353,7 @@
 
             } catch (err) {
                 console.error("Failed loading metrics:", err);
+                showToast('Load Error', 'Failed to load metrics data.', false);
             }
         }
 
@@ -2201,6 +2460,7 @@
                 });
             } catch (err) {
                 console.error("Failed loading talents:", err);
+                showToast('Load Error', 'Failed to load deployment-ready talents.', false);
             }
         }
 
@@ -2388,6 +2648,7 @@
                     modal.classList.remove('hidden');
                 } catch (err) {
                     console.error("Failed to load pipeline pool:", err);
+                    showToast('Load Error', 'Failed to query candidates pipeline.', false);
                 }
             } else {
                 modal.classList.add('hidden');
@@ -2418,6 +2679,7 @@
                 }
             } catch (err) {
                 console.error("Failed to reset:", err);
+                showToast('Reset Failed', 'Failed to contact reset service.', false);
             }
         }
 
@@ -2503,6 +2765,7 @@
 
             } catch (e) {
                 console.error("iPeople view load error:", e);
+                showToast('Load Error', 'Failed to load curriculum realignment data.', false);
             }
         }
 
@@ -2547,6 +2810,7 @@
                 }
             } catch (e) {
                 console.error("Propose gap curriculum update failed:", e);
+                showToast('Proposal Failed', 'Server connection error.', false);
                 closeAgentLifecycleModal();
             }
         }
@@ -2641,7 +2905,8 @@
                             <td class="p-3"><span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${statusColor}">${t.status}</span></td>
                             <td class="p-3 font-bold text-slate-800">${Math.round(t.readiness_score * 100)}%</td>
                             <td class="p-3 text-right">
-                                <button onclick="triggerTalentReassess('${t.id}', '${t.name}')" class="px-2 py-1 bg-white hover:bg-slate-50 border border-slate-200 rounded text-[10px] font-bold text-slate-700">Upskill</button>
+                                <button onclick="openDiagnosticFor('${t.id}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded text-[10px] font-bold text-indigo-700">View</button>
+                                <button onclick="triggerTalentReassess('${t.id}', '${t.name}')" class="px-2 py-1 bg-white hover:bg-slate-50 border border-slate-200 rounded text-[10px] font-bold text-slate-700 ml-1">Upskill</button>
                                 <button onclick="openModifyPathwayModal('${t.id}', '${t.name}')" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-[10px] font-bold text-slate-700 ml-1">Override</button>
                             </td>
                         `;
@@ -2650,6 +2915,7 @@
                 }
             } catch (err) {
                 console.error("Failed to load admin talents:", err);
+                showToast('Load Error', 'Failed to load database talent roster.', false);
             }
         }
 
@@ -2704,8 +2970,29 @@
                         mainBoardList.appendChild(card);
                     });
                 }
+
+                // Populate Target Role dropdown dynamically
+                const regRoleSelect = document.getElementById('reg-role');
+                if (regRoleSelect) {
+                    const currentSelection = regRoleSelect.value;
+                    const uniqueRoles = [...new Set(requisitions.map(r => r.role))];
+                    
+                    if (uniqueRoles.length > 0) {
+                        regRoleSelect.innerHTML = '';
+                        uniqueRoles.forEach(role => {
+                            const opt = document.createElement('option');
+                            opt.value = role;
+                            opt.textContent = role;
+                            regRoleSelect.appendChild(opt);
+                        });
+                        if (uniqueRoles.includes(currentSelection)) {
+                            regRoleSelect.value = currentSelection;
+                        }
+                    }
+                }
             } catch (err) {
                 console.error("Failed to load admin requisitions:", err);
+                showToast('Load Error', 'Failed to load corporate requisitions.', false);
             }
         }
 
@@ -2739,11 +3026,11 @@
             if (certsInput) {
                 certsInput.split(',').forEach(item => {
                     const parts = item.split(':');
-                    if (parts.length === 2) {
-                        certifications.push({
-                            skill: parts[0].trim(),
-                            score: parseFloat(parts[1].trim())
-                        });
+                    const skill = parts[0].trim();
+                    if (skill) {
+                        // Certifications are no longer scored; a score after ':' is
+                        // accepted for backward compatibility but ignored.
+                        certifications.push({ skill: skill, score: 0.0 });
                     }
                 });
             }
@@ -2787,6 +3074,9 @@
                     if (data.agent_traces) {
                         streamTelemetryLog(data.agent_traces, 'agent-telemetry-log');
                     }
+
+                    // Best-fit roles now appear inline in the candidate's
+                    // diagnostic view (click "View"); no popup here.
                 } else {
                     showToast('Registration Failed', data.detail || 'Could not register candidate.', false);
                     closeAgentLifecycleModal();
@@ -3511,6 +3801,7 @@
 
         // ======================= PROFILE DRILL DOWN MODAL =======================
         async function viewTalentProfile(id) {
+            if (!axisBeginBusy('this candidate profile')) return;
             document.getElementById('pipeline-modal').classList.add('hidden');
 
             try {
@@ -3554,19 +3845,26 @@
                 const matrix = passport.skill_matrix || [];
 
                 matrix.forEach(row => {
-                    let statusBadge = "";
-                    if (row.status === "Met") {
-                        statusBadge = `<span class="bg-emerald-50 text-emerald-700 border border-emerald-250 px-2.5 py-0.5 rounded-full font-bold">Met</span>`;
-                    } else {
-                        statusBadge = `<span class="bg-rose-50 text-rose-700 border border-rose-250 px-2.5 py-0.5 rounded-full font-bold">${row.status}</span>`;
-                    }
+                    // Derive everything from the raw PSF level (0-6). Fall back to
+                    // converting the 0-4 display axis for very old cached passports.
+                    // This ignores the cached `row.status` text entirely, so no
+                    // "Gap (L0 → L3)" wording can leak through from an old bundle.
+                    const reqL = row.required_level != null ? row.required_level : Math.round((row.required || 0) / 4 * 6);
+                    const curL = row.current_level  != null ? row.current_level  : Math.round((row.current  || 0) / 4 * 6);
+                    const isMet = curL >= reqL;
+                    const statusBadge = isMet
+                        ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-250 px-2.5 py-0.5 rounded-full font-bold">Met</span>`
+                        : `<span class="bg-rose-50 text-rose-700 border border-rose-250 px-2.5 py-0.5 rounded-full font-bold">Needs development</span>`;
 
                     const tr = document.createElement('tr');
-                    tr.className = "hover:bg-slate-50 transition-colors border-b border-slate-200/60";
+                    tr.className = "hover:bg-indigo-50/40 transition-colors border-b border-slate-200/60 cursor-pointer";
+                    tr.setAttribute('data-comp', JSON.stringify(row));
+                    tr.onclick = () => showCompetencyExplain(row);
                     tr.innerHTML = `
-                        <td class="p-3 font-semibold text-slate-700">${row.name}</td>
-                        <td class="p-3 text-center text-slate-505 font-bold">${row.required.toFixed(1)}</td>
-                        <td class="p-3 text-center text-slate-850 font-bold">${row.current.toFixed(1)}</td>
+                        <td class="p-3 font-semibold text-slate-700">${row.name}
+                            <span class="ml-1 text-slate-300 group-hover:text-indigo-400">&#9432;</span></td>
+                        <td class="p-3 text-center text-slate-505 font-bold">${levelWord(reqL)}</td>
+                        <td class="p-3 text-center text-slate-850 font-bold">${levelWord(curL)}</td>
                         <td class="p-3 text-right">${statusBadge}</td>
                     `;
                     gapsTable.appendChild(tr);
@@ -3657,9 +3955,77 @@
 
                 document.getElementById('talent-detail-modal').classList.remove('hidden');
 
+                // Populate the same-company "Top Best-Fit Roles" AND the "AI Career
+                // Path Simulator" for THIS candidate. viewTalentProfile previously
+                // never called this, so opening a profile by name left the simulator
+                // dropdown empty and the roles could show stale data from a
+                // previously-viewed candidate (only the agent-workspace modal wired
+                // it up). loadInlineMatches is deterministic PSF level-comparison —
+                // no LLM call, no tokens — so it's safe to run on every open.
+                const simResultBox = document.getElementById('detail-career-simulation-result');
+                if (simResultBox) simResultBox.innerHTML = '<p class="text-slate-400 italic text-center">Select a target career goal to calculate progression vectors.</p>';
+                loadInlineMatches(id);
+
+                // Render the CACHED placement matchmaking (served from the bundle —
+                // no AI call). If the passport was re-run since, the match is stale:
+                // show a badge, and pop up a prompt to re-run matchmaking.
+                renderPlacementMatch(id, data.matchmaking, data.match_stale, passport.name);
+
             } catch (err) {
                 console.error("Failed to load profile detailed view:", err);
                 showToast("Error", "Could not query talent details.", false);
+            } finally {
+                axisEndBusy();
+            }
+        }
+
+        // Renders the cached placement match + a "Re-run Matchmaking" control into the
+        // name-view modal. Re-running touches ONLY the matchmaking, never the passport.
+        function renderPlacementMatch(id, match, stale, name) {
+            const box = document.getElementById('detail-placement-match');
+            if (!box) return;
+            match = match || {};
+            const bu = match.matched_bu || '—';
+            const role = match.matched_role || 'General Pool';
+            const conf = typeof match.match_confidence === 'number'
+                ? Math.round((match.match_confidence <= 1 ? match.match_confidence * 100 : match.match_confidence)) : null;
+            const staleBadge = stale
+                ? `<span class="text-[9px] font-black uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-200 rounded-full px-2 py-0.5">Outdated</span>`
+                : `<span class="text-[9px] font-black uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full px-2 py-0.5">Current</span>`;
+            box.innerHTML = `
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Placement Match</span>
+                    ${staleBadge}
+                    <span class="text-xs text-slate-700 font-semibold truncate">${role} @ ${bu}${conf !== null ? ` · <span class="text-indigo-650 font-bold">${conf}%</span>` : ''}</span>
+                </div>
+                <button id="detail-rematch-btn" onclick="rematchTalent('${id}', '${(name||'').replace(/'/g,"\\'")}')"
+                    class="text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-all active:scale-95 ${stale
+                        ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 animate-pulse'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                    Re-run Matchmaking
+                </button>`;
+
+            // Stale => the passport moved underneath the cached match. Prompt the user.
+            if (stale) {
+                showToast('Matchmaking outdated',
+                    `${name}'s passport changed. Re-run matchmaking to refresh the placement result.`, false);
+            }
+        }
+
+        // Name-view "Re-run Matchmaking": recomputes MATCH ONLY (passport untouched).
+        async function rematchTalent(id, name) {
+            const btn = document.getElementById('detail-rematch-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'Re-running…'; btn.classList.remove('animate-pulse'); }
+            try {
+                const res = await fetch(API_BASE + "/api/v1/ld/talents/" + id + "/rematch", { method: 'POST' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Re-run failed');
+                showToast('Matchmaking refreshed', `Placement re-evaluated for ${name || 'candidate'}.`, true);
+                // Re-render just the placement strip from the fresh, now-current match.
+                renderPlacementMatch(id, data.matchmaking, false, name);
+            } catch (e) {
+                if (btn) { btn.disabled = false; btn.textContent = 'Re-run Matchmaking'; }
+                showToast('Re-run failed', e.message, false);
             }
         }
 
@@ -3965,72 +4331,209 @@
             });
         }
 
+        // Populated by loadInlineMatches(); shared by the simulator.
+        window.psfMatchData = null;
+
+        function _simBand(fit) {
+            return fit >= 0.85 ? ['bg-emerald-50','text-emerald-700','border-emerald-200']
+                 : fit >= 0.65 ? ['bg-amber-50','text-amber-700','border-amber-200']
+                 : fit >= 0.40 ? ['bg-orange-50','text-orange-700','border-orange-200']
+                 : ['bg-red-50','text-red-700','border-red-200'];
+        }
+
+        // Small availability chip from a slot-info object (backend _slot_info).
+        // Always renders a chip now (including "No opening") so every card — the
+        // declared role, the top alternatives, AND the Closest-3 below the bar —
+        // shows its live availability rather than a blank space.
+        function _slotBadgeHTML(slots) {
+            if (!slots) return '';
+            if (!slots.has_req) return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-50 text-slate-400 border border-slate-200" title="No active requisition published for this role">No opening</span>`;
+            if (slots.full) return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200" title="Requisition is full — no open slots">Fully staffed</span>`;
+            return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${slots.label}</span>`;
+        }
+
+        // The "+1" highlighted card: best-fit role that actually has an open slot.
+        function _recommendedOpeningHTML(rec) {
+            if (!rec) return '';
+            const b = _simBand(rec.fit);
+            const slot = rec.slots
+                ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">${rec.slots.label}</span>` : '';
+            const note = (rec.redirected && rec.note)
+                ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2">↪ ${rec.note}</p>` : '';
+            return `
+                <div class="bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-300 rounded-xl p-3 shadow-sm">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[9px] uppercase font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full tracking-wide">★ Recommended Placement · has an opening</span>
+                        ${slot}
+                    </div>
+                    <div class="flex justify-between items-center mt-1.5">
+                        <span class="text-[13px] font-bold text-slate-800">${rec.role} <span class="text-slate-400 font-medium">@ ${rec.bu}</span></span>
+                        <span class="text-[11px] ${b[0]} ${b[1]} px-2 py-0.5 rounded-full font-bold">${rec.verdict} · ${rec.fit_pct}%</span>
+                    </div>
+                    <p class="text-[12px] text-slate-700 leading-relaxed mt-1.5">${rec.summary}</p>
+                    ${note}
+                </div>`;
+        }
+
+        // PSF numeric proficiency (0-6) -> HR-friendly band for labels.
+        function levelWord(n) {
+            n = Number(n) || 0;
+            if (n <= 0) return 'No evidence';
+            if (n <= 2) return 'Beginner';
+            if (n <= 4) return 'Intermediate';
+            return 'Expert';
+        }
+        // Plain, HR-readable reason a competency was flagged as a development area.
+        function _gapWhy(g) {
+            const need = levelWord(g.need_level).toLowerCase();
+            const base = (g.have_level === 0)
+                ? `No evidence on file yet — this role needs ${need}-level ability.`
+                : `Currently ${levelWord(g.have_level).toLowerCase()} — this role needs ${need}-level ability.`;
+            const exp = g.target_expectation ? String(g.target_expectation).trim() : '';
+            const expShort = exp ? (exp.length > 130 ? exp.slice(0, 127).replace(/[,;\s]+\S*$/, '') + '…' : exp) : '';
+            return expShort ? `${base} At ${need} level: ${expShort.charAt(0).toLowerCase() + expShort.slice(1)}` : base;
+        }
+
+        function _matchCardHTML(m, primary) {
+            const b = _simBand(m.fit);
+            const allGaps = m.gaps || [];
+            const shown = allGaps.slice(0, 3);
+            const gaps = shown.map(g => `
+                <div class="border-l-2 border-rose-200 pl-2 py-0.5">
+                    <div class="flex items-baseline gap-1.5 flex-wrap">
+                        <span class="text-[11px] font-bold text-slate-700">${g.competency}</span>
+                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-100">${levelWord(g.have_level)} → ${levelWord(g.need_level)}</span>
+                    </div>
+                    <p class="text-[10.5px] text-slate-500 leading-snug mt-0.5">${_gapWhy(g)}</p>
+                </div>`).join('');
+            const moreGaps = allGaps.length > shown.length
+                ? `<p class="text-[10px] text-slate-400 italic pl-2">+${allGaps.length - shown.length} more development area${allGaps.length - shown.length !== 1 ? 's' : ''}</p>` : '';
+            const gapsBlock = shown.length
+                ? `<div class="space-y-1 mt-1"><p class="text-[9px] uppercase font-black tracking-wide text-slate-400">Why not a fit yet</p>${gaps}${moreGaps}</div>`
+                : '';
+            const met = (m.met && m.met.length)
+                ? `<span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mt-1 inline-block">✓ ${m.met.length} required competenc${m.met.length !== 1 ? 'ies' : 'y'} already met</span>` : '';
+            const tag = primary ? `<span class="text-[9px] uppercase font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Selected role · continue</span>` : '';
+            return `<div class="bg-white ${primary ? 'border-2 border-indigo-300' : 'border border-slate-200'} rounded-xl p-3 shadow-sm">
+                <div class="flex justify-between items-center mb-0.5">
+                    <span class="text-[13px] font-bold text-slate-800">${m.role} ${tag}</span>
+                    <div class="flex items-center gap-1.5">
+                        ${_slotBadgeHTML(m.slots)}
+                        <span class="text-[11px] ${b[0]} ${b[1]} px-2 py-0.5 rounded-full font-bold">${m.verdict} · ${m.fit_pct}%</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 mb-1.5">${m.career_path}</p>
+                <p class="text-[12px] text-slate-700 leading-relaxed">${m.summary}</p>
+                ${met}
+                ${gapsBlock}
+            </div>`;
+        }
+
+        async function loadInlineMatches(talentId) {
+            const box = document.getElementById('detail-top-matches');
+            const dropdown = document.getElementById('detail-career-goal');
+            if (box) box.innerHTML = '<p class="text-slate-400 italic text-xs text-center py-4">Ranking roles…</p>';
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/ld/talents/${talentId}/company_matches`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Failed to load matches');
+                window.psfMatchData = data;
+
+                const companyLbl = document.getElementById('detail-topmatch-company');
+                if (companyLbl) companyLbl.textContent = `at ${data.company}`;
+
+                // Header slot chip: the candidate's DECLARED role availability at their BU.
+                const roleSlots = document.getElementById('detail-role-slots');
+                if (roleSlots) {
+                    const ds = data.declared_slots;
+                    if (ds && ds.has_req) {
+                        roleSlots.textContent = ds.full ? 'Fully staffed — no openings' : ds.label;
+                        roleSlots.className = 'inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full ' +
+                            (ds.full ? 'bg-slate-100 text-slate-500 border border-slate-200'
+                                     : 'bg-emerald-50 text-emerald-700 border border-emerald-200');
+                    } else {
+                        roleSlots.textContent = '';
+                        roleSlots.className = 'inline-block';
+                    }
+                }
+
+                // Top-3 section: [+1 recommended opening] + declared role card + alternatives.
+                let html = '';
+                if (data.recommended_opening) {
+                    html += _recommendedOpeningHTML(data.recommended_opening);
+                    html += `<div class="h-px bg-slate-100 my-1"></div>`;
+                }
+                if (data.declared_fit) html += _matchCardHTML(data.declared_fit, true);
+                if (data.matches.length) {
+                    const heading = data.mode === 'closest'
+                        ? `Closest ${data.matches.length} (below the ${data.min_fit_pct}% bar)`
+                        : `Top ${data.matches.length} alternatives (≥ ${data.min_fit_pct}% fit)`;
+                    html += `<p class="text-[10px] uppercase tracking-wide font-bold text-slate-400 pt-1">${heading}</p>`;
+                    if (data.mode === 'closest' && data.reason)
+                        html += `<p class="text-[11px] text-amber-700 bg-amber-50 rounded-lg px-3 py-2">${data.reason}</p>`;
+                    html += data.matches.map(m => _matchCardHTML(m, false)).join('');
+                } else if (data.reason) {
+                    html += `<p class="text-[12px] text-slate-500 py-2">${data.reason}</p>`;
+                }
+                if (box) box.innerHTML = html || '<p class="text-slate-400 italic text-xs text-center py-4">No roles to compare.</p>';
+
+                // Simulator dropdown: the same-company roles (declared + alternatives).
+                if (dropdown) {
+                    const roles = [];
+                    if (data.declared_fit) roles.push(data.declared_fit);
+                    data.matches.forEach(m => roles.push(m));
+                    dropdown.innerHTML = '<option value="">-- Choose a same-company role --</option>' +
+                        roles.map((m, i) => `<option value="${i}">${m.role} (${m.fit_pct}%)</option>`).join('');
+                    window._simRoles = roles;
+                }
+            } catch (err) {
+                if (box) box.innerHTML = `<p class="text-red-500 text-xs text-center py-4">${err.message}</p>`;
+            }
+        }
+
+        // Simulator: driven by the real same-company match the HR selects.
         function simulateCareerPath() {
-            const goal = document.getElementById('detail-career-goal').value;
+            const idx = document.getElementById('detail-career-goal').value;
             const resultBox = document.getElementById('detail-career-simulation-result');
-            
-            if (!goal) {
-                resultBox.innerHTML = `<p class="text-slate-400 italic text-center">Select a target career goal to calculate progression vectors.</p>`;
+            const roles = window._simRoles || [];
+            if (idx === '' || !roles[idx]) {
+                resultBox.innerHTML = `<p class="text-slate-400 italic text-center">Select a same-company role to see the bridging path.</p>`;
                 return;
             }
-            
+            const m = roles[idx];
+            // Build a 2-stage bridge from the actual gaps: Stage 1 = the missing
+            // (no-evidence) competencies; Stage 2 = the partial ones to deepen.
+            const missing = (m.gaps || []).filter(g => g.have_level === 0).map(g => g.competency);
+            const partial = (m.gaps || []).filter(g => g.have_level > 0).map(g => `${g.competency} (${levelWord(g.have_level)} → ${levelWord(g.need_level)})`);
+            const stage1 = missing.length ? `Build foundations: ${missing.slice(0,3).join(', ')}` : 'Reinforce core competencies';
+            const stage2 = partial.length ? `Deepen to required level: ${partial.slice(0,3).join(', ')}` : (missing.slice(3,6).length ? `Continue: ${missing.slice(3,6).join(', ')}` : 'Consolidate and apply on the job');
+            const b = _simBand(m.fit);
+
             resultBox.innerHTML = `
-                <div class="w-full flex items-center justify-center space-x-2 text-[10px] py-4">
-                    <span class="text-indigo-600 font-bold animate-pulse">Vectoring career roadmap path...</span>
-                </div>
-            `;
-            
-            setTimeout(() => {
-                let currentMatch = "85%";
-                let sprint1 = "";
-                let sprint2 = "";
-                let title = "";
-                
-                if (goal === "lead-analyst") {
-                    currentMatch = "88%";
-                    sprint1 = "Week 1-2: Quantitative Portfolio Valuation Strategies";
-                    sprint2 = "Week 3-4: Risk Analytics & Credit Hedging Architectures";
-                    title = "Lead Risk Architect";
-                } else if (goal === "director") {
-                    currentMatch = "60%";
-                    sprint1 = "Week 1-2: Big Data ETL Pipeline Orchestration (Spark/AWS)";
-                    sprint2 = "Week 3-4: Strategic Data Governance & Team Leadership";
-                    title = "Director of Business Intelligence";
-                } else if (goal === "lead-engineer") {
-                    currentMatch = "70%";
-                    sprint1 = "Week 1-2: Large-Scale Distributed Databases & Warehouses";
-                    sprint2 = "Week 3-4: Zero-Trust Cloud Network Security Configurations";
-                    title = "Principal Systems Architect";
-                }
-                
-                resultBox.innerHTML = `
-                    <div class="w-full space-y-3 font-sans text-xs">
-                        <div class="flex justify-between items-center text-[10px]">
-                            <span class="font-extrabold text-slate-550 uppercase">Estimated Compliance:</span>
-                            <span class="px-2 py-0.5 bg-indigo-50 border border-indigo-200 text-indigo-700 rounded-full font-bold uppercase">${currentMatch} Baseline</span>
+                <div class="w-full space-y-3 font-sans text-xs">
+                    <div class="flex justify-between items-center text-[10px]">
+                        <span class="font-extrabold text-slate-550 uppercase">Current fit for ${m.role}:</span>
+                        <span class="px-2 py-0.5 ${b[0]} border ${b[2]} ${b[1]} rounded-full font-bold uppercase">${m.fit_pct}% now</span>
+                    </div>
+                    <div class="relative flex justify-between items-center gap-2 pt-2 border-t border-slate-100">
+                        <div class="flex-1 bg-slate-50 border border-slate-200 rounded-lg p-2 text-center text-[9px]">
+                            <span class="block font-black text-slate-400">STAGE 1</span>
+                            <span class="text-slate-700 leading-snug font-medium block mt-0.5">${stage1}</span>
                         </div>
-                        <div class="relative flex justify-between items-center gap-2 pt-2 border-t border-slate-100">
-                            <!-- Step 1 -->
-                            <div class="flex-1 bg-slate-50 border border-slate-200 rounded-lg p-2 text-center text-[9px] hover:border-emerald-300 transition-colors">
-                                <span class="block font-black text-slate-400">STAGE 1</span>
-                                <span class="text-slate-700 leading-snug font-medium block mt-0.5">${sprint1}</span>
-                            </div>
-                            <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
-                            <!-- Step 2 -->
-                            <div class="flex-1 bg-slate-50 border border-slate-200 rounded-lg p-2 text-center text-[9px] hover:border-emerald-300 transition-colors">
-                                <span class="block font-black text-slate-400">STAGE 2</span>
-                                <span class="text-slate-700 leading-snug font-medium block mt-0.5">${sprint2}</span>
-                            </div>
-                            <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
-                            <!-- Step 3 -->
-                            <div class="flex-1 bg-emerald-50 border border-emerald-200 rounded-lg p-2 text-center text-[9px]">
-                                <span class="block font-black text-emerald-600">TARGET</span>
-                                <span class="text-emerald-800 leading-snug font-black block mt-0.5">${title}</span>
-                            </div>
+                        <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+                        <div class="flex-1 bg-slate-50 border border-slate-200 rounded-lg p-2 text-center text-[9px]">
+                            <span class="block font-black text-slate-400">STAGE 2</span>
+                            <span class="text-slate-700 leading-snug font-medium block mt-0.5">${stage2}</span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+                        <div class="flex-1 bg-emerald-50 border border-emerald-200 rounded-lg p-2 text-center text-[9px]">
+                            <span class="block font-black text-emerald-600">TARGET</span>
+                            <span class="text-emerald-800 leading-snug font-black block mt-0.5">${m.role}</span>
                         </div>
                     </div>
-                `;
-            }, 600);
+                    <p class="text-[11px] text-slate-500 leading-relaxed pt-1 border-t border-slate-100">${m.summary}</p>
+                </div>
+            `;
         }
 
         async function triggerConfiguredIngestion() {
@@ -4115,13 +4618,226 @@
                 await Promise.all([loadMetrics(), loadTalents(), loadAnalytics()]);
             } catch (err) {
                 console.error("Error loading dashboard data:", err);
+                showToast('Load Error', 'Failed to refresh dashboard data.', false);
+            }
+        }
+
+        async function checkApiStatuses() {
+            const backendStatusEl = document.getElementById('api-status-backend');
+            const geminiStatusEl = document.getElementById('api-status-gemini');
+            const groqStatusEl = document.getElementById('api-status-groq');
+            const openaiStatusEl = document.getElementById('api-status-openai');
+
+            if (!backendStatusEl || !geminiStatusEl || !groqStatusEl || !openaiStatusEl) return;
+
+            try {
+                const res = await fetch(API_BASE + "/api/v1/system/status");
+                if (res.ok) {
+                    const data = await res.json();
+                    
+                    // Backend status
+                    backendStatusEl.className = "flex items-center gap-1.5 font-semibold text-emerald-655";
+                    backendStatusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Backend';
+                    
+                    // Helper to update elements based on status
+                    const updateStatus = (el, name, status) => {
+                        if (status === "online") {
+                            el.className = "flex items-center gap-1.5 font-semibold text-emerald-655";
+                            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${name}`;
+                        } else if (status === "offline") {
+                            el.className = "flex items-center gap-1.5 font-semibold text-rose-655 animate-pulse";
+                            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> ${name} (Offline)`;
+                        } else {
+                            el.className = "flex items-center gap-1.5 font-semibold text-amber-600";
+                            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ${name} (Not Configured)`;
+                        }
+                    };
+
+                    updateStatus(geminiStatusEl, "Gemini", data.providers.Gemini);
+                    updateStatus(groqStatusEl, "Groq", data.providers.Groq);
+                    updateStatus(openaiStatusEl, "OpenAI", data.providers.OpenAI);
+                } else {
+                    throw new Error("System status returned error");
+                }
+            } catch (err) {
+                // Set all to offline
+                backendStatusEl.className = "flex items-center gap-1.5 font-semibold text-rose-655 animate-pulse";
+                backendStatusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Backend (Offline)';
+                
+                [geminiStatusEl, groqStatusEl, openaiStatusEl].forEach(el => {
+                    const rawName = el.id.split('-').pop();
+                    const capitalizedName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+                    el.className = "flex items-center gap-1.5 font-semibold text-slate-400";
+                    el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> ${capitalizedName}`;
+                });
             }
         }
 
         // Initial loading on window load
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
+            await axisInitGate();
             switchPortalPersona('L&D');
+            checkApiStatuses();
+            setInterval(checkApiStatuses, 30000);
         });
     </script>
+<!-- ---------- COMPETENCY EXPLANATION POPOVER ---------- -->
+<div id="competency-explain-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-150 max-h-[85vh] overflow-hidden flex flex-col">
+    <div class="flex justify-between items-start px-6 pt-5 pb-4 border-b border-slate-100">
+      <div>
+        <h3 id="ce-title" class="text-base font-bold text-slate-800">Competency</h3>
+        <p id="ce-status" class="text-xs mt-0.5"></p>
+      </div>
+      <button onclick="document.getElementById('competency-explain-modal').classList.add('hidden')"
+              class="text-slate-400 hover:text-slate-600 font-bold text-xl p-1">&times;</button>
+    </div>
+    <div id="ce-body" class="px-6 py-5 space-y-4 overflow-y-auto text-[13px] text-slate-700"></div>
+  </div>
+</div>
+
+<script>
+function showCompetencyExplain(row) {
+  const modal = document.getElementById('competency-explain-modal');
+  document.getElementById('ce-title').textContent = row.name;
+  const reqL = row.required_level != null ? row.required_level : Math.round((row.required || 0) / 4 * 6);
+  const curL = row.current_level  != null ? row.current_level  : Math.round((row.current  || 0) / 4 * 6);
+  const met = curL >= reqL;
+  const statusEl = document.getElementById('ce-status');
+  statusEl.textContent = met ? 'Met — the candidate is at or above the required level'
+                             : 'Needs development — below the required level for this role';
+  statusEl.className = 'text-xs mt-0.5 font-bold ' + (met ? 'text-emerald-600' : 'text-rose-600');
+
+  const lvl = (n) => levelWord(n);
+  let html = '';
+
+  html += `<div class="flex gap-4">
+      <div class="flex-1 bg-slate-50 rounded-lg p-3">
+        <p class="text-[11px] uppercase tracking-wide font-bold text-slate-400">Required</p>
+        <p class="text-sm font-bold text-slate-800">${row.required_level != null ? levelWord(row.required_level) : levelWord(Math.round(row.required))}</p>
+      </div>
+      <div class="flex-1 bg-slate-50 rounded-lg p-3">
+        <p class="text-[11px] uppercase tracking-wide font-bold text-slate-400">Candidate</p>
+        <p class="text-sm font-bold text-slate-800">${row.current_level != null ? levelWord(row.current_level) : levelWord(Math.round(row.current))}</p>
+      </div>
+  </div>`;
+
+  if (row.required_expectation) {
+    html += `<div>
+      <p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-1">What ${row.required_level ? levelWord(row.required_level).toLowerCase() + ' level' : 'this level'} requires</p>
+      <p class="leading-relaxed">${row.required_expectation}</p></div>`;
+  }
+  if (row.required_knowledge && row.required_knowledge.length) {
+    html += `<div><p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-1">Should know</p>
+      <ul class="list-disc pl-5 space-y-0.5">${row.required_knowledge.map(k => `<li>${k}</li>`).join('')}</ul></div>`;
+  }
+  if (row.required_abilities && row.required_abilities.length) {
+    html += `<div><p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-1">Should be able to</p>
+      <ul class="list-disc pl-5 space-y-0.5">${row.required_abilities.map(a => `<li>${a}</li>`).join('')}</ul></div>`;
+  }
+  html += `<div class="border-t border-slate-100 pt-3">
+      <p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-1">Why this score</p>
+      <p class="leading-relaxed text-slate-600">${row.rationale || 'No course, certificate, or project on file maps to this competency yet, so it is flagged as a development area.'}</p></div>`;
+
+  if (!row.required_expectation && (row.framework === 'legacy' || !row.framework)) {
+    html += `<p class="text-[11px] text-slate-400 italic">This role is outside the PSF-AAI framework, so only evidence-based scoring is available (no published rubric to cite).</p>`;
+  }
+
+  document.getElementById('ce-body').innerHTML = html;
+  modal.classList.remove('hidden');
+}
+</script>
+
+<!-- ---------- COMPANY MATCHES POPUP ---------- -->
+<div id="company-matches-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-150 max-h-[88vh] overflow-hidden flex flex-col">
+    <div class="flex justify-between items-start px-6 pt-5 pb-4 border-b border-slate-100">
+      <div>
+        <h3 id="cm-title" class="text-base font-bold text-slate-800">Best-fit roles</h3>
+        <p id="cm-subtitle" class="text-xs text-slate-500 mt-0.5">Open roles within the same company, ranked by PSF competency fit</p>
+      </div>
+      <button onclick="document.getElementById('company-matches-modal').classList.add('hidden')"
+              class="text-slate-400 hover:text-slate-600 font-bold text-xl p-1">&times;</button>
+    </div>
+    <div id="cm-body" class="px-6 py-5 space-y-3 overflow-y-auto"></div>
+  </div>
+</div>
+
+<script>
+function _cmBand(fit) {
+  return fit >= 0.85 ? ['bg-emerald-50','text-emerald-700']
+       : fit >= 0.65 ? ['bg-amber-50','text-amber-700']
+       : fit >= 0.40 ? ['bg-orange-50','text-orange-700']
+       : ['bg-red-50','text-red-700'];
+}
+function _cmGapChips(gaps) {
+  return (gaps || []).slice(0, 5).map(g =>
+    `<span class="text-[11px] text-red-700 bg-red-50 px-2 py-0.5 rounded-md cursor-help"
+           title="${(g.target_expectation || '').replace(/"/g, '&quot;')}">
+       ${g.competency} · ${levelWord(g.have_level)} &rarr; ${levelWord(g.need_level)}
+     </span>`).join('');
+}
+function _cmCard(m, opts) {
+  opts = opts || {};
+  const band = _cmBand(m.fit);
+  const met = (m.met && m.met.length)
+    ? `<span class="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">&#10003; ${m.met.length} met</span>` : '';
+  const ring = opts.primary ? 'border-2 border-indigo-400' : 'border border-slate-200';
+  const tag = opts.primary
+    ? `<span class="text-[10px] uppercase tracking-wide font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Your target · continue</span>`
+    : '';
+  return `
+    <div class="${ring} rounded-xl p-3.5">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm font-bold text-slate-800">${m.role} ${tag}</span>
+        <span class="text-xs ${band[0]} ${band[1]} px-2.5 py-0.5 rounded-full font-semibold">${m.verdict} · ${m.fit_pct}%</span>
+      </div>
+      <p class="text-xs text-slate-500 mb-2">${m.career_path}</p>
+      <p class="text-[13px] text-slate-700 leading-relaxed mb-2.5">${m.summary}</p>
+      <div class="flex flex-wrap gap-1.5">${_cmGapChips(m.gaps)}${met}</div>
+    </div>`;
+}
+async function showCompanyMatches(talentId) {
+  const modal = document.getElementById('company-matches-modal');
+  const body = document.getElementById('cm-body');
+  body.innerHTML = '<p class="text-sm text-slate-400 py-8 text-center">Assessing competencies and ranking roles…</p>';
+  modal.classList.remove('hidden');
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/ld/talents/${talentId}/company_matches`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Failed to load matches');
+
+    document.getElementById('cm-title').textContent = `Best-fit roles for ${data.talent_name}`;
+    document.getElementById('cm-subtitle').textContent = `Open roles at ${data.company} · ranked by PSF competency fit`;
+
+    let html = '';
+    // 1) The declared role stays front and centre — "you want this, here's your standing".
+    if (data.declared_fit) {
+      html += `<p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-1">Selected role</p>`;
+      html += _cmCard(data.declared_fit, { primary: true });
+      html += `<div class="flex items-center gap-2 my-3"><div class="flex-1 h-px bg-slate-200"></div>
+                 <span class="text-[11px] text-slate-400 font-semibold">You may continue with this — or consider these alternatives</span>
+                 <div class="flex-1 h-px bg-slate-200"></div></div>`;
+    }
+    // 2) Alternatives within the same company (already filtered by <50% rule server-side).
+    if (!data.matches.length) {
+      html += `<p class="text-sm text-slate-400 py-6 text-center">${data.reason || 'No other open roles at this company to compare against.'}</p>`;
+    } else {
+      const heading = data.mode === 'closest'
+        ? `Closest ${data.matches.length} at ${data.company} (below the ${data.min_fit_pct}% bar)`
+        : `Top ${data.matches.length} alternatives at ${data.company} (≥ ${data.min_fit_pct}% fit)`;
+      html += `<p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-1">${heading}</p>`;
+      if (data.mode === 'closest' && data.reason) {
+        html += `<p class="text-[12px] text-amber-700 bg-amber-50 rounded-lg px-3 py-2 mb-2">${data.reason}</p>`;
+      }
+      html += data.matches.map(m => _cmCard(m)).join('');
+    }
+    body.innerHTML = html;
+  } catch (err) {
+    body.innerHTML = `<p class="text-sm text-red-500 py-8 text-center">${err.message}</p>`;
+  }
+}
+</script>
+
 </body>
 </html>

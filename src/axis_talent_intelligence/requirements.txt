@@ -1,8 +1,32 @@
+# --- Web framework / server ---
 fastapi>=0.100.0
-uvicorn>=0.20.0
+uvicorn[standard]>=0.20.0
 pydantic>=2.0
+
+# --- Database (async SQLite) ---
 sqlalchemy>=2.0.0
-asyncio
 aiosqlite
+# NOTE: do NOT add "asyncio" here. It is part of the Python standard library;
+# the PyPI "asyncio" package is an obsolete backport that can break modern Python.
+
+# --- Numerics / vector search ---
+numpy
+# sentence-transformers powers the semantic matchmaker. It is HEAVY (pulls in
+# PyTorch, ~1GB+). If you don't want that, delete the line below and the code
+# automatically falls back to the built-in deterministic embedder.
+sentence-transformers
+
+# --- Job "scraper" (parses mock HTML) ---
+beautifulsoup4
+
+# --- LLM providers (all optional; app runs offline without any key) ---
+# Gemini agents (ontology / diagnostic / routing / text-to-SQL) read GEMINI_API_KEY
+google-genai
+# CrewAI orchestrator; works with Gemini, Groq, or OpenAI keys
 crewai
 openai
+
+#Configs and .env file
+python-dotenv
+python-multipart
+pdfplumber

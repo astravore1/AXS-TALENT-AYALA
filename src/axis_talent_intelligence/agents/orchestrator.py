@@ -2,6 +2,11 @@ import os
 import asyncio
 import json
 import numpy as np
+
+try:
+    from .axis_log import axis_log
+except ImportError:
+    from agents.axis_log import axis_log
 from pydantic import BaseModel, Field
 from typing import List, Dict, Any, Optional
 from sqlalchemy import create_engine, select
@@ -40,6 +45,18 @@ except ImportError:
     from agents.predictive_matchmaker import PredictiveMatchmaker
     from agents.ontology_agent import OntologyAgent
     from agents.vector_service import vector_engine
+
+# Keys that are placeholders, not real credentials. A provider only counts as
+# "configured" if its key is present AND not one of these.
+_PLACEHOLDER_KEYS = {
+    "", "replace", "changeme", "none", "null",
+    "your-groq-key-here", "your-api-key-here", "your-openai-key-here",
+    "your-key-here", "sk-proj-...",
+}
+
+
+def _valid_key(key) -> bool:
+    return bool(key) and str(key).strip().lower() not in _PLACEHOLDER_KEYS
 
 # --- Pydantic Schemas for Structured Output ---
 
@@ -147,19 +164,118 @@ def search_candidate_top_matches(query_text: str) -> str:
     return json.dumps(cleaned_results)
 
 
-# Initialize LLM pointing to Groq's cloud engine via OpenAI-compatible API
+# Initialize the orchestration LLM based on whichever provider key is set.
+# Priority: Gemini (GEMINI_API_KEY) -> Groq (GROQ_API_KEY) -> OpenAI (OPENAI_API_KEY).
+# This is what fixes the "invalid OpenAI key" error: previously the crew was
+# hard-wired to the Groq/OpenAI-compatible endpoint, so a GEMINI_API_KEY was
+# ignored and the call failed. If NO key is set (or construction fails),
+# local_llm stays None and the orchestrator runs the deterministic offline
+# fallback pipeline instead of crashing.
 local_llm = None
 if HAS_CREWAI:
+    _gemini_key = os.getenv("GEMINI_API_KEY")
+    _groq_key = os.getenv("GROQ_API_KEY")
+    _openai_key = os.getenv("OPENAI_API_KEY")
     try:
-        local_llm = LLM(
-            model="openai/gpt-4",
-            base_url="https://api.groq.com/openai/v1",
-            api_key=os.getenv("GROQ_API_KEY")
-        )
-        local_llm.model = "llama-3.3-70b-versatile"
-        local_llm.supports_function_calling = lambda: False
+        if _gemini_key:
+            local_llm = LLM(
+                model="gemini/gemini-2.5-flash",
+                api_key=_gemini_key,
+                temperature=0.2,
+            )
+        elif _groq_key:
+            local_llm = LLM(
+                model="groq/llama-3.3-70b-versatile",
+                api_key=_groq_key,
+                temperature=0.2,
+            )
+        elif _openai_key:
+            local_llm = LLM(
+                model="openai/gpt-4o-mini",
+                api_key=_openai_key,
+                temperature=0.2,
+            )
+
+        if local_llm is not None:
+            # Force prompt-based tool calling for cross-provider compatibility
+            # (the tasks are prompted to emit raw JSON, so we don't rely on the
+            # provider's native function-calling schema).
+            local_llm.supports_function_calling = lambda: False
     except Exception:
         local_llm = None
+
+# One-time startup summary of which AI providers are available (POC visibility).
+_detected_providers = [
+    name for name, keyname in (("Gemini", "GEMINI_API_KEY"), ("Groq", "GROQ_API_KEY"), ("OpenAI", "OPENAI_API_KEY"))
+    if _valid_key(os.getenv(keyname))
+]
+if not HAS_CREWAI:
+    axis_log("[AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.")
+elif _detected_providers:
+    axis_log(f"[AXIS][PROVIDER] Detected AI providers (priority order): {' -> '.join(_detected_providers)} -> Offline(deterministic)")
+else:
+    axis_log("[AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.")
+
+
+def _provider_terminal_log(message: str):
+    """
+    Writes a provider-selection line straight to the REAL terminal.
+    Uses sys.__stdout__ so the message is visible even while the streaming
+    endpoint temporarily redirects sys.stdout into an in-memory buffer.
+    This is what makes "which AI is being used" show up next to the uvicorn logs.
+    """
+    # Routed to the AXIS log file (axis.log) instead of the terminal, so the
+    # terminal stays quiet. This works even while the streaming endpoint
+    # redirects sys.stdout, because the file handler is independent of stdout.
+    try:
+        axis_log(message)
+    except Exception:
+        pass
+
+
+def build_llm_chain():
+    """
+    Builds an ORDERED list of (provider_name, LLM) for every provider whose key
+    is set, so the orchestrator can try them one after another and fall from one
+    to the next on failure (e.g. a Gemini 429 rate-limit).
+
+    Order: Gemini -> Groq -> OpenAI. Model names can be overridden with the
+    GEMINI_MODEL / GROQ_MODEL / OPENAI_MODEL environment variables.
+    Returns [] if CrewAI isn't installed or no keys are set (deterministic mode).
+    """
+    chain = []
+    if not HAS_CREWAI:
+        return chain
+
+    specs = []
+    if _valid_key(os.getenv("GEMINI_API_KEY")):
+        specs.append(("Gemini", os.getenv("GEMINI_MODEL", "gemini/gemini-2.5-flash"), os.getenv("GEMINI_API_KEY")))
+    if _valid_key(os.getenv("GROQ_API_KEY")):
+        specs.append(("Groq", os.getenv("GROQ_MODEL", "groq/llama-3.3-70b-versatile"), os.getenv("GROQ_API_KEY")))
+    if _valid_key(os.getenv("OPENAI_API_KEY")):
+        specs.append(("OpenAI", os.getenv("OPENAI_MODEL", "openai/gpt-4o-mini"), os.getenv("OPENAI_API_KEY")))
+
+    # Honour the shared circuit breaker: a provider that recently failed (429
+    # quota, 503 overload) is skipped entirely instead of being retried for
+    # every candidate. This is what stops the repeated CrewAI error storms.
+    try:
+        from .llm_chain import _breaker_open
+    except ImportError:
+        from agents.llm_chain import _breaker_open
+    skipped = [n for n, _m, _k in specs if _breaker_open(n)]
+    specs = [s for s in specs if not _breaker_open(s[0])]
+    if skipped:
+        axis_log(f"[AXIS][PROVIDER] Skipping providers on cooldown: {', '.join(skipped)}")
+
+    for name, model, key in specs:
+        try:
+            llm = LLM(model=model, api_key=key, temperature=0.2)
+            llm.supports_function_calling = lambda: False
+            chain.append((name, model, llm))
+        except Exception:
+            # Skip a provider we can't even construct; try the next one.
+            pass
+    return chain
 
 
 async def stream_agent_step_to_frontend(step_output):
@@ -212,17 +328,20 @@ async def stream_agent_step_to_frontend(step_output):
     sys.stdout.flush()
 
 
-def create_local_crew(talent_data: Dict[str, Any], surge_context: Optional[Dict[str, Any]] = None) -> "Crew":
+def create_local_crew(talent_data: Dict[str, Any], surge_context: Optional[Dict[str, Any]] = None, llm=None) -> "Crew":
     """
-    Constructs the 5-Agent sequential CrewAI orchestration flow with Ollama.
+    Constructs the 5-Agent sequential CrewAI orchestration flow.
+    Uses the `llm` passed in (one provider from build_llm_chain); if none is
+    given it falls back to the module-level local_llm.
     """
+    active_llm = llm if llm is not None else local_llm
     # 1. Ontology Agent
     ontology_agent = Agent(
         role="Taxonomy Framework Builder",
         goal="Translate candidate academic courses and certifications into standard corporate frameworks.",
         backstory="You are an expert academic taxonomy translator. You take course names and certifications and align them precisely to industry standard corporate skills.",
         verbose=False,
-        llm=local_llm,
+        llm=active_llm,
         max_iter=1
     )
     
@@ -232,7 +351,7 @@ def create_local_crew(talent_data: Dict[str, Any], surge_context: Optional[Dict[
         goal="Perform gap analysis and calculate the overall readiness score for the candidate based on target requirements and their skills.",
         backstory="You are a detailed talent performance profiler. You evaluate candidate skills against target roles to identify critical proficiency gaps and compute a readiness score.",
         verbose=False,
-        llm=local_llm,
+        llm=active_llm,
         tools=[fetch_active_vacancies],
         max_iter=1
     )
@@ -243,7 +362,7 @@ def create_local_crew(talent_data: Dict[str, Any], surge_context: Optional[Dict[
         goal="Structure a 4-week personalized learning pathway with module topics and status notes (Active or Bypassed).",
         backstory="You are an educational curriculum router. You design week-by-week learning paths that target the candidate's skill gaps while bypassing their existing competencies.",
         verbose=False,
-        llm=local_llm,
+        llm=active_llm,
         max_iter=1
     )
     
@@ -253,7 +372,7 @@ def create_local_crew(talent_data: Dict[str, Any], surge_context: Optional[Dict[
         goal="Analyze the candidate's skill passport and evaluate alignment against active corporate Business Unit (BU) vacancies.",
         backstory="You are a predictive corporate placement specialist. You calculate matchmaking confidence scores and produce detailed, analytical placement justifications.",
         verbose=False,
-        llm=local_llm,
+        llm=active_llm,
         tools=[search_candidate_top_matches],
         max_iter=1
     )
@@ -268,7 +387,7 @@ def create_local_crew(talent_data: Dict[str, Any], surge_context: Optional[Dict[
             "and that the proficiencies listed in the final payload's diagnostic.skills_assessment perfectly mirror the original target role requirements and corporate definitions."
         ),
         verbose=False,
-        llm=local_llm,
+        llm=active_llm,
         max_iter=1
     )
     
@@ -433,27 +552,59 @@ class LiveAgentOrchestrator:
 
     async def execute_talent_pipeline_stream(self, talent_data: Dict[str, Any], surge_context: Optional[Dict[str, Any]] = None):
         """
-        Asynchronously executes the multi-agent pipeline and yields captured sys.stdout log lines in real-time.
-        Yields JSON status tokens sequentially representing: 'ONTOLOGY', 'DIAGNOSTIC', 'ROUTING', and 'MATCHMAKING'.
+        Executes the multi-agent pipeline and streams JSON status tokens in real-time.
+
+        Provider cascade: tries every configured provider in order
+        (Gemini -> Groq -> OpenAI). If one fails (e.g. a 429 rate-limit / quota),
+        it announces the shift in the log stream and tries the next provider.
+        If all providers fail (or none are configured), it drops to the offline
+        deterministic engine. The pipeline therefore never hard-fails.
         """
         import sys
         import io
         import json
         from concurrent.futures import ThreadPoolExecutor
 
-        executor = ThreadPoolExecutor(max_workers=1)
-        buffer = io.StringIO()
-        old_stdout = sys.stdout
-        sys.stdout = buffer
-        
-        current_status = "ONTOLOGY" # Default starting step
-        
-        def run_kickoff():
-            if not HAS_CREWAI or local_llm is None:
-                raise ConnectionError("Local model connection is not registered or CrewAI is missing.")
-            
-            # Kickoff Crew
-            crew = create_local_crew(talent_data, surge_context=surge_context)
+        current_status = "ONTOLOGY"  # Default starting step
+
+        def _filter_line(line, status):
+            """Filters/relabels a raw stdout log line. Returns (emit, line, status)."""
+            if not line.strip():
+                return (False, line, status)
+            if "SURGE:" in line or "ACCELERATION:" in line:
+                return (False, line, status)
+            line_upper = line.upper()
+            allowed_prefixes = ["ONTOLOGY_AGENT |", "DIAGNOSTIC_AGENT |", "ROUTING_AGENT |", "PREDICTIVE_MATCHMAKER |"]
+            if not any(p in line_upper for p in allowed_prefixes):
+                return (False, line, status)
+            if "SEARCH_CANDIDATE_TOP_MATCHES" in line_upper:
+                line = "PREDICTIVE_MATCHMAKER | SIMULATION: Recalculating dense vector similarity metrics across current business unit demands..."
+            elif "FETCH_ACTIVE_VACANCIES" in line_upper:
+                line = "DIAGNOSTIC_AGENT | SIMULATION: Fetching latest vacancies and target requirements from active slots database..."
+            if "ONTOLOGY_AGENT" in line_upper or "TAXONOMY" in line_upper:
+                status = "ONTOLOGY"
+            elif "DIAGNOSTIC_AGENT" in line_upper or "PROFILED" in line_upper or "GAP" in line_upper:
+                status = "DIAGNOSTIC"
+            elif "ROUTING_AGENT" in line_upper or "PATHWAY" in line_upper:
+                status = "ROUTING"
+            elif "PREDICTIVE_MATCHMAKER" in line_upper or "MATCHED" in line_upper:
+                status = "MATCHMAKING"
+            return (True, line, status)
+
+        def _final_token(fr, fallback=False):
+            mc = fr.matchmaking.match_confidence
+            pct = int(mc * 100) if mc <= 1.0 else int(mc)
+            role = talent_data.get("role", "Generalist")
+            bu = talent_data.get("target_bu", "General BU")
+            suffix = " (Fallback Mode)" if fallback else ""
+            return json.dumps({
+                "status": "MATCHMAKING",
+                "message": f"PREDICTIVE_MATCHMAKER | MATCHED: Calculated {pct}% alignment index to {role} vacancy at {bu}{suffix}.",
+                "data": json.loads(fr.model_dump_json())
+            })
+
+        def run_kickoff(_llm):
+            crew = create_local_crew(talent_data, surge_context=surge_context, llm=_llm)
             crew_output = crew.kickoff(inputs={"talent_data": str(talent_data)})
             if type(crew_output).__name__ == "CrewStreamingOutput":
                 for _ in crew_output:
@@ -461,7 +612,6 @@ class LiveAgentOrchestrator:
                 final_output = crew_output.result
             else:
                 final_output = crew_output
-                
             if not final_output or not final_output.raw:
                 raise ValueError("CrewAI computation did not return the expected structured output schema.")
             raw_text = final_output.raw.strip()
@@ -473,133 +623,140 @@ class LiveAgentOrchestrator:
             data = json.loads(raw_text)
             return FinalOrchestrationResult.model_validate(data)
 
+        chain = build_llm_chain()
+        executor = ThreadPoolExecutor(max_workers=1)
+        buffer = io.StringIO()
+        old_stdout = sys.stdout
+        sys.stdout = buffer
+
+        success = False
+        final_result = None
+        last_position = 0
+
+        cand_name = talent_data.get("name", "?")
+        if chain:
+            _provider_terminal_log(
+                f"[AXIS][PROVIDER] Provider chain for '{cand_name}': "
+                + " -> ".join(n for n, _m, _l in chain)
+                + " -> Offline(deterministic)"
+            )
+        else:
+            _provider_terminal_log(
+                f"[AXIS][PROVIDER] No LLM providers configured -> using OFFLINE deterministic engine for '{cand_name}'."
+            )
+
         try:
-            crew_future = executor.submit(run_kickoff)
-            
-            last_position = 0
-            while not crew_future.done():
-                await asyncio.sleep(0.1)
-                # Read new lines from buffer
-                buffer.seek(last_position)
-                new_logs = buffer.read()
-                last_position = buffer.tell()
-                
-                if new_logs:
-                    lines = new_logs.splitlines()
-                    for line in lines:
-                        if not line.strip():
-                            continue
-                        
-                        # Strip mock strings
-                        if "SURGE:" in line or "ACCELERATION:" in line:
-                            continue
-                            
-                        line_upper = line.upper()
-                        allowed_prefixes = ["ONTOLOGY_AGENT |", "DIAGNOSTIC_AGENT |", "ROUTING_AGENT |", "PREDICTIVE_MATCHMAKER |"]
-                        if not any(p in line_upper for p in allowed_prefixes):
-                            continue
-                            
-                        # Replace tool/search traces with clean executive summaries
-                        if "SEARCH_CANDIDATE_TOP_MATCHES" in line_upper:
-                            line = "PREDICTIVE_MATCHMAKER | SIMULATION: Recalculating dense vector similarity metrics across current business unit demands..."
-                        elif "FETCH_ACTIVE_VACANCIES" in line_upper:
-                            line = "DIAGNOSTIC_AGENT | SIMULATION: Fetching latest vacancies and target requirements from active slots database..."
-                            
-                        if "ONTOLOGY_AGENT" in line_upper or "TAXONOMY" in line_upper:
-                            current_status = "ONTOLOGY"
-                        elif "DIAGNOSTIC_AGENT" in line_upper or "PROFILED" in line_upper or "GAP" in line_upper:
-                            current_status = "DIAGNOSTIC"
-                        elif "ROUTING_AGENT" in line_upper or "PATHWAY" in line_upper:
-                            current_status = "ROUTING"
-                        elif "PREDICTIVE_MATCHMAKER" in line_upper or "MATCHED" in line_upper:
-                            current_status = "MATCHMAKING"
-                            
+            for idx, (provider_name, model_name, llm) in enumerate(chain):
+                _provider_terminal_log(
+                    f"[AXIS][PROVIDER] --> Trying {provider_name} ({model_name}) for '{cand_name}'..."
+                )
+                yield json.dumps({
+                    "status": current_status,
+                    "message": f"SYSTEM | PROVIDER: Attempting live orchestration via {provider_name} ({model_name})..."
+                })
+
+                crew_future = executor.submit(run_kickoff, llm)
+
+                while not crew_future.done():
+                    await asyncio.sleep(0.1)
+                    buffer.seek(last_position)
+                    new_logs = buffer.read()
+                    last_position = buffer.tell()
+                    for line in new_logs.splitlines():
+                        emit, out_line, current_status = _filter_line(line, current_status)
+                        if emit:
+                            yield json.dumps({"status": current_status, "message": out_line})
+
+                try:
+                    final_result = crew_future.result()
+                    # Drain any trailing logs from a successful run
+                    buffer.seek(last_position)
+                    remaining = buffer.read()
+                    last_position = buffer.tell()
+                    for line in remaining.splitlines():
+                        emit, out_line, current_status = _filter_line(line, current_status)
+                        if emit:
+                            yield json.dumps({"status": current_status, "message": out_line})
+                    success = True
+                    _provider_terminal_log(
+                        f"[AXIS][PROVIDER] ==> SUCCESS: {provider_name} ({model_name}) handled '{cand_name}'."
+                    )
+                    yield json.dumps({
+                        "status": current_status,
+                        "message": f"SYSTEM | PROVIDER: {provider_name} ({model_name}) succeeded -- live AI orchestration used."
+                    })
+                    break  # This provider worked -> stop cascading
+                except Exception as provider_err:
+                    err_msg = str(provider_err)
+                    err_upper = err_msg.upper()
+                    is_rate = ("429" in err_msg or "RESOURCE_EXHAUSTED" in err_upper
+                               or "QUOTA" in err_upper or "RATE LIMIT" in err_upper
+                               or "RATELIMIT" in err_upper)
+                    reason = "rate limit / quota exceeded" if is_rate else (err_msg[:120] or "unknown error")
+                    # Open the shared circuit breaker for this provider so the NEXT
+                    # candidate doesn't retry a provider we already know is down.
+                    try:
+                        try:
+                            from .llm_chain import _trip
+                        except ImportError:
+                            from agents.llm_chain import _trip
+                        cd = _trip(provider_name, provider_err)
+                        _provider_terminal_log(
+                            f"[AXIS][PROVIDER] {provider_name} disabled for {cd}s (circuit breaker)."
+                        )
+                    except Exception:
+                        pass
+                    # Skip past the noisy traceback lines this failure just printed
+                    buffer.seek(0, io.SEEK_END)
+                    last_position = buffer.tell()
+                    next_provider = chain[idx + 1][0] if (idx + 1) < len(chain) else None
+                    _provider_terminal_log(
+                        f"[AXIS][PROVIDER] xx FAILED: {provider_name} ({reason}). "
+                        + (f"Shifting to {next_provider}." if next_provider else "No providers left -> OFFLINE engine.")
+                    )
+                    if next_provider:
                         yield json.dumps({
                             "status": current_status,
-                            "message": line
+                            "message": f"SYSTEM | PROVIDER: {provider_name} failed ({reason}) -- shifting to {next_provider}..."
                         })
-            
-            # Wait for final result (raises exception if background task raised one)
-            final_result = crew_future.result()
-            
-            buffer.seek(last_position)
-            remaining_logs = buffer.read()
-            if remaining_logs:
-                for line in remaining_logs.splitlines():
-                    if line.strip():
-                        if "SURGE:" in line or "ACCELERATION:" in line:
-                            continue
-                        line_upper = line.upper()
-                        allowed_prefixes = ["ONTOLOGY_AGENT |", "DIAGNOSTIC_AGENT |", "ROUTING_AGENT |", "PREDICTIVE_MATCHMAKER |"]
-                        if not any(p in line_upper for p in allowed_prefixes):
-                            continue
-                            
-                        # Replace tool/search traces with clean executive summaries
-                        if "SEARCH_CANDIDATE_TOP_MATCHES" in line_upper:
-                            line = "PREDICTIVE_MATCHMAKER | SIMULATION: Recalculating dense vector similarity metrics across current business unit demands..."
-                        elif "FETCH_ACTIVE_VACANCIES" in line_upper:
-                            line = "DIAGNOSTIC_AGENT | SIMULATION: Fetching latest vacancies and target requirements from active slots database..."
-                            
-                        if "ONTOLOGY_AGENT" in line_upper or "TAXONOMY" in line_upper:
-                            current_status = "ONTOLOGY"
-                        elif "DIAGNOSTIC_AGENT" in line_upper or "PROFILED" in line_upper or "GAP" in line_upper:
-                            current_status = "DIAGNOSTIC"
-                        elif "ROUTING_AGENT" in line_upper or "PATHWAY" in line_upper:
-                            current_status = "ROUTING"
-                        elif "PREDICTIVE_MATCHMAKER" in line_upper or "MATCHED" in line_upper:
-                            current_status = "MATCHMAKING"
+                    else:
                         yield json.dumps({
                             "status": current_status,
-                            "message": line
+                            "message": f"SYSTEM | PROVIDER: {provider_name} failed ({reason}) -- no providers left, switching to offline engine..."
                         })
-            
-            # Yield final matchmaking result matching the schema
-            match_pct = int(final_result.matchmaking.match_confidence * 100) if final_result.matchmaking.match_confidence <= 1.0 else int(final_result.matchmaking.match_confidence)
-            role = talent_data.get("role", "Generalist")
-            bu = talent_data.get("target_bu", "General BU")
-            
-            yield json.dumps({
-                "status": "MATCHMAKING",
-                "message": f"PREDICTIVE_MATCHMAKER | MATCHED: Calculated {match_pct}% alignment index to {role} vacancy at {bu}.",
-                "data": json.loads(final_result.model_dump_json())
-            })
+                    # loop continues to next provider
+
+            if success and final_result is not None:
+                yield _final_token(final_result, fallback=False)
+            else:
+                # No provider succeeded (all failed, or none configured) -> deterministic engine
+                if not chain:
+                    yield json.dumps({
+                        "status": "ONTOLOGY",
+                        "message": "SYSTEM | FAILSAFE: No LLM provider configured. Running offline deterministic engine..."
+                    })
+                final_result = self.generate_fallback_result(talent_data, surge_context=surge_context)
+                _provider_terminal_log(
+                    f"[AXIS][PROVIDER] ==> OFFLINE deterministic engine produced result for '{cand_name}'."
+                )
+                yield json.dumps({"status": "DIAGNOSTIC", "message": "SYSTEM | FALLBACK: Analyzing candidate profile and gap matrix directly."})
+                yield json.dumps({"status": "ROUTING", "message": "SYSTEM | FALLBACK: Formulating learning path curriculum blocks."})
+                yield _final_token(final_result, fallback=True)
 
         except Exception as e:
-            # Aggressively catch all potential framework failures, including openai.OpenAIError, openai.RateLimitError, and standard RuntimeError
+            # Last-resort safety net so the stream always returns a result
             err_msg = str(e)
-            print(f"SYSTEM | CrewAI execution failed: {err_msg}. Triggering dynamic failsafe fallback.")
-            
-            # Immediately broadcast a clean system notification token
+            _provider_terminal_log(
+                f"[AXIS][PROVIDER] xx Orchestration error ({err_msg[:120]}) -> OFFLINE deterministic engine for '{cand_name}'."
+            )
             yield json.dumps({
                 "status": "ONTOLOGY",
-                "message": "SYSTEM | FAILSAFE: Cloud API limits exceeded. Switching dynamically to offline deterministic fallback engine..."
+                "message": f"SYSTEM | FAILSAFE: Orchestration error ({err_msg[:120]}). Switching to offline deterministic engine..."
             })
-            
-            # Run the custom rule-based heuristics code to populate metrics blocks
             final_result = self.generate_fallback_result(talent_data, surge_context=surge_context)
-            
-            # Yield sequential fallback milestone status messages to drive frontend progress loaders
-            yield json.dumps({
-                "status": "DIAGNOSTIC",
-                "message": "SYSTEM | FALLBACK: Analyzing candidate profile and gap matrix directly."
-            })
-            yield json.dumps({
-                "status": "ROUTING",
-                "message": "SYSTEM | FALLBACK: Formulating learning path curriculum blocks."
-            })
-            
-            match_pct = int(final_result.matchmaking.match_confidence * 100) if final_result.matchmaking.match_confidence <= 1.0 else int(final_result.matchmaking.match_confidence)
-            role = talent_data.get("role", "Generalist")
-            bu = talent_data.get("target_bu", "General BU")
-            
-            yield json.dumps({
-                "status": "MATCHMAKING",
-                "message": f"PREDICTIVE_MATCHMAKER | MATCHED: Calculated {match_pct}% alignment index to {role} vacancy at {bu} (Fallback Mode).",
-                "data": json.loads(final_result.model_dump_json())
-            })
-            
+            yield _final_token(final_result, fallback=True)
+
         finally:
-            # Restore stdout
             sys.stdout = old_stdout
             executor.shutdown(wait=False)
 

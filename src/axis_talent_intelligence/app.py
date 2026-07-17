@@ -1,15 +1,26 @@
 import os
+import time
 import random
 import asyncio
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
+
+# Route third-party tracebacks (CrewAI/Gemini/OpenAI 429s) to axis_errors.log
+# instead of the terminal. Set AXIS_ERRORS_CONSOLE=1 to see them live again.
+try:
+    from agents.axis_log import install_error_capture
+except ImportError:
+    from .agents.axis_log import install_error_capture
+install_error_capture()
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import select
-
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parent / ".env")
 # Import database models and engine
 try:
     from database.models import AsyncSessionLocal, TalentRoster, BUDemand, engine, Base
@@ -29,6 +40,23 @@ try:
             from sqlalchemy import text
             with sync_engine.connect() as conn:
                 conn.execute(text("ALTER TABLE talent_roster ADD COLUMN pathway_overrides JSON"))
+                conn.commit()
+        except Exception:
+            pass
+        # Add passport_json column dynamically if missing (cached agent output)
+        try:
+            from sqlalchemy import text
+            with sync_engine.connect() as conn:
+                conn.execute(text("ALTER TABLE talent_roster ADD COLUMN passport_json JSON"))
+                conn.commit()
+        except Exception:
+            pass
+        # Add projects and extracurriculars columns dynamically
+        try:
+            from sqlalchemy import text
+            with sync_engine.connect() as conn:
+                conn.execute(text("ALTER TABLE talent_roster ADD COLUMN projects JSON"))
+                conn.execute(text("ALTER TABLE talent_roster ADD COLUMN extracurriculars JSON"))
                 conn.commit()
         except Exception:
             pass
@@ -68,6 +96,8 @@ seed_talents: List[Dict[str, Any]] = [
             {"skill": "SQL", "score": 0.85},
             {"skill": "Quantitative Modeling", "score": 0.90}
         ],
+        "projects": ["Financial Forecasting Model Capstone"],
+        "extracurriculars": ["Mapua Finance Club President", "Investment Society"],
         "gaps": ["R Programming"],
         "status": "DEPLOYMENT_READY"
     },
@@ -85,6 +115,8 @@ seed_talents: List[Dict[str, Any]] = [
             {"skill": "Stakeholder Management", "score": 0.90},
             {"skill": "Jira", "score": 0.92}
         ],
+        "projects": ["Enterprise System Rollout Simulation"],
+        "extracurriculars": ["Student Council Organizer", "Debate Society"],
         "gaps": ["Budget Estimation"],
         "status": "DEPLOYMENT_READY"
     },
@@ -102,6 +134,8 @@ seed_talents: List[Dict[str, Any]] = [
             {"skill": "Spark", "score": 0.80},
             {"skill": "Data Pipelines", "score": 0.82}
         ],
+        "projects": ["Real-time E-commerce Analytics Pipeline"],
+        "extracurriculars": ["Google Developer Student Club Lead"],
         "gaps": ["Cloud Architecture (AWS)"],
         "status": "DEPLOYMENT_READY"
     },
@@ -203,6 +237,8 @@ seed_talents: List[Dict[str, Any]] = [
             {"skill": "Spark", "score": 0.80},
             {"skill": "Data Pipelines", "score": 0.82}
         ],
+        "projects": ["IoT Sensor Data Aggregation Framework"],
+        "extracurriculars": ["Hackathon Winner 2024", "Mapua Tech Innovators"],
         "gaps": ["Cloud Architecture (AWS)"],
         "status": "DEPLOYMENT_READY"
     }
@@ -254,8 +290,12 @@ async def lifespan(app: FastAPI):
                     status=t["status"],
                     academic_records=t["academic_records"],
                     certifications=t["certifications"],
+                    projects=t.get("projects", []),
+                    extracurriculars=t.get("extracurriculars", []),
                     gaps=t.get("gaps", [])
                 )
+                # Insert fast; the passport is computed by the background task
+                # AFTER the server is up, so startup doesn't block on the AI.
                 session.add(db_t)
             await session.commit()
             
@@ -290,11 +330,20 @@ async def lifespan(app: FastAPI):
                 "status": t.status,
                 "academic_records": t.academic_records,
                 "certifications": t.certifications,
-                "gaps": t.gaps or []
+                "projects": getattr(t, "projects", None) or [],
+                "extracurriculars": getattr(t, "extracurriculars", None) or [],
+                "gaps": getattr(t, "gaps", None) or []
             }
             vector_engine.register_candidate_vector(candidate_dict)
-            
+    
+    # Server is ready to accept requests now. Compute passports in the
+    # background so the UI can show a "processing" state via /api/v1/status.
+    app.state.compute_task = asyncio.create_task(_background_compute())
     yield
+    # Shutdown: stop the background task if it's still running.
+    _task = getattr(app.state, "compute_task", None)
+    if _task and not _task.done():
+        _task.cancel()
 
 app = FastAPI(
     title="AXIS Talent Intelligence API",
@@ -315,6 +364,13 @@ app.add_middleware(
 # Instantiate AI Agents
 ontology_agent = OntologyAgent()
 diagnostic_agent = DiagnosticAgent(ontology_agent=ontology_agent)
+
+# --- PSF matchmaker (same-company, top-3 qualitative matching) ---
+try:
+    from agents.psf_matchmaker import PSFMatchmaker
+except ImportError:
+    from .agents.psf_matchmaker import PSFMatchmaker
+psf_matchmaker = PSFMatchmaker()
 routing_agent = RoutingAgent()
 matchmaker = PredictiveMatchmaker(routing_agent=routing_agent)
 live_orchestrator = LiveAgentOrchestrator()
@@ -395,7 +451,8 @@ class AcademicRecord(BaseModel):
 
 class Certification(BaseModel):
     skill: str
-    score: float
+    score: float = 0.0
+    kind: str = "skill"
 
 class AddTalentRequest(BaseModel):
     name: str
@@ -403,6 +460,8 @@ class AddTalentRequest(BaseModel):
     target_bu: str
     academic_records: List[AcademicRecord]
     certifications: Optional[List[Certification]] = []
+    projects: Optional[List[str]] = []
+    extracurriculars: Optional[List[str]] = []
 
 class OverridePathwayRequest(BaseModel):
     module_id: str
@@ -457,6 +516,188 @@ def apply_pathway_overrides(talent_id: str, pathway: List[Dict[str, Any]]) -> Li
                     week["status"] = "Active"
                     week["notes"] = notes if notes else "Re-activated to pathway by L&D Administrator."
     return pathway
+
+# --- Passport cache helpers ---
+def _candidate_dict(t_db) -> Dict[str, Any]:
+    """Builds the plain candidate dict the agents expect from a DB row."""
+    # Inject dynamically bypassed modules as acquired skills (certifications)
+    certs = list(t_db.certifications) if t_db.certifications else []
+    if t_db.pathway_overrides:
+        for override in t_db.pathway_overrides:
+            if override.get("action") == "BYPASS":
+                module_id = override.get("module_id", "")
+                if isinstance(module_id, str) and not module_id.lower().startswith("week") and not module_id.isdigit():
+                    # If the module ID is a skill name, credit it.
+                    certs.append({"skill": module_id, "score": 1.0})
+
+    return {
+        "id": t_db.id,
+        "name": t_db.name,
+        "role": t_db.role,
+        "target_bu": t_db.target_bu,
+        "readiness_score": t_db.readiness_score,
+        "status": t_db.status,
+        "academic_records": t_db.academic_records,
+        "certifications": certs,
+        "projects": t_db.projects or [],
+        "extracurriculars": t_db.extracurriculars or [],
+        "gaps": t_db.gaps or []
+    }
+
+def _rev() -> int:
+    """A monotonic revision stamp (nanosecond clock). Used to decide whether the
+    cached matchmaking is still in sync with the cached passport."""
+    return time.time_ns()
+
+def compute_passport_bundle(candidate: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Runs the (AI or offline) agent pipeline ONCE and returns the cacheable bundle.
+    Call this on WRITES only (seed / add / reassess / reset), never on reads.
+
+    The bundle carries TWO independently-refreshable artifacts, each with its own
+    revision stamp:
+      * passport + pathway  -> refreshed by the View modal's "Re-run" (passport-only)
+      * match               -> refreshed by the name view's "Re-run Matchmaking"
+    Every fresh passport gets a new `passport_rev`; the match (filled lazily) is
+    stamped with `match_rev`. When `match_rev != passport_rev` the matchmaking is
+    STALE (the passport moved underneath it) and the name view prompts a re-run.
+    """
+    passport = diagnostic_agent.generate_skill_passport(candidate)
+    pathway = routing_agent.generate_4week_pathway(passport)
+    return {"passport": passport, "pathway": pathway, "passport_rev": _rev()}
+
+def _fill_match(bundle: Dict[str, Any], candidate: Dict[str, Any]) -> Dict[str, Any]:
+    """Compute the vector match ONCE and stamp it in-sync with the current passport.
+    Mutates and returns the bundle. Used for the lazy first-time fill AND the
+    name view's explicit 'Re-run Matchmaking'."""
+    bundle["match"] = _compute_match(candidate)
+    bundle["match_rev"] = bundle.get("passport_rev")
+    return bundle
+
+def _match_stale(bundle: Dict[str, Any]) -> bool:
+    """True when a match exists but was computed against an older passport, i.e.
+    the passport was re-run afterwards. Absent match is NOT 'stale' (it just needs
+    a first-time fill)."""
+    return bool(bundle.get("match")) and bundle.get("match_rev") != bundle.get("passport_rev")
+
+def _compute_match(candidate: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Runs the predictive matchmaker ONCE for a candidate and returns a plain dict.
+
+    This is the ONLY LLM-billed part of the diagnostic modal (the matchmaker
+    fires ~2 provider calls internally: the sprint pathway + the eligibility/
+    readiness justification). It is isolated here so every call site caches the
+    exact same shape, and so a provider failure degrades to a safe fallback
+    instead of blanking the modal. Kept OUT of compute_passport_bundle on
+    purpose: the match is filled lazily on first View, not eagerly at
+    seed/add time (see diagnostic_view), so a candidate nobody opens never
+    costs a match call.
+    """
+    try:
+        return matchmaker.match_talent_to_bus(candidate)
+    except Exception as e:
+        return {"match_confidence": 0.0,
+                "agent_justification": f"Matchmaking unavailable: {str(e)[:120]}"}
+
+async def ensure_passport(session, t_db) -> Dict[str, Any]:
+    """
+    Returns the cached bundle for a candidate. If it's missing (e.g. a row that
+    existed before this feature was added), it computes it once and stores it,
+    so the next read is instant. This is the only place a read may compute.
+    Runs the (blocking) compute in a thread so it never freezes the event loop.
+    """
+    if t_db.passport_json:
+        return t_db.passport_json
+    bundle = await asyncio.to_thread(compute_passport_bundle, _candidate_dict(t_db))
+    t_db.passport_json = bundle
+    await session.commit()
+    return bundle
+
+# --- First-run initialization status (for the UI "processing" screen) ---
+INIT_STATUS: Dict[str, Any] = {"ready": False, "phase": "starting", "done": 0, "total": 0}
+
+async def _background_compute():
+    """
+    Fills passport_json for any candidate that doesn't have it yet, updating
+    INIT_STATUS so the frontend can show progress. Runs after the server is up.
+    Each candidate's compute runs in a thread, so the loop stays responsive and
+    /api/v1/status keeps answering while this works.
+    """
+    try:
+        async with AsyncSessionLocal() as session:
+            rows = (await session.execute(select(TalentRoster))).scalars().all()
+            pending = [r for r in rows if not r.passport_json]
+            INIT_STATUS["total"] = len(rows)
+            INIT_STATUS["done"] = len(rows) - len(pending)
+            INIT_STATUS["phase"] = "processing" if pending else "ready"
+            for r in pending:
+                bundle = await asyncio.to_thread(compute_passport_bundle, _candidate_dict(r))
+                r.passport_json = bundle
+                await session.commit()
+                INIT_STATUS["done"] += 1
+        INIT_STATUS["ready"] = True
+        INIT_STATUS["phase"] = "ready"
+    except asyncio.CancelledError:
+        raise
+    except Exception as e:
+        # Never leave the UI blocked; report ready with an error note.
+        INIT_STATUS["ready"] = True
+        INIT_STATUS["phase"] = "error"
+        INIT_STATUS["error"] = str(e)[:200]
+
+# --- Initialization status endpoint ---
+@app.get("/api/v1/status")
+async def get_init_status():
+    """
+    Reports first-run/background processing progress so the UI can show a
+    'processing candidates (x/total)' screen and hold off loading until ready.
+    """
+    return INIT_STATUS
+
+@app.get("/api/v1/system/status")
+async def get_system_status():
+    import os
+    try:
+        from agents.llm_chain import _valid, _breaker_open, HAS_GENAI, HAS_OPENAI_SDK
+    except ImportError:
+        from .agents.llm_chain import _valid, _breaker_open, HAS_GENAI, HAS_OPENAI_SDK
+
+    # Gemini
+    gemini_key = os.getenv("GEMINI_API_KEY", "")
+    if not (HAS_GENAI and _valid(gemini_key)):
+        gemini_status = "unconfigured"
+    elif _breaker_open("Gemini"):
+        gemini_status = "offline"
+    else:
+        gemini_status = "online"
+
+    # Groq
+    groq_key = os.getenv("GROQ_API_KEY", "")
+    if not (HAS_OPENAI_SDK and _valid(groq_key)):
+        groq_status = "unconfigured"
+    elif _breaker_open("Groq"):
+        groq_status = "offline"
+    else:
+        groq_status = "online"
+
+    # OpenAI
+    openai_key = os.getenv("OPENAI_API_KEY", "")
+    if not (HAS_OPENAI_SDK and _valid(openai_key)):
+        openai_status = "unconfigured"
+    elif _breaker_open("OpenAI"):
+        openai_status = "offline"
+    else:
+        openai_status = "online"
+
+    return {
+        "status": "online",
+        "backend": "online",
+        "providers": {
+            "Gemini": gemini_status,
+            "Groq": groq_status,
+            "OpenAI": openai_status
+        }
+    }
 
 # --- Talent Domain Endpoints ---
 
@@ -565,24 +806,14 @@ async def get_talents(status: Optional[str] = "DEPLOYMENT_READY"):
         else:
             result = await session.execute(select(TalentRoster))
         talents = result.scalars().all()
-        
-    filtered_passports = []
-    for t_db in talents:
-        if t_db.id == "T011":
-            continue
-        candidate = {
-            "id": t_db.id,
-            "name": t_db.name,
-            "role": t_db.role,
-            "target_bu": t_db.target_bu,
-            "readiness_score": t_db.readiness_score,
-            "status": t_db.status,
-            "academic_records": t_db.academic_records,
-            "certifications": t_db.certifications,
-            "gaps": t_db.gaps or []
-        }
-        passport = diagnostic_agent.generate_skill_passport(candidate)
-        filtered_passports.append(passport)
+
+        filtered_passports = []
+        for t_db in talents:
+            if t_db.id == "T011":
+                continue
+            # Read the cached passport (computed on write); no AI call here.
+            bundle = await ensure_passport(session, t_db)
+            filtered_passports.append(bundle["passport"])
     return filtered_passports
 
 @app.get("/api/v1/ld/bus")
@@ -629,17 +860,10 @@ async def run_matchmaking(req: Optional[MatchmakingRequest] = None, talent_ids: 
         for t_db in talents:
             if t_db.id == "T011":
                 continue
-            candidate = {
-                "id": t_db.id,
-                "name": t_db.name,
-                "role": t_db.role,
-                "target_bu": t_db.target_bu,
-                "readiness_score": t_db.readiness_score,
-                "status": t_db.status,
-                "academic_records": t_db.academic_records,
-                "certifications": t_db.certifications,
-                "gaps": t_db.gaps or []
-            }
+            # _candidate_dict() carries projects + extracurriculars (and credits
+            # BYPASS overrides). Hand-building the dict here dropped both, which
+            # froze Experiential (20%) and Cultural (10%) at the neutral prior.
+            candidate = _candidate_dict(t_db)
             candidates_list.append(candidate)
             
         active_candidates = [c for c in candidates_list if c["status"] == "DEPLOYMENT_READY" and c["id"] != "T011"]
@@ -655,6 +879,89 @@ async def run_matchmaking(req: Optional[MatchmakingRequest] = None, talent_ids: 
 
     return StreamingResponse(trace_generator(), media_type="text/event-stream")
 
+def _slot_info(d: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """HR-friendly slot status for a requisition row (or None when no req exists).
+    `open` = remaining vacancies, `total` = open + filled."""
+    if not d:
+        return {"has_req": False, "open": 0, "total": 0, "full": False,
+                "tone": "none", "label": "No active requisition"}
+    open_ = int(d.get("vacancies", 0))
+    total = open_ + int(d.get("filled", 0))
+    if open_ <= 0:
+        return {"has_req": True, "open": 0, "total": total, "full": True,
+                "tone": "full", "label": "Fully staffed"}
+    return {"has_req": True, "open": open_, "total": total, "full": False, "tone": "open",
+            "label": f"{open_} opening" + ("s" if open_ != 1 else "") + (f" of {total}" if total else "")}
+
+@app.get("/api/v1/ld/talents/{talent_id}/company_matches")
+async def company_matches(talent_id: str, top_n: int = 3):
+    """Rank open roles for the candidate and attach live requisition availability.
+
+    Powers the "Top Best-Fit Roles" popup. Uses the CACHED passport (compute-once)
+    rather than re-running the AI on every open. Enriches the result with:
+      * per-role slot availability (from the live `bu_demand` requisitions),
+      * the declared role's slot status (for the header chip), and
+      * a single "+1" recommended opening — the best-fit role that actually has an
+        open slot, home-BU first, with a cross-BU fallback note when needed.
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(
+            select(TalentRoster).filter(TalentRoster.id == talent_id)
+        )
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+        candidate = _candidate_dict(t_db)
+
+        # Cached passport (fill once if missing) — no AI on repeat opens.
+        if t_db.passport_json and t_db.passport_json.get("passport"):
+            passport = dict(t_db.passport_json["passport"])
+        else:
+            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+            t_db.passport_json = bundle
+            t_db.readiness_score = bundle["passport"].get("readiness_score", t_db.readiness_score)
+            t_db.gaps = bundle["passport"].get("gaps", t_db.gaps)
+            t_db.status = bundle["passport"].get("status", t_db.status)
+            await session.commit()
+            passport = dict(bundle["passport"])
+
+        # Live requisitions (open + filled) across all BUs.
+        bus = (await session.execute(select(BUDemand))).scalars().all()
+        demand = [{"bu": b.bu_name, "role": b.role,
+                   "vacancies": int(b.vacancies), "filled": int(b.filled)} for b in bus]
+
+        home_bu = t_db.target_bu
+        # Make sure the matcher has the identity fields it reads.
+        passport.setdefault("id", t_db.id)
+        passport.setdefault("name", t_db.name)
+        passport.setdefault("role", t_db.role)
+        passport.setdefault("target_bu", t_db.target_bu)
+
+    slot_map = {(d["bu"], d["role"]): d for d in demand}
+
+    data = psf_matchmaker.company_role_matches(passport, top_n=top_n, min_fit=0.5)
+
+    # Tag each same-company match card with its live slot availability.
+    for m in data.get("matches", []):
+        m["slots"] = _slot_info(slot_map.get((home_bu, m.get("role"))))
+    if data.get("declared_fit"):
+        data["declared_fit"]["slots"] = _slot_info(slot_map.get((home_bu, data["declared_fit"].get("role"))))
+    # Declared role's slot status for the header chip.
+    data["declared_slots"] = _slot_info(slot_map.get((home_bu, data.get("declared_role"))))
+
+    # The "+1": best open placement (home-BU first, cross-BU fallback + note).
+    open_reqs = [d for d in demand if d["vacancies"] > 0]
+    rec = psf_matchmaker.rank_open_placements(passport, open_reqs, home_bu=home_bu)
+    if rec:
+        rec["slots"] = _slot_info(slot_map.get((rec["bu"], rec["role"])))
+        if rec.get("redirected"):
+            rec["note"] = (f"{home_bu} has no open slot for a matching role — "
+                           f"redirected to {rec['bu']}, which is hiring.")
+    data["recommended_opening"] = rec
+    return data
+
+
+
 @app.get("/api/v1/ld/matchmake_stream/{talent_id}")
 async def run_live_matchmake_stream(talent_id: str):
     """
@@ -667,17 +974,7 @@ async def run_live_matchmake_stream(talent_id: str):
     if not t_db:
         raise HTTPException(status_code=404, detail="Talent ID not found")
         
-    talent_data = {
-        "id": t_db.id,
-        "name": t_db.name,
-        "role": t_db.role,
-        "target_bu": t_db.target_bu,
-        "readiness_score": t_db.readiness_score,
-        "status": t_db.status,
-        "academic_records": t_db.academic_records,
-        "certifications": t_db.certifications,
-        "gaps": t_db.gaps or []
-    }
+    talent_data = _candidate_dict(t_db)
     
     return StreamingResponse(live_orchestrator.run_orchestration(talent_data), media_type="text/event-stream")
 
@@ -759,10 +1056,16 @@ async def add_talent(req: AddTalentRequest):
             "target_bu": req.target_bu,
             "academic_records": [{"course": r.course, "grade": r.grade} for r in req.academic_records],
             "certifications": [{"skill": c.skill, "score": c.score} for c in req.certifications] if req.certifications else [],
+            # AddTalentRequest accepted these all along, but they were never
+            # threaded through -- so CV-extracted projects/orgs were parsed,
+            # posted, and then thrown away before scoring.
+            "projects": req.projects or [],
+            "extracurriculars": req.extracurriculars or [],
         }
         
-        # Run diagnostic evaluation
+        # Run diagnostic evaluation + routing ONCE, and cache the result.
         passport = diagnostic_agent.generate_skill_passport(new_candidate)
+        pathway = routing_agent.generate_4week_pathway(passport)
         
         db_t = TalentRoster(
             id=new_id,
@@ -772,22 +1075,21 @@ async def add_talent(req: AddTalentRequest):
             readiness_score=passport["readiness_score"],
             status=passport["status"],
             academic_records=[{"course": r.course, "grade": r.grade} for r in req.academic_records],
-            certifications=[{"skill": c.skill, "score": c.score} for c in req.certifications] if req.certifications else [],
-            gaps=passport["gaps"]
+            certifications=[{"skill": c.skill, "score": c.score, "kind": getattr(c, "kind", "skill")} for c in req.certifications] if req.certifications else [],
+            projects=req.projects or [],
+            extracurriculars=req.extracurriculars or [],
+            gaps=passport["gaps"],
+            # New candidate: passport is stamped; the match is filled lazily on the
+            # first View/name open (compute-once, then cached until re-run).
+            passport_json={"passport": passport, "pathway": pathway, "passport_rev": _rev()}
         )
         session.add(db_t)
         await session.commit()
         
         # Register in vector engine memory layer
-        vector_engine.register_candidate_vector({
-            "id": new_id,
-            "name": req.name,
-            "role": req.role,
-            "target_bu": req.target_bu,
+        vector_engine.register_candidate_vector(new_candidate | {
             "readiness_score": passport["readiness_score"],
             "status": passport["status"],
-            "academic_records": [{"course": r.course, "grade": r.grade} for r in req.academic_records],
-            "certifications": [{"skill": c.skill, "score": c.score} for c in req.certifications] if req.certifications else [],
             "gaps": passport["gaps"]
         })
         
@@ -804,37 +1106,211 @@ async def add_talent(req: AddTalentRequest):
         "agent_traces": agent_traces
     }
 
-@app.get("/api/v1/ld/talents/{talent_id}")
-async def get_talent_detail(talent_id: str):
+@app.post("/api/v1/ld/talents/extract_cv")
+async def extract_cv(cv: Optional[UploadFile] = File(None),
+                     transcript: Optional[UploadFile] = File(None),
+                     mode: str = Form("ai")):
     """
-    Returns the full Skill Passport and 4-week Learning Pathway for a candidate (applying admin overrides).
+    Accepts a CV and/or a Transcript (each PDF or JPEG, one file per slot).
+      - CV        -> name + skills/certifications (never grades)
+      - Transcript-> course grades (the only source of academic records)
+    If neither contains grades, academic records are left blank — never invented.
+    Returns prefill data; does NOT create the talent.
+    """
+    try:
+        from services.cv_extractor import extract_documents, CVExtractionError
+    except ImportError:
+        from .services.cv_extractor import extract_documents, CVExtractionError
+
+    if not cv and not transcript:
+        raise HTTPException(status_code=400, detail="Upload a CV and/or a transcript.")
+
+    async def _read(f: Optional[UploadFile]):
+        if not f:
+            return None
+        blob = await f.read()
+        if len(blob) > 10 * 1024 * 1024:
+            raise HTTPException(status_code=400, detail=f"{f.filename}: file too large (max 10 MB).")
+        return (f.filename or "", f.content_type or "", blob)
+
+    cv_arg = await _read(cv)
+    tr_arg = await _read(transcript)
+
+    try:
+        result = await asyncio.to_thread(extract_documents, cv_arg, tr_arg, mode)
+    except CVExtractionError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Extraction failed: {str(e)[:200]}")
+    return result
+
+@app.get("/api/v1/ld/diagnostic_view/{talent_id}")
+async def get_diagnostic_view(talent_id: str, refresh: bool = False):
+    """
+    Returns ONE candidate's full assessment for the workspace modal:
+    evaluation (readiness + gaps), matchmaking (fit for the job), and the
+    upskilling pathway. Served from the cached passport (no AI call) unless
+    refresh=true, which forces a re-run (use after data actually changes).
     """
     async with AsyncSessionLocal() as session:
         result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
         t_db = result.scalar_one_or_none()
-        
-    if not t_db:
-        raise HTTPException(status_code=404, detail="Talent ID not found")
-        
-    candidate = {
-        "id": t_db.id,
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+
+        candidate = _candidate_dict(t_db)
+
+        changed = False
+        if not t_db.passport_json:
+            # First evaluation ever: compute passport (+ lazy match once).
+            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+            await asyncio.to_thread(_fill_match, bundle, candidate)
+            changed = True
+        elif refresh:
+            # The View "Re-run" is PASSPORT-ONLY. Recompute passport + pathway
+            # (new passport_rev) but DO NOT re-run the matchmaking here — carry the
+            # existing match forward with its old stamp so it now reads as STALE.
+            # The name view is where matchmaking gets re-run. (If a candidate never
+            # had a match, fill it once so the modal isn't blank.)
+            prev = t_db.passport_json
+            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+            if prev.get("match"):
+                bundle["match"] = prev["match"]
+                bundle["match_rev"] = prev.get("match_rev")   # old rev vs new passport_rev -> stale
+            else:
+                await asyncio.to_thread(_fill_match, bundle, candidate)
+            changed = True
+        else:
+            # Normal open: serve from cache. Fill the match once if it's never been
+            # computed (compute-once). A STALE match is left as-is on purpose — the
+            # user re-runs it from the name view; we don't silently re-bill here.
+            bundle = dict(t_db.passport_json)
+            if not bundle.get("match"):
+                await asyncio.to_thread(_fill_match, bundle, candidate)
+                changed = True
+
+        if changed:
+            # Reassign a NEW dict so SQLAlchemy's Column(JSON) flags the row dirty.
+            t_db.passport_json = bundle
+            t_db.readiness_score = bundle["passport"].get("readiness_score", t_db.readiness_score)
+            t_db.gaps = bundle["passport"].get("gaps", t_db.gaps)
+            t_db.status = bundle["passport"].get("status", t_db.status)
+            await session.commit()
+
+        passport = bundle["passport"]
+        pathway = apply_pathway_overrides(t_db.id, list(bundle["pathway"]))
+        match = bundle["match"]
+        match_stale = _match_stale(bundle)
+
+    # Shape matches what the workspace modal already renders.
+    return {
+        "talent_id": t_db.id,
         "name": t_db.name,
         "role": t_db.role,
         "target_bu": t_db.target_bu,
-        "readiness_score": t_db.readiness_score,
-        "status": t_db.status,
-        "academic_records": t_db.academic_records,
-        "certifications": t_db.certifications,
-        "gaps": t_db.gaps or []
+        "status": passport.get("status", t_db.status),
+        "diagnostic": {
+            "readiness_score": passport.get("readiness_score", 0),
+            "gaps": passport.get("gaps", []),
+            "skill_matrix": passport.get("skill_matrix", {}),
+        },
+        "ontology": {
+            "summary": "Academic records and certificates translated into corporate skill taxonomy."
+        },
+        "routing": {
+            "routing_rationale": (
+                f"Upskilling route generated to remediate active gaps: {', '.join(passport.get('gaps', [])) or 'none'}."
+            ),
+            "pathway": pathway,
+        },
+        "matchmaking": match,
+        # True after a passport re-run: the cached match is out of date and the
+        # name view will prompt a "Re-run Matchmaking".
+        "match_stale": match_stale,
+        "source": "cache" if not refresh else "recomputed",
     }
-    
-    passport = diagnostic_agent.generate_skill_passport(candidate)
-    pathway = routing_agent.generate_4week_pathway(passport)
-    pathway = apply_pathway_overrides(talent_id, pathway)
-    
+
+@app.get("/api/v1/ld/talents/{talent_id}")
+async def get_talent_detail(talent_id: str):
+    """
+    Returns the cached Skill Passport, 4-week Learning Pathway, and matchmaking for
+    the candidate-profile (name-click) modal. Served ENTIRELY from the cached bundle
+    — clicking a name never re-runs the AI. The match is filled once on first access
+    (compute-once) and thereafter reused. `match_stale` tells the frontend whether
+    the passport has since been re-run, in which case it prompts a "Re-run
+    Matchmaking". To re-run matchmaking, call POST .../rematch (match-only).
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+
+        candidate = _candidate_dict(t_db)
+
+        if not t_db.passport_json:
+            # Legacy/first access: build passport once, fill match once, cache.
+            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+            await asyncio.to_thread(_fill_match, bundle, candidate)
+            t_db.passport_json = bundle
+            t_db.readiness_score = bundle["passport"].get("readiness_score", t_db.readiness_score)
+            t_db.gaps = bundle["passport"].get("gaps", t_db.gaps)
+            t_db.status = bundle["passport"].get("status", t_db.status)
+            await session.commit()
+        else:
+            bundle = dict(t_db.passport_json)
+            # Compute-once: only fill the match if it has never been computed. A
+            # STALE match is NOT recomputed here — the user does that via rematch.
+            if not bundle.get("match"):
+                await asyncio.to_thread(_fill_match, bundle, candidate)
+                t_db.passport_json = bundle
+                await session.commit()
+
+        passport = bundle["passport"]
+        pathway = apply_pathway_overrides(talent_id, list(bundle["pathway"]))
+        match = bundle["match"]
+        match_stale = _match_stale(bundle)
+
     return {
         "passport": passport,
-        "pathway": pathway
+        "pathway": pathway,
+        "matchmaking": match,
+        "match_stale": match_stale,
+    }
+
+@app.post("/api/v1/ld/talents/{talent_id}/rematch")
+async def rematch_talent(talent_id: str):
+    """
+    Re-runs MATCHMAKING ONLY for a candidate (the name view's "Re-run Matchmaking").
+    Leaves the passport + pathway untouched, recomputes the vector match, and
+    re-stamps it in sync with the current passport so it is no longer stale.
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+
+        candidate = _candidate_dict(t_db)
+        # Keep the existing passport/pathway; only the match is recomputed. If the
+        # row somehow has no passport yet, build one first (keeps its rev).
+        if t_db.passport_json:
+            bundle = dict(t_db.passport_json)
+        else:
+            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+
+        await asyncio.to_thread(_fill_match, bundle, candidate)
+        t_db.passport_json = bundle
+        await session.commit()
+
+        match = bundle["match"]
+
+    return {
+        "status": "success",
+        "talent_id": talent_id,
+        "matchmaking": match,
+        "match_stale": False,
+        "message": "Matchmaking re-run complete.",
     }
 
 # --- Advanced HR Administrative Workflows ---
@@ -881,11 +1357,42 @@ async def reassess_talent(talent_id: str):
             "status": t_db.status,
             "academic_records": academic_records,
             "certifications": certifications,
+            "projects": t_db.projects or [],
+            "extracurriculars": t_db.extracurriculars or [],
             "gaps": gaps
         }
         
-        # Trigger Diagnostic Agent to recalculate passport variables
+        # Trigger Diagnostic + Routing Agents to recalculate, then refresh cache.
         passport = diagnostic_agent.generate_skill_passport(candidate_dict)
+        
+        old_bundle = t_db.passport_json
+        if old_bundle and "pathway" in old_bundle and len(old_bundle["pathway"]) > 0:
+            import copy
+            pathway = copy.deepcopy(old_bundle["pathway"])
+            
+            # Apply any manual overrides so we advance from the true visual state
+            pathway = apply_pathway_overrides(t_db.id, pathway)
+            
+            found_active = False
+            for w in pathway:
+                if w.get("status") == "Active":
+                    w["status"] = "Done"
+                    w["notes"] = "Completed via upskilling sprint."
+                    found_active = True
+                    break
+            if found_active:
+                for w in pathway:
+                    if w.get("status") == "Ready":
+                        w["status"] = "Active"
+                        w["notes"] = "Currently tracking."
+                        break
+                        
+            # Clear overrides because we have structurally advanced the pathway timeline
+            t_db.pathway_overrides = []
+            if t_db.id in db_pathway_overrides:
+                db_pathway_overrides[t_db.id] = []
+        else:
+            pathway = routing_agent.generate_4week_pathway(passport)
         
         # Save recalculations back to DB
         t_db.readiness_score = passport["readiness_score"]
@@ -893,6 +1400,16 @@ async def reassess_talent(talent_id: str):
         t_db.status = passport["status"]
         t_db.academic_records = academic_records
         t_db.certifications = certifications
+        # Overwrite the cached bundle so reads reflect the upskilling immediately.
+        # Reassess CHANGES the passport (new grades/certs), so it gets a fresh
+        # passport_rev. We carry the old match forward with its old stamp so it now
+        # reads as STALE — the name view will prompt "Re-run Matchmaking" rather than
+        # silently re-billing an LLM call here.
+        new_bundle = {"passport": passport, "pathway": pathway, "passport_rev": _rev()}
+        if old_bundle and old_bundle.get("match"):
+            new_bundle["match"] = old_bundle["match"]
+            new_bundle["match_rev"] = old_bundle.get("match_rev")
+        t_db.passport_json = new_bundle
         
         session.add(t_db)
         await session.commit()
@@ -1046,20 +1563,11 @@ async def get_ld_analytics():
         redeployed_count = 0
         
         for t_db in talents:
-            candidate = {
-                "id": t_db.id,
-                "name": t_db.name,
-                "role": t_db.role,
-                "target_bu": t_db.target_bu,
-                "readiness_score": t_db.readiness_score,
-                "status": t_db.status,
-                "academic_records": t_db.academic_records,
-                "certifications": t_db.certifications,
-                "gaps": t_db.gaps or []
-            }
-            passport = diagnostic_agent.generate_skill_passport(candidate)
-            pathway = routing_agent.generate_4week_pathway(passport)
-            pathway = apply_pathway_overrides(candidate["id"], pathway)
+            # Use the cached bundle (computed on write); fall back to compute
+            # in-memory only if a legacy row has none. No AI call on the hot path.
+            bundle = t_db.passport_json or compute_passport_bundle(_candidate_dict(t_db))
+            # Overrides are cheap/in-memory, so still apply them on read.
+            pathway = apply_pathway_overrides(t_db.id, list(bundle["pathway"]))
             
             # Count weeks that are bypassed
             bypassed_count = sum(1 for w in pathway if w["status"] == "Bypassed")
@@ -1179,17 +1687,7 @@ async def simulate_demand(req: SimulateDemandRequest):
         
         if candidate_obj:
             # Construct candidate profile dict
-            talent_data = {
-                "id": candidate_obj.id,
-                "name": candidate_obj.name,
-                "role": candidate_obj.role,
-                "target_bu": candidate_obj.target_bu,
-                "readiness_score": candidate_obj.readiness_score,
-                "status": candidate_obj.status,
-                "academic_records": candidate_obj.academic_records,
-                "certifications": candidate_obj.certifications,
-                "gaps": candidate_obj.gaps or []
-            }
+            talent_data = _candidate_dict(candidate_obj)
             
             # Find the latest role registered under this BU to evaluate against
             # (or use the candidate's target role as fallback)
@@ -1457,8 +1955,12 @@ async def reset_database():
                     status=t["status"],
                     academic_records=t["academic_records"],
                     certifications=t["certifications"],
+                    projects=t.get("projects", []),
+                    extracurriculars=t.get("extracurriculars", []),
                     gaps=t.get("gaps", [])
                 )
+                # Old passports were removed by the DELETE above. Leave the cache
+                # empty; the background task below recomputes fresh ones.
                 session.add(db_t)
                 
             for bu in seed_bu_demand:
@@ -1500,7 +2002,17 @@ async def reset_database():
         ]
         db_ipeople["proposals"] = []
         
-        return {"status": "success", "message": "Database reset completed."}
+    # Clear provider cooldowns and recompute passports in the background,
+    # so the dashboard shows the 'processing' screen again after a reset.
+    try:
+        from agents.llm_chain import reset_breakers
+    except ImportError:
+        from .agents.llm_chain import reset_breakers
+    reset_breakers()
+    INIT_STATUS.update({"ready": False, "phase": "processing", "done": 0, "total": 0})
+    asyncio.create_task(_background_compute())
+    
+    return {"status": "success", "message": "Database reset completed."}
 
 @app.post("/api/v1/ld/deploy_lms")
 async def deploy_to_lms(req: Dict[str, Any]):
@@ -1620,6 +2132,55 @@ async def execute_sandbox_query(req: SQLSandboxRequest):
         except Exception as e:
             return {"status": "error", "message": str(e)}
 
+# --- Explainability: show the candidate WHY they scored what they scored ------
+
+@app.get("/api/v1/ld/talents/{talent_id}/explain")
+async def explain_talent_score(talent_id: str):
+    """
+    Full audit trail for one candidate's match score: every BU considered, the
+    exact text compared on each dimension, the raw score, the weight, and the
+    contribution to the final number -- plus what they can do to raise it.
+    Deterministic and cheap (no LLM call).
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+
+        candidate = _candidate_dict(t_db)
+        bundle = t_db.passport_json
+        if not bundle:
+            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+            t_db.passport_json = bundle
+            await session.commit()
+
+    passport = dict(bundle["passport"])
+    # The passport carries skills/skill_matrix; the raw record carries the
+    # academic grades used for the Tier-2 veracity fallback.
+    passport["academic_records"] = candidate.get("academic_records", [])
+    passport["projects"] = candidate.get("projects", [])
+    passport["extracurriculars"] = candidate.get("extracurriculars", [])
+
+    explanation = await asyncio.to_thread(matchmaker.explain_match, passport)
+    explanation["inputs"] = {
+        "academic_records": candidate.get("academic_records", []),
+        "certifications": candidate.get("certifications", []),
+        "projects": candidate.get("projects", []),
+        "extracurriculars": candidate.get("extracurriculars", []),
+    }
+    return explanation
+
+
+@app.get("/explain/{talent_id}", response_class=HTMLResponse)
+async def serve_score_explainer(talent_id: str):
+    """Human-readable score breakdown page for a candidate."""
+    html_path = Path(__file__).parent / "frontend" / "explain.html"
+    if not html_path.exists():
+        return HTMLResponse(content="<h1>explain.html not found</h1>", status_code=404)
+    return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
+
+
 # Serve HTML Dashboard
 @app.get("/", response_class=HTMLResponse)
 async def serve_dashboard():
@@ -1630,4 +2191,23 @@ async def serve_dashboard():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)
+    import sys
+    import os
+    from pathlib import Path
+    
+    # Ensure the parent directory ('src') is in sys.path and PYTHONPATH
+    # so that uvicorn and its reload/multiprocess subprocesses can import
+    # 'axis_talent_intelligence' correctly.
+    src_dir = str(Path(__file__).resolve().parent.parent)
+    if src_dir not in sys.path:
+        sys.path.insert(0, src_dir)
+        
+    pythonpath = os.environ.get("PYTHONPATH", "")
+    if pythonpath:
+        os.environ["PYTHONPATH"] = f"{src_dir}{os.pathsep}{pythonpath}"
+    else:
+        os.environ["PYTHONPATH"] = src_dir
+
+    # When running as a package/module, reference the full module path so
+    # the reloader and multiprocess spawn can import the ASGI app correctly.
+    uvicorn.run("axis_talent_intelligence.app:app", host="0.0.0.0", port=8000, reload=True)

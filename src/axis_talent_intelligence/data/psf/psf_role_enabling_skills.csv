@@ -1,0 +1,380 @@
+role_id,role,competency,required_stage,required_stage_num
+ROLE_associate_data_analyst,Associate Data Analyst,Collaboration,BASIC,1
+ROLE_associate_data_analyst,Associate Data Analyst,Communication,BASIC,1
+ROLE_associate_data_analyst,Associate Data Analyst,Digital Fluency,BASIC,1
+ROLE_associate_data_analyst,Associate Data Analyst,Learning Agility,BASIC,1
+ROLE_data_analyst,Data Analyst,Collaboration,BASIC,1
+ROLE_data_analyst,Data Analyst,Communication,BASIC,1
+ROLE_data_analyst,Data Analyst,Digital Fluency,BASIC,1
+ROLE_data_analyst,Data Analyst,Learning Agility,BASIC,1
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Collaboration,INTERMEDIATE,2
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Communication,INTERMEDIATE,2
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Creative Thinking,BASIC,1
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Decision Making,BASIC,1
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Digital Fluency,INTERMEDIATE,2
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Learning Agility,INTERMEDIATE,2
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Sense Making,BASIC,1
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Transdisciplinary Thinking,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Adaptability,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Building Inclusivity,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Collaboration,INTERMEDIATE,2
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Communication,INTERMEDIATE,2
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Creative Thinking,INTERMEDIATE,2
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Customer Orientation,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Decision Making,INTERMEDIATE,2
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Developing People,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Digital Fluency,INTERMEDIATE,2
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Influence,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Learning Agility,INTERMEDIATE,2
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Problem Solving,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Self Management,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Sense Making,BASIC,1
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Transdisciplinary Thinking,BASIC,1
+ROLE_business_analytics_manager,Business Analytics Manager,Adaptability,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Building Inclusivity,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Collaboration,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Communication,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Creative Thinking,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Customer Orientation,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Decision Making,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Developing People,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Digital Fluency,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Global Perspective,BASIC,1
+ROLE_business_analytics_manager,Business Analytics Manager,Influence,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Learning Agility,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Problem Solving,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Self Management,BASIC,1
+ROLE_business_analytics_manager,Business Analytics Manager,Sense Making,INTERMEDIATE,2
+ROLE_business_analytics_manager,Business Analytics Manager,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Adaptability,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Building Inclusivity,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Collaboration,ADVANCED,3
+ROLE_business_analytics_director,Business Analytics Director,Communication,ADVANCED,3
+ROLE_business_analytics_director,Business Analytics Director,Creative Thinking,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Customer Orientation,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Decision Making,ADVANCED,3
+ROLE_business_analytics_director,Business Analytics Director,Developing People,ADVANCED,3
+ROLE_business_analytics_director,Business Analytics Director,Digital Fluency,ADVANCED,3
+ROLE_business_analytics_director,Business Analytics Director,Global Perspective,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Influence,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Learning Agility,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Problem Solving,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Self Management,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Sense Making,INTERMEDIATE,2
+ROLE_business_analytics_director,Business Analytics Director,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Adaptability,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Collaboration,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Communication,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Creative Thinking,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Customer Orientation,INTERMEDIATE,2
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Decision Making,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Developing People,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Digital Fluency,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Global Perspective,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Influence,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Learning Agility,INTERMEDIATE,2
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Problem Solving,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Self Management,INTERMEDIATE,2
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Sense Making,ADVANCED,3
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Transdisciplinary Thinking,ADVANCED,3
+ROLE_data_quality_specialist,Data Quality Specialist,Adaptability,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Building Inclusivity,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Collaboration,INTERMEDIATE,2
+ROLE_data_quality_specialist,Data Quality Specialist,Communication,INTERMEDIATE,2
+ROLE_data_quality_specialist,Data Quality Specialist,Creative Thinking,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Decision Making,INTERMEDIATE,2
+ROLE_data_quality_specialist,Data Quality Specialist,Developing People,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Digital Fluency,INTERMEDIATE,2
+ROLE_data_quality_specialist,Data Quality Specialist,Influence,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Learning Agility,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Problem Solving,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Self Management,BASIC,1
+ROLE_data_quality_specialist,Data Quality Specialist,Transdisciplinary Thinking,BASIC,1
+ROLE_data_governance_manager,Data Governance Manager,Adaptability,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Building Inclusivity,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Collaboration,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Communication,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Creative Thinking,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Decision Making,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Developing People,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Digital Fluency,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Global Perspective,BASIC,1
+ROLE_data_governance_manager,Data Governance Manager,Influence,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Learning Agility,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Problem Solving,INTERMEDIATE,2
+ROLE_data_governance_manager,Data Governance Manager,Self Management,BASIC,1
+ROLE_data_governance_manager,Data Governance Manager,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Adaptability,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Building Inclusivity,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Collaboration,ADVANCED,3
+ROLE_data_governance_officer,Data Governance Officer,Communication,ADVANCED,3
+ROLE_data_governance_officer,Data Governance Officer,Creative Thinking,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Decision Making,ADVANCED,3
+ROLE_data_governance_officer,Data Governance Officer,Developing People,ADVANCED,3
+ROLE_data_governance_officer,Data Governance Officer,Digital Fluency,ADVANCED,3
+ROLE_data_governance_officer,Data Governance Officer,Global Perspective,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Influence,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Learning Agility,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Problem Solving,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Self Management,INTERMEDIATE,2
+ROLE_data_governance_officer,Data Governance Officer,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_data_officer,Chief Data Officer,Adaptability,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_data_officer,Chief Data Officer,Collaboration,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Communication,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Creative Thinking,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Decision Making,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Developing People,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Digital Fluency,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Global Perspective,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Influence,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Learning Agility,INTERMEDIATE,2
+ROLE_chief_data_officer,Chief Data Officer,Problem Solving,ADVANCED,3
+ROLE_chief_data_officer,Chief Data Officer,Self Management,INTERMEDIATE,2
+ROLE_chief_data_officer,Chief Data Officer,Transdisciplinary Thinking,ADVANCED,3
+ROLE_associate_data_engineer,Associate Data Engineer,Collaboration,BASIC,1
+ROLE_associate_data_engineer,Associate Data Engineer,Communication,BASIC,1
+ROLE_associate_data_engineer,Associate Data Engineer,Digital Fluency,BASIC,1
+ROLE_associate_data_engineer,Associate Data Engineer,Learning Agility,BASIC,1
+ROLE_data_engineer,Data Engineer,Collaboration,BASIC,1
+ROLE_data_engineer,Data Engineer,Communication,BASIC,1
+ROLE_data_engineer,Data Engineer,Creative Thinking,BASIC,1
+ROLE_data_engineer,Data Engineer,Decision Making,BASIC,1
+ROLE_data_engineer,Data Engineer,Digital Fluency,BASIC,1
+ROLE_data_engineer,Data Engineer,Learning Agility,BASIC,1
+ROLE_data_engineer,Data Engineer,Transdisciplinary Thinking,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Adaptability,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Building Inclusivity,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Collaboration,INTERMEDIATE,2
+ROLE_senior_data_engineer,Senior Data Engineer,Communication,INTERMEDIATE,2
+ROLE_senior_data_engineer,Senior Data Engineer,Creative Thinking,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Decision Making,INTERMEDIATE,2
+ROLE_senior_data_engineer,Senior Data Engineer,Developing People,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Digital Fluency,INTERMEDIATE,2
+ROLE_senior_data_engineer,Senior Data Engineer,Influence,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Learning Agility,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Problem Solving,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Self Management,BASIC,1
+ROLE_senior_data_engineer,Senior Data Engineer,Transdisciplinary Thinking,BASIC,1
+ROLE_data_architect,Data Architect,Adaptability,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Building Inclusivity,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Collaboration,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Communication,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Creative Thinking,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Decision Making,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Developing People,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Digital Fluency,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Global Perspective,BASIC,1
+ROLE_data_architect,Data Architect,Influence,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Learning Agility,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Problem Solving,INTERMEDIATE,2
+ROLE_data_architect,Data Architect,Self Management,BASIC,1
+ROLE_data_architect,Data Architect,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Adaptability,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Collaboration,ADVANCED,3
+ROLE_chief_data_architect,Chief Data Architect,Communication,ADVANCED,3
+ROLE_chief_data_architect,Chief Data Architect,Creative Thinking,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Decision Making,ADVANCED,3
+ROLE_chief_data_architect,Chief Data Architect,Developing People,ADVANCED,3
+ROLE_chief_data_architect,Chief Data Architect,Digital Fluency,ADVANCED,3
+ROLE_chief_data_architect,Chief Data Architect,Global Perspective,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Influence,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Learning Agility,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Problem Solving,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Self Management,INTERMEDIATE,2
+ROLE_chief_data_architect,Chief Data Architect,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_information_officer,Chief Information Officer,Adaptability,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_information_officer,Chief Information Officer,Collaboration,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Communication,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Creative Thinking,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Decision Making,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Developing People,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Digital Fluency,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Global Perspective,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Influence,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Learning Agility,INTERMEDIATE,2
+ROLE_chief_information_officer,Chief Information Officer,Problem Solving,ADVANCED,3
+ROLE_chief_information_officer,Chief Information Officer,Self Management,INTERMEDIATE,2
+ROLE_chief_information_officer,Chief Information Officer,Transdisciplinary Thinking,ADVANCED,3
+ROLE_machine_learning_engineer,Machine Learning Engineer,Collaboration,BASIC,1
+ROLE_machine_learning_engineer,Machine Learning Engineer,Communication,BASIC,1
+ROLE_machine_learning_engineer,Machine Learning Engineer,Creative Thinking,BASIC,1
+ROLE_machine_learning_engineer,Machine Learning Engineer,Decision Making,BASIC,1
+ROLE_machine_learning_engineer,Machine Learning Engineer,Digital Fluency,BASIC,1
+ROLE_machine_learning_engineer,Machine Learning Engineer,Learning Agility,BASIC,1
+ROLE_machine_learning_engineer,Machine Learning Engineer,Transdisciplinary Thinking,BASIC,1
+ROLE_data_scientist,Data Scientist,Adaptability,BASIC,1
+ROLE_data_scientist,Data Scientist,Building Inclusivity,BASIC,1
+ROLE_data_scientist,Data Scientist,Collaboration,INTERMEDIATE,2
+ROLE_data_scientist,Data Scientist,Communication,INTERMEDIATE,2
+ROLE_data_scientist,Data Scientist,Creative Thinking,BASIC,1
+ROLE_data_scientist,Data Scientist,Decision Making,INTERMEDIATE,2
+ROLE_data_scientist,Data Scientist,Developing People,BASIC,1
+ROLE_data_scientist,Data Scientist,Digital Fluency,INTERMEDIATE,2
+ROLE_data_scientist,Data Scientist,Influence,BASIC,1
+ROLE_data_scientist,Data Scientist,Learning Agility,BASIC,1
+ROLE_data_scientist,Data Scientist,Problem Solving,BASIC,1
+ROLE_data_scientist,Data Scientist,Self Management,BASIC,1
+ROLE_data_scientist,Data Scientist,Transdisciplinary Thinking,BASIC,1
+ROLE_senior_data_scientist,Senior Data Scientist,Adaptability,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Building Inclusivity,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Collaboration,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Communication,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Creative Thinking,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Decision Making,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Developing People,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Digital Fluency,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Global Perspective,BASIC,1
+ROLE_senior_data_scientist,Senior Data Scientist,Influence,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Learning Agility,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Problem Solving,INTERMEDIATE,2
+ROLE_senior_data_scientist,Senior Data Scientist,Self Management,BASIC,1
+ROLE_senior_data_scientist,Senior Data Scientist,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Adaptability,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Collaboration,ADVANCED,3
+ROLE_chief_data_scientist,Chief Data Scientist,Communication,ADVANCED,3
+ROLE_chief_data_scientist,Chief Data Scientist,Creative Thinking,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Decision Making,ADVANCED,3
+ROLE_chief_data_scientist,Chief Data Scientist,Developing People,ADVANCED,3
+ROLE_chief_data_scientist,Chief Data Scientist,Digital Fluency,ADVANCED,3
+ROLE_chief_data_scientist,Chief Data Scientist,Global Perspective,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Influence,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Learning Agility,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Problem Solving,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Self Management,INTERMEDIATE,2
+ROLE_chief_data_scientist,Chief Data Scientist,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_analytics_officer,Chief Analytics Officer,Adaptability,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_analytics_officer,Chief Analytics Officer,Collaboration,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Communication,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Creative Thinking,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Decision Making,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Developing People,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Digital Fluency,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Global Perspective,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Influence,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Learning Agility,INTERMEDIATE,2
+ROLE_chief_analytics_officer,Chief Analytics Officer,Problem Solving,ADVANCED,3
+ROLE_chief_analytics_officer,Chief Analytics Officer,Self Management,INTERMEDIATE,2
+ROLE_chief_analytics_officer,Chief Analytics Officer,Transdisciplinary Thinking,ADVANCED,3
+ROLE_ai_engineer,AI Engineer,Adaptability,BASIC,1
+ROLE_ai_engineer,AI Engineer,Building Inclusivity,BASIC,1
+ROLE_ai_engineer,AI Engineer,Collaboration,INTERMEDIATE,2
+ROLE_ai_engineer,AI Engineer,Communication,INTERMEDIATE,2
+ROLE_ai_engineer,AI Engineer,Creative Thinking,BASIC,1
+ROLE_ai_engineer,AI Engineer,Decision Making,INTERMEDIATE,2
+ROLE_ai_engineer,AI Engineer,Developing People,BASIC,1
+ROLE_ai_engineer,AI Engineer,Digital Fluency,INTERMEDIATE,2
+ROLE_ai_engineer,AI Engineer,Influence,BASIC,1
+ROLE_ai_engineer,AI Engineer,Learning Agility,BASIC,1
+ROLE_ai_engineer,AI Engineer,Problem Solving,BASIC,1
+ROLE_ai_engineer,AI Engineer,Self Management,BASIC,1
+ROLE_ai_engineer,AI Engineer,Transdisciplinary Thinking,BASIC,1
+ROLE_senior_ai_engineer,Senior AI Engineer,Adaptability,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Building Inclusivity,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Collaboration,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Communication,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Creative Thinking,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Decision Making,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Developing People,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Digital Fluency,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Global Perspective,BASIC,1
+ROLE_senior_ai_engineer,Senior AI Engineer,Influence,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Learning Agility,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Problem Solving,INTERMEDIATE,2
+ROLE_senior_ai_engineer,Senior AI Engineer,Self Management,BASIC,1
+ROLE_senior_ai_engineer,Senior AI Engineer,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Adaptability,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Collaboration,ADVANCED,3
+ROLE_chief_ai_engineer,Chief AI Engineer,Communication,ADVANCED,3
+ROLE_chief_ai_engineer,Chief AI Engineer,Creative Thinking,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Decision Making,ADVANCED,3
+ROLE_chief_ai_engineer,Chief AI Engineer,Developing People,ADVANCED,3
+ROLE_chief_ai_engineer,Chief AI Engineer,Digital Fluency,ADVANCED,3
+ROLE_chief_ai_engineer,Chief AI Engineer,Global Perspective,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Influence,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Learning Agility,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Problem Solving,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Self Management,INTERMEDIATE,2
+ROLE_chief_ai_engineer,Chief AI Engineer,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_technology_officer,Chief Technology Officer,Adaptability,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_technology_officer,Chief Technology Officer,Collaboration,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Communication,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Creative Thinking,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Decision Making,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Developing People,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Digital Fluency,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Global Perspective,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Influence,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Learning Agility,INTERMEDIATE,2
+ROLE_chief_technology_officer,Chief Technology Officer,Problem Solving,ADVANCED,3
+ROLE_chief_technology_officer,Chief Technology Officer,Self Management,INTERMEDIATE,2
+ROLE_chief_technology_officer,Chief Technology Officer,Transdisciplinary Thinking,ADVANCED,3
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Collaboration,BASIC,1
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Communication,BASIC,1
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Creative Thinking,BASIC,1
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Decision Making,BASIC,1
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Digital Fluency,BASIC,1
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Learning Agility,BASIC,1
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Transdisciplinary Thinking,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Adaptability,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Building Inclusivity,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Collaboration,INTERMEDIATE,2
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Communication,INTERMEDIATE,2
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Creative Thinking,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Decision Making,INTERMEDIATE,2
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Developing People,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Digital Fluency,INTERMEDIATE,2
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Influence,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Learning Agility,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Problem Solving,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Self Management,BASIC,1
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Transdisciplinary Thinking,BASIC,1
+ROLE_research_manager,Research Manager,Adaptability,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Building Inclusivity,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Collaboration,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Communication,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Creative Thinking,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Decision Making,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Developing People,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Digital Fluency,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Global Perspective,BASIC,1
+ROLE_research_manager,Research Manager,Influence,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Learning Agility,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Problem Solving,INTERMEDIATE,2
+ROLE_research_manager,Research Manager,Self Management,BASIC,1
+ROLE_research_manager,Research Manager,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Adaptability,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Building Inclusivity,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Collaboration,ADVANCED,3
+ROLE_director_of_research,Director of Research,Communication,ADVANCED,3
+ROLE_director_of_research,Director of Research,Creative Thinking,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Decision Making,ADVANCED,3
+ROLE_director_of_research,Director of Research,Developing People,ADVANCED,3
+ROLE_director_of_research,Director of Research,Digital Fluency,ADVANCED,3
+ROLE_director_of_research,Director of Research,Global Perspective,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Influence,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Learning Agility,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Problem Solving,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Self Management,INTERMEDIATE,2
+ROLE_director_of_research,Director of Research,Transdisciplinary Thinking,INTERMEDIATE,2
+ROLE_chief_scientific_officer,Chief Scientific Officer,Adaptability,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Building Inclusivity,INTERMEDIATE,2
+ROLE_chief_scientific_officer,Chief Scientific Officer,Collaboration,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Communication,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Creative Thinking,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Decision Making,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Developing People,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Digital Fluency,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Global Perspective,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Influence,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Learning Agility,INTERMEDIATE,2
+ROLE_chief_scientific_officer,Chief Scientific Officer,Problem Solving,ADVANCED,3
+ROLE_chief_scientific_officer,Chief Scientific Officer,Self Management,INTERMEDIATE,2
+ROLE_chief_scientific_officer,Chief Scientific Officer,Transdisciplinary Thinking,ADVANCED,3

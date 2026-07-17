@@ -6,12 +6,30 @@ from .routing_agent import RoutingAgent
 
 try:
     from .vector_service import vector_engine
+    #llm_chain connect (fix hr prob)
+    from .llm_chain import generate_structured
 except ImportError:
     from agents.vector_service import vector_engine
+    from agents.llm_chain import generate_structured
 
-class MatchmakingResult(BaseModel):
-    match_confidence: float = Field(..., description="Match confidence score between 0.0 and 1.0 based on skill overlap and readiness.")
-    agent_justification: str = Field(..., description="A 1-2 sentence detailed analytical justification for the match.")
+class MatchExplanation(BaseModel):
+    eligibility: str = Field(..., description="A 2-sentence baseline assessment of how the candidate's existing skills match the core requirements.")
+    readiness: str = Field(..., description="A 2-sentence qualitative estimate of the time or training effort required to deploy the candidate, based ONLY on the missing requirements.")
+
+MATCHMAKER_PROMPT = """
+You are an expert HR Talent Matchmaker.
+
+### INPUT DATA
+Target Role: {matched_role} at {matched_bu}
+Required Skills: {essential_skills}
+Candidate Skills: {candidate_skills}
+Vector Similarity Score: {similarity_score}
+
+### INSTRUCTIONS
+Analyze the input data and generate two distinct insights formatted exactly to the requested JSON schema:
+1. Eligibility: Evaluate what the candidate currently possesses compared to the Required Skills.
+2. Readiness: Estimate the training effort needed to perform the role independently based on the gaps.
+"""
 
 class PredictiveMatchmaker:
     """
@@ -101,15 +119,41 @@ class PredictiveMatchmaker:
         # Dynamic justification based on vector matching weights and actual candidate skills alignment
         if best_match:
             candidate_skills = skill_passport.get("skills", [])
-            matched_skills_present = [s for s in essential_skills if any(s.lower() in str(cs).lower() for cs in candidate_skills)]
-            skills_matched_str = ", ".join(matched_skills_present) if matched_skills_present else "general technical skills"
-            agent_justification = (
-                f"{skill_passport.get('name')} shows a vector alignment profile of {pct}% "
-                f"for the technical position of {matched_role} at {matched_bu}, driven by verified competencies "
-                f"in {skills_matched_str} with a dense semantic similarity score of {highest_similarity:.4f}."
-            )
+            
+            try:
+                # 1. Format the strict prompt
+                prompt = MATCHMAKER_PROMPT.format(
+                    matched_role=matched_role,
+                    matched_bu=matched_bu,
+                    essential_skills=", ".join(essential_skills),
+                    candidate_skills=", ".join([str(s) for s in candidate_skills]) if candidate_skills else "None",
+                    similarity_score=f"{highest_similarity:.2f}"
+                )
+                
+                # 2. Call the LLM chain with the strict schema
+                llm_explanation = generate_structured(
+                    prompt=prompt, 
+                    schema=MatchExplanation, 
+                    label="PredictiveMatchmaker"
+                )
+                
+                # 3. Format the HR-friendly output
+                agent_justification = (
+                    f"Eligibility: {llm_explanation.eligibility}\n\n"
+                    f"Readiness: {llm_explanation.readiness}"
+                )
+                
+            except Exception as e:
+                # Fallback: Use deterministic hardcoded string if all LLM providers fail
+                matched_skills_present = [s for s in essential_skills if any(s.lower() in str(cs).lower() for cs in candidate_skills)]
+                skills_matched_str = ", ".join(matched_skills_present) if matched_skills_present else "general technical skills"
+                agent_justification = (
+                    f"Eligibility: {skill_passport.get('name')} shows a vector alignment profile of {pct}% "
+                    f"for the technical position of {matched_role} at {matched_bu}.\n\n"
+                    f"Readiness: Driven by verified competencies in {skills_matched_str}. Gap analysis requires manual review due to LLM timeout."
+                )
         else:
-            agent_justification = f"{skill_passport.get('name')} matched to the General Corporate Talent Pool based on vector profile score weights."
+            agent_justification = f"Eligibility: {skill_passport.get('name')} matched to the General Corporate Talent Pool.\n\nReadiness: Awaiting baseline onboarding."
 
         return {
             "talent_id": skill_passport.get("id"),

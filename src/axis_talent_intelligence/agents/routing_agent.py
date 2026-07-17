@@ -3,6 +3,11 @@ import os
 from pydantic import BaseModel, Field
 
 try:
+    from .llm_chain import generate_structured
+except ImportError:
+    from agents.llm_chain import generate_structured
+
+try:
     from google import genai
     HAS_GENAI = True
 except ImportError:
@@ -62,16 +67,8 @@ class RoutingAgent:
         """
         
         try:
-            response = self.client.models.generate_content(
-                model='gemini-2.5-flash',
-                contents=prompt,
-                config={
-                    'response_mime_type': 'application/json',
-                    'response_schema': SprintPathwayResponse,
-                    'temperature': 0.2,
-                }
-            )
-            data = SprintPathwayResponse.model_validate_json(response.text)
+            # Runs the Gemini -> Groq -> OpenAI chain with the circuit breaker.
+            data = generate_structured(prompt, SprintPathwayResponse, label=f"Routing[{name}]")
             for sprint in data.pathways:
                 pathways.append(sprint.model_dump())
                 total_duration += sprint.duration_days
@@ -162,17 +159,10 @@ class RoutingAgent:
         If a topic targets an active gap, mark its status as 'Active' or 'Ready' with appropriate notes.
         """
         
+        name = skill_passport.get("name", "Candidate")
         try:
-            response = self.client.models.generate_content(
-                model='gemini-2.5-flash',
-                contents=prompt,
-                config={
-                    'response_mime_type': 'application/json',
-                    'response_schema': PathwayResponse,
-                    'temperature': 0.2,
-                }
-            )
-            data = PathwayResponse.model_validate_json(response.text)
+            # Runs the Gemini -> Groq -> OpenAI chain with the circuit breaker.
+            data = generate_structured(prompt, PathwayResponse, label=f"Routing[{name}]")
             return [w.model_dump() for w in data.pathway]
         except Exception:
             # Fallback to local heuristic pathway generation
