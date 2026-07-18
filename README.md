@@ -23,7 +23,8 @@ AXIS evaluates student/candidate competency against the **PSF-AAI** (Philippine 
 13. [Key functions reference](#13-key-functions-reference)
 14. [Frontend guide](#14-frontend-guide)
 15. [Common workflows](#15-common-workflows)
-16. [Troubleshooting](#16-troubleshooting)
+16. [Where AI is used](#16-so-where-does-the-llm-actually-work)
+17. [Troubleshooting](#17-troubleshooting)
 
 ---
 
@@ -585,8 +586,19 @@ python app.py                # or: curl -X POST .../api/v1/ld/reset
 Leave all `*_API_KEY` values empty. Every agent uses its rule-based path; scores are perfectly reproducible. Recommended for demos and grading.
 
 ---
+## 16. So where does the LLM actually work?
 
-## 16. Troubleshooting
+The LLM handles the parts needing **judgment or writing** — things with no fixed formula:
+
+| Job | Why an LLM |
+|---|---|
+| **Grading competency levels** | "Does this transcript prove Level 3 Data Design?" — reading evidence against a rubric is judgment |
+| **Course → competency mapping** | Understanding that "database systems" means Data Engineering |
+| **Reading CVs/transcripts** | Pulling structured fields out of messy PDF text |
+| **Writing the justification** | The Eligibility/Readiness paragraphs — actual prose |
+| **Text-to-SQL** | Translating English into a query |
+
+## 17. Troubleshooting
 
 | Symptom | Cause & fix |
 |---|---|
