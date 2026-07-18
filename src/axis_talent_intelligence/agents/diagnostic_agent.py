@@ -159,6 +159,9 @@ class DiagnosticAgent:
         # 1) Build the candidate's evidence per competency ------------------
         # evidence[competency] = list of (attained_level, source_label)
         evidence: Dict[str, List[Any]] = {}
+        # Competencies credited by an L&D bypass override. Tracked explicitly so
+        # the LLM refine pass cannot silently re-grade them (see step 3).
+        asserted: set = set()
 
         def add(comp: str, level: int, label: str):
             if comp:
@@ -183,7 +186,9 @@ class DiagnosticAgent:
             # A score of exactly 1.0 is an L&D "bypass" override (asserted mastery).
             if score >= 0.999:
                 canon = self.repo.match_functional(skill)
-                add(canon or skill, BYPASS_ASSERTED_LEVEL, "L&D override (asserted)")
+                comp_asserted = canon or skill
+                asserted.add(comp_asserted)
+                add(comp_asserted, BYPASS_ASSERTED_LEVEL, "L&D override (asserted)")
                 continue
             comps = set()
             canon = self.repo.match_functional(skill)
@@ -229,8 +234,25 @@ class DiagnosticAgent:
             canonical_role = target_role
 
         # 3) Optionally refine attained levels with the LLM + rubric --------
+        # An L&D bypass is an ADMINISTRATIVE ASSERTION, not evidence to be
+        # re-graded. Two bugs lived here:
+        #   * BYPASS_ASSERTED_LEVEL is a flat 4, so bypassing a competency whose
+        #     role bar is L5/L6 left it below the bar -- still a gap, readiness
+        #     unchanged. Credit it at the level THIS role actually requires.
+        #   * _llm_refine then overwrote both the level AND the rationale, wiping
+        #     the "L&D override" marker the routing agent looks for. That is why
+        #     a bypassed week came back as "Ready" instead of "Done" whenever a
+        #     provider key was configured. Hide asserted competencies from it.
+        for comp in asserted:
+            if comp in required:
+                attained[comp] = max(attained.get(comp, 0),
+                                     max(BYPASS_ASSERTED_LEVEL, required[comp]))
+                attained_reason[comp] = ("L&D override (asserted) - credited at the "
+                                         "level this role requires.")
+
         if used_psf and detect_providers():
-            self._llm_refine(name, evidence, required, attained, attained_reason)
+            self._llm_refine(name, evidence, required, attained, attained_reason,
+                             skip=asserted)
 
         # 4) Gap analysis + readiness --------------------------------------
         min_ready = DEFAULT_MIN_READY
@@ -257,6 +279,10 @@ class DiagnosticAgent:
                 "current_level": cur_level,
                 "required_level": req_level,
                 "status": "Met" if met else "Needs development",
+                # Explicit flag for the routing agent. It previously searched the
+                # rationale text for "L&D override", which the LLM refine pass
+                # rewrote -- a string sniff is not a contract.
+                "credited": comp in asserted,
                 "rationale": (attained_reason.get(comp)
                               or "No course, certificate, or project on file maps to this "
                                  "competency yet, so it is flagged as a development area."),
@@ -307,13 +333,16 @@ class DiagnosticAgent:
         }
 
     # =====================================================================
-    def _llm_refine(self, name, evidence, required, attained, attained_reason):
+    def _llm_refine(self, name, evidence, required, attained, attained_reason, skip=None):
         """Classify the candidate's evidenced competencies against the PSF rubric
         in ONE batched LLM call (not one call per competency, which made a single
         assessment fire 20-30+ sequential requests and hang the UI on slow models).
         """
-        # Only competencies the candidate actually has evidence for.
-        targets = [c for c in required if evidence.get(c) and self.repo.levels(c)]
+        # Only competencies the candidate actually has evidence for, MINUS any
+        # credited by an L&D bypass -- those are asserted, not assessed.
+        skip = skip or set()
+        targets = [c for c in required
+                   if c not in skip and evidence.get(c) and self.repo.levels(c)]
         if not targets:
             return
 

@@ -7,10 +7,10 @@ from .routing_agent import RoutingAgent
 try:
     from .vector_service import vector_engine
     #llm_chain connect (fix hr prob)
-    from .llm_chain import generate_structured
+    from .llm_chain import generate_structured, TEMP_CREATIVE
 except ImportError:
     from agents.vector_service import vector_engine
-    from agents.llm_chain import generate_structured
+    from agents.llm_chain import generate_structured, TEMP_CREATIVE
 
 class MatchExplanation(BaseModel):
     eligibility: str = Field(..., description="A 2-sentence baseline assessment of how the candidate's existing skills match the core requirements.")
@@ -42,22 +42,22 @@ class PredictiveMatchmaker:
         # Corporate Business Unit (BU) Active Requirements
         self.bu_slots: List[Dict[str, Any]] = [
             {
-                "bu_name": "BPI",
-                "role": "Risk Analyst",
-                "target_position": "Junior Risk Analyst",
-                "essential_skills": ["Financial Risk Analysis", "SQL", "Quantitative Modeling"]
-            },
-            {
-                "bu_name": "Ayala Land",
-                "role": "Project Manager",
-                "target_position": "Associate Project Manager",
-                "essential_skills": ["Agile Methodologies", "Stakeholder Management", "Jira"]
-            },
-            {
                 "bu_name": "Globe",
                 "role": "Data Engineer",
                 "target_position": "Data Engineer",
-                "essential_skills": ["Python", "Spark", "Data Pipelines"]
+                "essential_skills": ["Data Engineering", "Applications Development", "Cloud Computing"]
+            },
+            {
+                "bu_name": "BPI",
+                "role": "Data Analyst",
+                "target_position": "Data Analyst",
+                "essential_skills": ["Data Analytics", "Data Visualization and Storytelling", "Business Needs Analysis"]
+            },
+            {
+                "bu_name": "Ayala Land",
+                "role": "Data Scientist",
+                "target_position": "Data Scientist",
+                "essential_skills": ["Computational Modeling", "Self-Learning Systems", "Data Analytics"]
             }
         ]
 
@@ -131,10 +131,14 @@ class PredictiveMatchmaker:
                 )
                 
                 # 2. Call the LLM chain with the strict schema
+                # Human-facing justification prose -> mild randomness so the
+                # write-ups don't read identical across similar candidates. The
+                # match % itself is vector math and is unaffected by this.
                 llm_explanation = generate_structured(
                     prompt=prompt, 
                     schema=MatchExplanation, 
-                    label="PredictiveMatchmaker"
+                    label="PredictiveMatchmaker",
+                    temperature=TEMP_CREATIVE
                 )
                 
                 # 3. Format the HR-friendly output

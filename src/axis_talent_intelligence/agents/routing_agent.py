@@ -1,11 +1,11 @@
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 import os
 from pydantic import BaseModel, Field
 
 try:
-    from .llm_chain import generate_structured
+    from .llm_chain import generate_structured, TEMP_CREATIVE
 except ImportError:
-    from agents.llm_chain import generate_structured
+    from agents.llm_chain import generate_structured, TEMP_CREATIVE
 
 try:
     from google import genai
@@ -68,7 +68,9 @@ class RoutingAgent:
         
         try:
             # Runs the Gemini -> Groq -> OpenAI chain with the circuit breaker.
-            data = generate_structured(prompt, SprintPathwayResponse, label=f"Routing[{name}]")
+            # Learning-path topics/notes are prose -> keep some variety.
+            data = generate_structured(prompt, SprintPathwayResponse, label=f"Routing[{name}]",
+                                       temperature=TEMP_CREATIVE)
             for sprint in data.pathways:
                 pathways.append(sprint.model_dump())
                 total_duration += sprint.duration_days
@@ -136,93 +138,98 @@ class RoutingAgent:
             "recommendation_summary": f"Personalized curriculum generated for {name} targeting {len(pathways)} core gaps."
         }
 
-    def generate_4week_pathway(self, skill_passport: Dict[str, Any]) -> List[Dict[str, Any]]:
+    def generate_4week_pathway(self, skill_passport: Dict[str, Any],
+                               existing_plan: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """
-        Generates a 4-week column grid layout displaying module cards with interactive state tags:
-        Done, Active, Ready, Locked, or Bypassed.
+        Builds a 4-week syllabus that covers EVERY outstanding competency.
+
+        A PSF role can require far more competencies than there are weeks (Data
+        Engineer requires 24). One-competency-per-week therefore capped the
+        candidate at 4 closed gaps and he could never reach 100%. Instead the
+        full gap list is DISTRIBUTED across the four weeks, so each week is a
+        module bundling several competencies, and completing all four weeks
+        closes every gap -> readiness 100%.
+
+        Each week exposes:
+          competencies -> the full list the week trains (credited on bypass)
+          competency   -> the first one (kept for backwards compatibility)
+          topic        -> a readable label for the card
+
+        Status is derived from evidence, never stored:
+          Done   -> every competency in the week is Met
+          Active -> first week not yet complete
+          Ready  -> queued behind the active week
+        `existing_plan` pins the week->competency grouping so the grid stays
+        stable across recomputes (the override modal targets weeks by number).
         """
-        role = skill_passport.get("role", "Generalist")
-        gaps = skill_passport.get("gaps", [])
-        skills = skill_passport.get("skills", [])
-        
-        prompt = f"""
-        Structure a 4-week learning pathway with module topics and notes (week 1, 2, 3, 4) for the candidate.
-        Use the candidate's target role, current skills, and identified gaps.
-        
-        Candidate Target Role: {role}
-        Candidate Current Skills: {skills}
-        Candidate Gaps (Active Gaps): {gaps}
-        
-        Please produce exactly 4 sequential weeks (week 1 to 4).
-        Identify topics that address the candidate's gaps.
-        If a topic is already mastered (present in current skills), mark its status as 'Bypassed' or 'Done' with appropriate notes.
-        If a topic targets an active gap, mark its status as 'Active' or 'Ready' with appropriate notes.
-        """
-        
-        name = skill_passport.get("name", "Candidate")
-        try:
-            # Runs the Gemini -> Groq -> OpenAI chain with the circuit breaker.
-            data = generate_structured(prompt, PathwayResponse, label=f"Routing[{name}]")
-            return [w.model_dump() for w in data.pathway]
-        except Exception:
-            # Fallback to local heuristic pathway generation
-            weeks = []
-            if "Risk Analyst" in role:
-                w1_status = "Bypassed" if "SQL" in skills else "Done"
-                w1_notes = "Already mastered — skipped by Routing Agent." if w1_status == "Bypassed" else "Completed baseline database query logic."
-                
-                w2_status = "Done"
-                w2_notes = "Completed asset valuation & derivatives modules."
-                
-                w3_status = "Active"
-                w3_notes = "Currently tracking risk distribution models."
-                
-                w4_status = "Ready" if "R Programming" in gaps else "Bypassed"
-                w4_notes = "Focus on R simulation library algorithms." if w4_status == "Ready" else "Already mastered — skipped by Routing Agent."
-                
-                weeks = [
-                    {"week": 1, "topic": "SQL & Data Foundations", "status": w1_status, "notes": w1_notes},
-                    {"week": 2, "topic": "Financial Instrument Valuation", "status": w2_status, "notes": w2_notes},
-                    {"week": 3, "topic": "Quantitative Modeling & Monte Carlo", "status": w3_status, "notes": w3_notes},
-                    {"week": 4, "topic": "Advanced Credit Risk Simulation", "status": w4_status, "notes": w4_notes}
-                ]
-            elif "Project Manager" in role:
-                w1_status = "Bypassed" if "Jira" in skills else "Done"
-                w1_notes = "Already mastered — skipped by Routing Agent." if w1_status == "Bypassed" else "Completed baseline task tracking modules."
-                
-                w2_status = "Done"
-                w2_notes = "Completed Agile estimation and velocity tracking modules."
-                
-                w3_status = "Active"
-                w3_notes = "Currently tracking scrum master simulation cases."
-                
-                w4_status = "Ready" if "Budget Estimation" in gaps else "Bypassed"
-                w4_notes = "Focus on Ayala Land cost models & capital budgeting." if w4_status == "Ready" else "Already mastered — skipped by Routing Agent."
-                
-                weeks = [
-                    {"week": 1, "topic": "Project Administration & Jira", "status": w1_status, "notes": w1_notes},
-                    {"week": 2, "topic": "Agile Scrum Methodology", "status": w2_status, "notes": w2_notes},
-                    {"week": 3, "topic": "Stakeholder Management & Communications", "status": w3_status, "notes": w3_notes},
-                    {"week": 4, "topic": "Capital Budgeting & EVM Sprints", "status": w4_status, "notes": w4_notes}
-                ]
-            else: # Data Engineer / general
-                w1_status = "Bypassed" if "Python" in skills else "Done"
-                w1_notes = "Already mastered — skipped by Routing Agent." if w1_status == "Bypassed" else "Completed baseline programming structure modules."
-                
-                w2_status = "Done"
-                w2_notes = "Completed PySpark dataframe optimization modules."
-                
-                w3_status = "Active"
-                w3_notes = "Currently tracking distributed pipeline scheduling cases."
-                
-                w4_status = "Ready" if any("AWS" in g or "Cloud" in g for g in gaps) else "Bypassed"
-                w4_notes = "Focus on Globe AWS Kinesis & streaming integrations." if w4_status == "Ready" else "Already mastered — skipped by Routing Agent."
-                
-                weeks = [
-                    {"week": 1, "topic": "Python Core Development", "status": w1_status, "notes": w1_notes},
-                    {"week": 2, "topic": "Distributed Processing (Spark)", "status": w2_status, "notes": w2_notes},
-                    {"week": 3, "topic": "Data Pipelines & ETL Design", "status": w3_status, "notes": w3_notes},
-                    {"week": 4, "topic": "AWS Cloud Streaming Architectures", "status": w4_status, "notes": w4_notes}
-                ]
-                
-            return weeks
+        gaps = [g for g in (skill_passport.get("gaps") or []) if g]
+        matrix = skill_passport.get("skill_matrix") or []
+
+        req_level, met_set, all_required = {}, set(), []
+        for row in matrix:
+            if isinstance(row, dict) and row.get("name"):
+                nm = row["name"]
+                all_required.append(nm)
+                req_level[nm] = row.get("required_level") or row.get("required") or 3
+                if row.get("status") == "Met":
+                    met_set.add(nm)
+
+        # ---- 1) Decide the grouping (4 buckets covering everything) ---------
+        buckets: List[List[str]] = [[], [], [], []]
+        if existing_plan:
+            # Stored as "a||b||c" per week to survive a flat list round-trip.
+            for idx, chunk in enumerate(existing_plan[:4]):
+                buckets[idx] = [c for c in str(chunk).split("||") if c]
+
+        known = {c for b in buckets for c in b}
+        missing = [g for g in gaps if g not in known]
+        if not known:
+            # Fresh plan: spread ALL outstanding competencies over the 4 weeks.
+            pool = gaps or [r for r in all_required if r not in met_set]
+            for n, comp in enumerate(pool):
+                buckets[n % 4].append(comp)
+        elif missing:
+            # New gaps appeared (e.g. a bypass was withdrawn) -> top up evenly.
+            for n, comp in enumerate(missing):
+                buckets[min(range(4), key=lambda k: len(buckets[k]))].append(comp)
+
+        # ---- 2) Derive status from current evidence -------------------------
+        weeks: List[Dict[str, Any]] = []
+        active_assigned = False
+        for i, comps in enumerate(buckets):
+            comps = [c for c in comps if c]
+            outstanding = [c for c in comps if c not in met_set]
+            lvl = max([req_level.get(c, 3) for c in comps], default=3)
+
+            if comps and not outstanding:
+                status = "Done"
+                note = f"Completed - all {len(comps)} competencies in this module are met."
+            elif not comps:
+                status = "Done"
+                note = "No outstanding competency assigned to this module."
+            elif not active_assigned:
+                status, active_assigned = "Active", True
+                note = (f"In progress - {len(outstanding)} of {len(comps)} competencies "
+                        f"remaining: {', '.join(outstanding[:3])}"
+                        + (f" +{len(outstanding) - 3} more" if len(outstanding) > 3 else ""))
+            else:
+                status = "Ready"
+                note = (f"Queued - trains {len(comps)} competencies: "
+                        f"{', '.join(comps[:3])}"
+                        + (f" +{len(comps) - 3} more" if len(comps) > 3 else ""))
+
+            if comps:
+                topic = comps[0] if len(comps) == 1 else f"{comps[0]} +{len(comps) - 1} more"
+            else:
+                topic = "Consolidation & Practice"
+
+            weeks.append({
+                "week": i + 1,
+                "topic": topic,
+                "competency": comps[0] if comps else None,
+                "competencies": comps,
+                "target_level": lvl,
+                "status": status,
+                "notes": note,
+            })
+        return weeks

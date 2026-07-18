@@ -82,189 +82,42 @@ except ImportError:
 # --- Seed Datastores ---
 
 seed_talents: List[Dict[str, Any]] = [
-    {
-        "id": "T001",
-        "name": "Jericho Tan",
-        "role": "Risk Analyst",
-        "target_bu": "BPI",
-        "readiness_score": 0.88,
-        "academic_records": [
-            {"course": "financial analysis", "grade": 0.88},
-            {"course": "risk management", "grade": 0.90}
-        ],
-        "certifications": [
-            {"skill": "SQL", "score": 0.85},
-            {"skill": "Quantitative Modeling", "score": 0.90}
-        ],
-        "projects": ["Financial Forecasting Model Capstone"],
-        "extracurriculars": ["Mapua Finance Club President", "Investment Society"],
-        "gaps": ["R Programming"],
-        "status": "DEPLOYMENT_READY"
-    },
-    {
-        "id": "T002",
-        "name": "Bianca Reyes",
-        "role": "Project Manager",
-        "target_bu": "Ayala Land",
-        "readiness_score": 0.91,
-        "academic_records": [
-            {"course": "project administration", "grade": 0.92}
-        ],
-        "certifications": [
-            {"skill": "Agile Methodologies", "score": 0.91},
-            {"skill": "Stakeholder Management", "score": 0.90},
-            {"skill": "Jira", "score": 0.92}
-        ],
-        "projects": ["Enterprise System Rollout Simulation"],
-        "extracurriculars": ["Student Council Organizer", "Debate Society"],
-        "gaps": ["Budget Estimation"],
-        "status": "DEPLOYMENT_READY"
-    },
-    {
-        "id": "T003",
-        "name": "Sofia Dela Cruz",
-        "role": "Data Engineer",
-        "target_bu": "Globe",
-        "readiness_score": 0.80,
-        "academic_records": [
-            {"course": "database systems", "grade": 0.80}
-        ],
-        "certifications": [
-            {"skill": "Python", "score": 0.85},
-            {"skill": "Spark", "score": 0.80},
-            {"skill": "Data Pipelines", "score": 0.82}
-        ],
-        "projects": ["Real-time E-commerce Analytics Pipeline"],
-        "extracurriculars": ["Google Developer Student Club Lead"],
-        "gaps": ["Cloud Architecture (AWS)"],
-        "status": "DEPLOYMENT_READY"
-    },
-    # In Training
-    {
-        "id": "T004",
-        "name": "Liam Santos",
-        "role": "Data Engineer",
-        "target_bu": "Globe",
-        "readiness_score": 0.65,
-        "academic_records": [{"course": "database systems", "grade": 0.65}],
-        "certifications": [{"skill": "Python", "score": 0.70}],
-        "gaps": ["Spark", "Data Pipelines"],
-        "status": "TRAINING"
-    },
-    {
-        "id": "T005",
-        "name": "Chloe Lim",
-        "role": "Risk Analyst",
-        "target_bu": "BPI",
-        "readiness_score": 0.58,
-        "academic_records": [{"course": "financial analysis", "grade": 0.60}],
-        "certifications": [],
-        "gaps": ["SQL", "Quantitative Modeling"],
-        "status": "TRAINING"
-    },
-    {
-        "id": "T006",
-        "name": "Miguel Ong",
-        "role": "Project Manager",
-        "target_bu": "Ayala Land",
-        "readiness_score": 0.72,
-        "academic_records": [],
-        "certifications": [{"skill": "Jira", "score": 0.75}],
-        "gaps": ["Agile Methodologies", "Stakeholder Management"],
-        "status": "TRAINING"
-    },
-    {
-        "id": "T007",
-        "name": "Patricia Reyes",
-        "role": "Data Engineer",
-        "target_bu": "Globe",
-        "readiness_score": 0.60,
-        "academic_records": [],
-        "certifications": [{"skill": "Python", "score": 0.65}],
-        "gaps": ["Spark", "Data Pipelines"],
-        "status": "TRAINING"
-    },
-    # Assessing (1)
-    {
-        "id": "T008",
-        "name": "Marcus Valerius",
-        "role": "Risk Analyst",
-        "target_bu": "BPI",
-        "readiness_score": 0.40,
-        "academic_records": [],
-        "certifications": [],
-        "gaps": ["Financial Risk Analysis", "SQL", "Quantitative Modeling"],
-        "status": "ASSESSING"
-    },
-    # Targeting (1)
-    {
-        "id": "T009",
-        "name": "Katrina Alcantara",
-        "role": "Project Manager",
-        "target_bu": "Ayala Land",
-        "readiness_score": 0.50,
-        "academic_records": [],
-        "certifications": [],
-        "gaps": ["Agile Methodologies", "Stakeholder Management", "Jira"],
-        "status": "TARGETING"
-    },
-    # Redeployed (1 initially)
-    {
-        "id": "T010",
-        "name": "Juan Dela Cruz",
-        "role": "Software Engineer",
-        "target_bu": "BPI",
-        "readiness_score": 0.95,
-        "academic_records": [],
-        "certifications": [{"skill": "Software Development", "score": 0.95}],
-        "gaps": [],
-        "status": "REDEPLOYED"
-    },
-    # Talent Portal Target Student
-    {
-        "id": "T011",
-        "name": "Gerard Cruz",
-        "role": "Data Engineer",
-        "target_bu": "Globe",
-        "readiness_score": 0.80,
-        "academic_records": [
-            {"course": "database systems", "grade": 0.80},
-            {"course": "python programming", "grade": 0.85},
-            {"course": "data structures", "grade": 0.88}
-        ],
-        "certifications": [
-            {"skill": "Python", "score": 0.85},
-            {"skill": "Spark", "score": 0.80},
-            {"skill": "Data Pipelines", "score": 0.82}
-        ],
-        "projects": ["IoT Sensor Data Aggregation Framework"],
-        "extracurriculars": ["Hackathon Winner 2024", "Mapua Tech Innovators"],
-        "gaps": ["Cloud Architecture (AWS)"],
-        "status": "DEPLOYMENT_READY"
-    }
+    {"id": "T001", "name": "Jericho Tan", "role": "Data Analyst", "target_bu": "BPI", "readiness_score": 0.97, "academic_records": [{"course": "data analytics", "grade": 0.9}, {"course": "statistics", "grade": 0.88}, {"course": "data visualization", "grade": 0.86}, {"course": "database systems", "grade": 0.85}, {"course": "business analysis", "grade": 0.84}, {"course": "python programming", "grade": 0.85}], "certifications": [{"skill": "SQL", "score": 0.88}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Analytics", "score": 0.85}, {"skill": "Data Engineering", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Visualization and Storytelling", "score": 0.85}, {"skill": "Design Thinking Practice", "score": 0.85}, {"skill": "Software Testing", "score": 0.85}], "projects": ["Credit Risk Scorecard Capstone"], "extracurriculars": ["Mapua Finance Club President"], "gaps": ["Design Thinking Practice"], "status": "DEPLOYMENT_READY"},
+    {"id": "T002", "name": "Bianca Reyes", "role": "Business Intelligence Analyst", "target_bu": "Ayala Land", "readiness_score": 0.84, "academic_records": [{"course": "business analytics", "grade": 0.9}, {"course": "data visualization", "grade": 0.88}, {"course": "database systems", "grade": 0.85}, {"course": "business needs analysis", "grade": 0.85}, {"course": "reporting & dashboards", "grade": 0.84}], "certifications": [{"skill": "Applications Development", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Environment Analysis", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Visualization and Storytelling", "score": 0.85}, {"skill": "Design Thinking Practice", "score": 0.85}, {"skill": "Software Testing", "score": 0.85}, {"skill": "Stakeholder Management", "score": 0.85}, {"skill": "Test Planning", "score": 0.85}], "projects": ["Executive KPI Dashboard Suite"], "extracurriculars": ["Business Analytics Society"], "gaps": ["Artificial Intelligence Ethics and Governance", "Data Visualization and Storytelling", "Design Thinking Practice", "Software Testing"], "status": "DEPLOYMENT_READY"},
+    {"id": "T003", "name": "Sofia Dela Cruz", "role": "Data Engineer", "target_bu": "Globe", "readiness_score": 0.83, "academic_records": [{"course": "database systems", "grade": 0.9}, {"course": "data engineering & pipelines", "grade": 0.9}, {"course": "python programming", "grade": 0.9}, {"course": "cloud computing", "grade": 0.88}, {"course": "software development", "grade": 0.86}, {"course": "software testing", "grade": 0.85}, {"course": "data visualization", "grade": 0.84}, {"course": "business needs analysis", "grade": 0.84}], "certifications": [{"skill": "Python", "score": 0.88}, {"skill": "Spark", "score": 0.85}, {"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Change Management", "score": 0.85}, {"skill": "Cloud Computing", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}, {"skill": "Continuous Integration and Continuous", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Design", "score": 0.85}, {"skill": "Data Engineering", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Migration", "score": 0.85}, {"skill": "Data Visualization and Storytelling", "score": 0.85}, {"skill": "Database Administration", "score": 0.85}, {"skill": "Design Thinking Practice", "score": 0.85}, {"skill": "Security Architecture", "score": 0.85}, {"skill": "Software Configuration", "score": 0.85}, {"skill": "Software Design", "score": 0.85}, {"skill": "Software Testing", "score": 0.85}, {"skill": "Stakeholder Management", "score": 0.85}, {"skill": "System Integration", "score": 0.85}, {"skill": "Test Planning", "score": 0.85}], "projects": ["Real-time E-commerce Analytics Pipeline"], "extracurriculars": ["Google Developer Student Club Lead"], "gaps": ["Agile Software Development", "Artificial Intelligence Ethics and Governance", "Change Management", "Continuous Integration and Continuous"], "status": "DEPLOYMENT_READY"},
+    {"id": "T004", "name": "Liam Santos", "role": "Associate Data Engineer", "target_bu": "Globe", "readiness_score": 0.58, "academic_records": [{"course": "database systems", "grade": 0.9}, {"course": "data engineering & pipelines", "grade": 0.9}, {"course": "python programming", "grade": 0.9}, {"course": "cloud computing", "grade": 0.88}, {"course": "software development", "grade": 0.86}, {"course": "software testing", "grade": 0.85}, {"course": "data visualization", "grade": 0.84}, {"course": "business needs analysis", "grade": 0.84}], "certifications": [{"skill": "Python", "score": 0.8}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Cloud Computing", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}, {"skill": "Continuous Integration and Continuous", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Design", "score": 0.85}, {"skill": "Data Engineering", "score": 0.85}], "projects": ["Batch ETL Refactor (Training Sandbox)"], "extracurriculars": [], "gaps": ["Continuous Integration and Continuous", "Data Design", "Data Ethics", "Data Migration"], "status": "TRAINING"},
+    {"id": "T005", "name": "Chloe Lim", "role": "Associate Data Analyst", "target_bu": "BPI", "readiness_score": 0.67, "academic_records": [{"course": "data analytics", "grade": 0.9}, {"course": "statistics", "grade": 0.88}, {"course": "data visualization", "grade": 0.86}, {"course": "database systems", "grade": 0.85}, {"course": "business analysis", "grade": 0.84}, {"course": "python programming", "grade": 0.85}], "certifications": [{"skill": "Applications Development", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Cyber and Data Breach Incident Management", "Data Ethics", "Data Visualization and Storytelling", "Software Testing"], "status": "TRAINING"},
+    {"id": "T006", "name": "Miguel Ong", "role": "Data Quality Specialist", "target_bu": "Ayala Land", "readiness_score": 0.42, "academic_records": [{"course": "business analytics", "grade": 0.9}, {"course": "data visualization", "grade": 0.88}, {"course": "database systems", "grade": 0.85}, {"course": "business needs analysis", "grade": 0.85}, {"course": "reporting & dashboards", "grade": 0.84}], "certifications": [{"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Audit and Compliance", "score": 0.85}, {"skill": "Business Risk Management", "score": 0.85}, {"skill": "Change Management", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Protection Management", "score": 0.85}, {"skill": "Data Sharing", "score": 0.85}], "projects": ["Data Quality Audit Framework"], "extracurriculars": [], "gaps": ["Artificial Intelligence Ethics and Governance", "Audit and Compliance", "Business Risk Management", "Change Management"], "status": "TRAINING"},
+    {"id": "T007", "name": "Patricia Reyes", "role": "Data Analyst", "target_bu": "Globe", "readiness_score": 0.69, "academic_records": [{"course": "data analytics", "grade": 0.9}, {"course": "statistics", "grade": 0.88}, {"course": "data visualization", "grade": 0.86}, {"course": "database systems", "grade": 0.85}, {"course": "business analysis", "grade": 0.84}, {"course": "python programming", "grade": 0.85}], "certifications": [{"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}], "projects": ["Sales Trend Analysis Report"], "extracurriculars": [], "gaps": ["Cyber and Data Breach Incident Management", "Data Ethics", "Data Visualization and Storytelling", "Design Thinking Practice"], "status": "TRAINING"},
+    {"id": "T008", "name": "Marcus Valerius", "role": "Data Engineer", "target_bu": "BPI", "readiness_score": 0.33, "academic_records": [{"course": "database systems", "grade": 0.9}, {"course": "data engineering & pipelines", "grade": 0.9}, {"course": "python programming", "grade": 0.9}, {"course": "cloud computing", "grade": 0.88}, {"course": "software development", "grade": 0.86}, {"course": "software testing", "grade": 0.85}, {"course": "data visualization", "grade": 0.84}, {"course": "business needs analysis", "grade": 0.84}], "certifications": [{"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Agile Software Development", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis", "Change Management"], "status": "ASSESSING"},
+    {"id": "T009", "name": "Katrina Alcantara", "role": "Machine Learning Engineer", "target_bu": "Ayala Land", "readiness_score": 0.32, "academic_records": [{"course": "machine learning", "grade": 0.9}, {"course": "python programming", "grade": 0.88}, {"course": "statistics", "grade": 0.86}, {"course": "data engineering", "grade": 0.85}, {"course": "cloud computing", "grade": 0.84}], "certifications": [{"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Agile Software Development", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis", "Change Management"], "status": "TARGETING"},
+    {"id": "T010", "name": "Juan Dela Cruz", "role": "Data Scientist", "target_bu": "Globe", "readiness_score": 0.68, "academic_records": [{"course": "machine learning", "grade": 0.9}, {"course": "statistics", "grade": 0.9}, {"course": "data analytics", "grade": 0.88}, {"course": "python programming", "grade": 0.88}, {"course": "data visualization", "grade": 0.85}, {"course": "research methods", "grade": 0.84}, {"course": "database systems", "grade": 0.84}], "certifications": [{"skill": "Python", "score": 0.9}, {"skill": "Spark", "score": 0.88}, {"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Change Management", "score": 0.85}, {"skill": "Cloud Computing", "score": 0.85}, {"skill": "Computational Modeling", "score": 0.85}, {"skill": "Computer Vision Technology", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}, {"skill": "Continuous Integration and Continuous", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Analytics", "score": 0.85}, {"skill": "Data Engineering", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Visualization and Storytelling", "score": 0.85}, {"skill": "Design Thinking Practice", "score": 0.85}, {"skill": "Emerging Technology Synthesis", "score": 0.85}, {"skill": "Intelligent Reasoning", "score": 0.85}, {"skill": "Learning and Development", "score": 0.85}, {"skill": "Manpower Planning", "score": 0.85}, {"skill": "Pattern Recognition Systems", "score": 0.85}, {"skill": "People and Performance Management", "score": 0.85}, {"skill": "Problem Management", "score": 0.85}, {"skill": "Project Management", "score": 0.85}, {"skill": "Research", "score": 0.85}, {"skill": "Security Architecture", "score": 0.85}, {"skill": "Self-Learning Systems", "score": 0.85}, {"skill": "Software Configuration", "score": 0.85}, {"skill": "Software Design", "score": 0.85}, {"skill": "Software Testing", "score": 0.85}, {"skill": "Stakeholder Management", "score": 0.85}, {"skill": "System Integration", "score": 0.85}, {"skill": "Systems Thinking", "score": 0.85}], "projects": ["Customer Churn Prediction Model"], "extracurriculars": ["Hackathon Winner 2024"], "gaps": ["Agile Software Development", "Applications Integration", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis"], "status": "REDEPLOYED"},
+    {"id": "T011", "name": "Gerard Cruz", "role": "Associate Data Engineer", "target_bu": "Globe", "readiness_score": 0.83, "academic_records": [{"course": "database systems", "grade": 0.9}, {"course": "data engineering & pipelines", "grade": 0.9}, {"course": "python programming", "grade": 0.9}, {"course": "cloud computing", "grade": 0.88}, {"course": "software development", "grade": 0.86}, {"course": "software testing", "grade": 0.85}, {"course": "data visualization", "grade": 0.84}, {"course": "business needs analysis", "grade": 0.84}], "certifications": [{"skill": "Python", "score": 0.88}, {"skill": "Spark", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Cloud Computing", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}, {"skill": "Continuous Integration and Continuous", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Design", "score": 0.85}, {"skill": "Data Engineering", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Migration", "score": 0.85}, {"skill": "Data Visualization and Storytelling", "score": 0.85}, {"skill": "Database Administration", "score": 0.85}, {"skill": "Design Thinking Practice", "score": 0.85}, {"skill": "Software Configuration", "score": 0.85}, {"skill": "Software Testing", "score": 0.85}, {"skill": "Stakeholder Management", "score": 0.85}], "projects": ["IoT Sensor Data Aggregation Framework"], "extracurriculars": ["Hackathon Winner 2024", "Mapua Tech Innovators"], "gaps": ["Continuous Integration and Continuous", "Data Design", "Data Migration", "Design Thinking Practice"], "status": "DEPLOYMENT_READY"}
 ]
 
 seed_bu_demand = [
+    # Open requisitions are now real PSF catalog roles so every job surface
+    # (requisitions + registration dropdown + candidate roles) is consistent.
     {
         "bu_name": "Globe",
         "role": "Data Engineer",
         "vacancies": 3,
         "filled": 1,
-        "skills": ["Python", "Spark", "Data Pipelines"]
+        "skills": ["Data Engineering", "Applications Development", "Cloud Computing"]
     },
     {
         "bu_name": "BPI",
-        "role": "Risk Analyst",
+        "role": "Data Analyst",
         "vacancies": 2,
         "filled": 1,
-        "skills": ["Financial Risk Analysis", "SQL", "Quantitative Modeling"]
+        "skills": ["Data Analytics", "Data Visualization and Storytelling", "Business Needs Analysis"]
     },
     {
         "bu_name": "Ayala Land",
-        "role": "Project Manager",
+        "role": "Data Scientist",
         "vacancies": 4,
         "filled": 2,
-        "skills": ["Agile Methodologies", "Stakeholder Management", "Jira"]
+        "skills": ["Computational Modeling", "Self-Learning Systems", "Data Analytics"]
     }
 ]
 
@@ -549,7 +402,8 @@ def _rev() -> int:
     cached matchmaking is still in sync with the cached passport."""
     return time.time_ns()
 
-def compute_passport_bundle(candidate: Dict[str, Any]) -> Dict[str, Any]:
+def compute_passport_bundle(candidate: Dict[str, Any],
+                            existing_plan: Optional[List[str]] = None) -> Dict[str, Any]:
     """
     Runs the (AI or offline) agent pipeline ONCE and returns the cacheable bundle.
     Call this on WRITES only (seed / add / reassess / reset), never on reads.
@@ -563,8 +417,20 @@ def compute_passport_bundle(candidate: Dict[str, Any]) -> Dict[str, Any]:
     STALE (the passport moved underneath it) and the name view prompts a re-run.
     """
     passport = diagnostic_agent.generate_skill_passport(candidate)
-    pathway = routing_agent.generate_4week_pathway(passport)
-    return {"passport": passport, "pathway": pathway, "passport_rev": _rev()}
+    # `existing_plan` keeps the 4 weeks pinned to the same competencies across
+    # recomputes so "Week 1" always means the same thing to the override modal.
+    pathway = routing_agent.generate_4week_pathway(passport, existing_plan=existing_plan)
+    return {
+        "passport": passport,
+        "pathway": pathway,
+        # The stable week->competency plan, carried forward on every recompute.
+        # Grouped plan: each week's competency bundle joined with "||" so the
+        # week->competencies mapping survives recomputes and stays stable.
+        "pathway_plan": ["||".join(w.get("competencies") or
+                                   ([w["competency"]] if w.get("competency") else []))
+                         for w in pathway],
+        "passport_rev": _rev(),
+    }
 
 def _fill_match(bundle: Dict[str, Any], candidate: Dict[str, Any]) -> Dict[str, Any]:
     """Compute the vector match ONCE and stamp it in-sync with the current passport.
@@ -834,6 +700,27 @@ async def get_bu_demand():
         }
         for b in bus
     ]
+
+@app.get("/api/v1/psf/roles")
+async def get_psf_roles():
+    """
+    Returns the full PSF-AAI job-role catalog (the ~31 canonical roles) so the
+    candidate-registration dropdown can offer real jobs from the app database
+    instead of a hardcoded shortlist. Each entry carries its career track and the
+    number of functional competencies the role requires.
+    """
+    from agents.psf_repository import get_repository
+    repo = get_repository()
+    roles = []
+    for name, meta in repo.roles.items():
+        roles.append({
+            "role": name,
+            "career_path": meta.get("career_path", ""),
+            "required_competencies": len(meta.get("functional_required", {}) or {}),
+        })
+    # Stable alphabetical order for a predictable dropdown.
+    roles.sort(key=lambda r: r["role"])
+    return {"count": len(roles), "roles": roles}
 
 @app.get("/api/v1/ld/matchmake")
 @app.post("/api/v1/ld/matchmake")
@@ -1173,7 +1060,10 @@ async def get_diagnostic_view(talent_id: str, refresh: bool = False):
             # The name view is where matchmaking gets re-run. (If a candidate never
             # had a match, fill it once so the modal isn't blank.)
             prev = t_db.passport_json
-            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+            # Keep the same four competencies so a refresh re-evaluates statuses
+            # rather than reshuffling the grid under the admin.
+            bundle = await asyncio.to_thread(
+                compute_passport_bundle, candidate, (prev or {}).get("pathway_plan"))
             if prev.get("match"):
                 bundle["match"] = prev["match"]
                 bundle["match_rev"] = prev.get("match_rev")   # old rev vs new passport_rev -> stale
@@ -1281,9 +1171,22 @@ async def get_talent_detail(talent_id: str):
 @app.post("/api/v1/ld/talents/{talent_id}/rematch")
 async def rematch_talent(talent_id: str):
     """
-    Re-runs MATCHMAKING ONLY for a candidate (the name view's "Re-run Matchmaking").
-    Leaves the passport + pathway untouched, recomputes the vector match, and
-    re-stamps it in sync with the current passport so it is no longer stale.
+    Re-runs PLACEMENT ONLY for a candidate (the name view's "Re-run" button).
+
+    Scope is deliberately narrow: it refreshes the vector match that powers the
+    "Top Best-Fit Roles" and "Top 3 Alternatives" panels, and clears the stale
+    flag. It does NOT touch the passport, the pathway or the readiness score.
+
+    Why: bypassing a module already recomputes the evaluation and credits the
+    competency, so the numbers are current the moment you bypass. The only thing
+    left out of date is the placement ranking (kept lazy so every bypass does not
+    silently spend an AI call). Re-running the whole evaluation here would also
+    rebuild the 4-week grid and undo the stable week->competency mapping that
+    keeps Done/Active cards in place, so it is intentionally left alone.
+
+    The "Top Best-Fit Roles" endpoint (/company_matches) reads the CACHED
+    passport, so it automatically reflects any bypasses once the client reloads
+    it after this call.
     """
     async with AsyncSessionLocal() as session:
         result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
@@ -1292,28 +1195,50 @@ async def rematch_talent(talent_id: str):
             raise HTTPException(status_code=404, detail="Talent ID not found")
 
         candidate = _candidate_dict(t_db)
-        # Keep the existing passport/pathway; only the match is recomputed. If the
-        # row somehow has no passport yet, build one first (keeps its rev).
+
+        # Keep the existing passport + pathway (and its stable plan) intact.
         if t_db.passport_json:
             bundle = dict(t_db.passport_json)
         else:
             bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
 
+        # Recompute the placement ranking and stamp it in sync with the passport.
         await asyncio.to_thread(_fill_match, bundle, candidate)
+
         t_db.passport_json = bundle
+        session.add(t_db)
         await session.commit()
 
         match = bundle["match"]
+        passport = bundle.get("passport", {})
+        vec_payload = {
+            "id": t_db.id,
+            "name": t_db.name,
+            "role": t_db.role,
+            "target_bu": t_db.target_bu,
+            "readiness_score": passport.get("readiness_score", t_db.readiness_score),
+            "status": passport.get("status", t_db.status),
+            "academic_records": list(t_db.academic_records or []),
+            "certifications": list(t_db.certifications or []),
+            "gaps": passport.get("gaps", []),
+        }
+
+    # Keep the vector engine aligned with the current evidence.
+    try:
+        vector_engine.register_candidate_vector(vec_payload)
+    except Exception as e:
+        print(f"[REMATCH] vector re-registration skipped for {talent_id}: {e}")
 
     return {
         "status": "success",
         "talent_id": talent_id,
         "matchmaking": match,
         "match_stale": False,
-        "message": "Matchmaking re-run complete.",
+        "readiness_score": vec_payload["readiness_score"],
+        "candidate_status": vec_payload["status"],
+        "overrides_cleared": False,
+        "message": "Placement re-ranked. Top Best-Fit Roles refreshed.",
     }
-
-# --- Advanced HR Administrative Workflows ---
 
 @app.post("/api/v1/ld/talents/{talent_id}/reassess")
 async def reassess_talent(talent_id: str):
@@ -1469,9 +1394,132 @@ async def override_pathway(talent_id: str, req: OverridePathwayRequest):
             "notes": req.notes
         })
         t_db.pathway_overrides = current_overrides
+
+        # ------------------------------------------------------------------
+        # Make the override actually MOVE the numbers.
+        #
+        # A bypass previously only recoloured a card: the pathway is cosmetic,
+        # while readiness is computed from evidence (courses / certs / projects).
+        # So a candidate could "finish" every week and stay at the same score
+        # with the same competency still sitting at Beginner.
+        #
+        # Each week now carries the PSF competency it targets (see
+        # RoutingAgent.generate_4week_pathway). On BYPASS we credit that exact
+        # competency as asserted mastery by writing a certification with
+        # score 1.0 — the value the Diagnostic Agent already interprets as an
+        # "L&D override (asserted)" and grades at BYPASS_ASSERTED_LEVEL. ADD
+        # withdraws that credit again. Then we recompute the passport so the
+        # readiness score, the gap list and the skill matrix all update together.
+        # ------------------------------------------------------------------
+        bundle_now = t_db.passport_json or {}
+        base_pathway = list(bundle_now.get("pathway") or [])
+        target_comp = None            # human label for messages
+        target_comps: List[str] = []  # EVERY competency this module trains
+        for wk in base_pathway:
+            wid = str(wk.get("week"))
+            mid = str(req.module_id).lower().replace("week", "").strip()
+            if wid == mid or (isinstance(req.module_id, str)
+                              and req.module_id.lower() in str(wk.get("topic", "")).lower()):
+                # A week is a MODULE bundling several competencies, so bypassing
+                # it must credit ALL of them. Crediting only one meant finishing
+                # every week still left gaps and 100% was unreachable.
+                target_comps = [c for c in (wk.get("competencies") or []) if c]
+                if not target_comps and wk.get("competency"):
+                    target_comps = [wk["competency"]]
+                target_comp = (target_comps[0] if len(target_comps) == 1
+                               else f"{len(target_comps)} competencies")
+                break
+
+        certs = list(t_db.certifications or [])
+        credit_changed = False
+        already_done = False
+        ASSERTED = 1.0   # >= 0.999 is the diagnostic's asserted-mastery signal
+        if target_comps:
+            def _credited(comp):
+                return next((c for c in certs
+                             if c.get("skill") == comp
+                             and float(c.get("score") or 0) >= 0.999), None)
+
+            if req.action == "BYPASS":
+                for comp in target_comps:
+                    if not _credited(comp):
+                        certs.append({"skill": comp, "score": ASSERTED,
+                                      "kind": "skill", "source": "pathway_override"})
+                        credit_changed = True
+                if not credit_changed:
+                    already_done = True
+                    current_overrides = [o for o in current_overrides
+                                         if o["module_id"] != req.module_id]
+                    t_db.pathway_overrides = current_overrides
+            elif req.action == "ADD":
+                keep = []
+                for c in certs:
+                    if (c.get("skill") in target_comps
+                            and float(c.get("score") or 0) >= 0.999
+                            and c.get("source") == "pathway_override"):
+                        credit_changed = True
+                        continue
+                    keep.append(c)
+                certs = keep
+
+        if credit_changed:
+            # The competency is now real, permanent evidence, so the cosmetic
+            # week-number override is redundant AND harmful: the pathway is
+            # regenerated from the new gap list, week 1 becomes a DIFFERENT
+            # competency, and a stale "week 1 = Bypassed" entry would mislabel it.
+            # Drop the override and let the recomputed passport speak for itself.
+            current_overrides = [o for o in current_overrides
+                                 if o["module_id"] != req.module_id]
+            t_db.pathway_overrides = current_overrides
+            t_db.certifications = certs
+            candidate = _candidate_dict(t_db)
+            candidate["certifications"] = certs
+            # Preserve the week->competency mapping so the bypassed card turns
+            # Done in place instead of the grid reshuffling under the user.
+            # Derive the plan from the grid the user is actually looking at.
+            # base_pathway is the rendered 4 weeks, so this pins the order to what
+            # is on screen and survives any bundle that predates pathway_plan.
+            prior_plan = ["||".join(w.get("competencies") or
+                                    ([w["competency"]] if w.get("competency") else []))
+                          for w in base_pathway]
+            if not prior_plan:
+                prior_plan = bundle_now.get("pathway_plan") or None
+            new_bundle = await asyncio.to_thread(
+                compute_passport_bundle, candidate, prior_plan)
+            # Carry the previous match forward; it is now stale against the new
+            # passport, so the UI will prompt a re-run rather than silently re-bill.
+            if bundle_now.get("match"):
+                new_bundle["match"] = bundle_now["match"]
+                new_bundle["match_rev"] = bundle_now.get("match_rev")
+            # ADD = "put this module back on the plan". The competency returns to
+            # the gap list, but the generator only marks the FIRST gap as Active,
+            # so the module the user just re-activated would show as "Ready" and
+            # look like nothing happened. Mark it Active IN PLACE - do not move it
+            # to slot 1, because the week numbers must stay stable for the override
+            # modal ("Week 3" has to keep meaning week 3 on screen).
+            if req.action == "ADD" and target_comp:
+                pw = new_bundle.get("pathway") or []
+                for w in pw:
+                    if set(w.get("competencies") or []) & set(target_comps):
+                        w["status"] = "Active"
+                        w["notes"] = (f"Re-activated by L&D - {target_comp} is back on "
+                                      f"the plan and must be evidenced again.")
+                    elif w.get("status") == "Active":
+                        # Only one Active week at a time.
+                        w["status"] = "Ready"
+                new_bundle["pathway"] = pw
+
+            t_db.passport_json = new_bundle
+            t_db.readiness_score = new_bundle["passport"].get("readiness_score", t_db.readiness_score)
+            t_db.gaps = new_bundle["passport"].get("gaps", t_db.gaps)
+            t_db.status = new_bundle["passport"].get("status", t_db.status)
+
         session.add(t_db)
         await session.commit()
-        
+
+        updated_readiness = t_db.readiness_score
+        updated_status = t_db.status
+
         # Sync in-memory datastore
         db_pathway_overrides[talent_id] = current_overrides
         
@@ -1483,10 +1531,28 @@ async def override_pathway(talent_id: str, req: OverridePathwayRequest):
             f"ROUTING_AGENT | RECALCULATED: Course modules mapped. Recalculated Kanban sequence."
         ]
         
+        if credit_changed and target_comp:
+            verb = "credited" if req.action == "BYPASS" else "withdrawn"
+            agent_traces.append(
+                f"DIAGNOSTIC_AGENT | COMPETENCY {verb.upper()}: '{target_comp}' "
+                f"-> readiness now {round((updated_readiness or 0) * 100)}% ({updated_status})."
+            )
+
+        msg = f"Pathway override applied successfully for {t_db.name}."
+        if already_done:
+            msg = (f"'{target_comp}' is already completed for {t_db.name} — "
+                   f"nothing to bypass. Pick a module that is Active or Ready.")
+
         return {
             "status": "success",
-            "message": f"Pathway override applied successfully for {t_db.name}.",
+            "message": msg,
             "overrides": db_pathway_overrides[talent_id],
+            "competency_updated": target_comp if credit_changed else None,
+            "already_completed": already_done,
+            "target_competency": target_comp,
+            "readiness_score": updated_readiness,
+            "candidate_status": updated_status,
+            "passport_changed": credit_changed,
             "agent_traces": agent_traces
         }
 
@@ -2066,6 +2132,10 @@ async def translate_text_to_sql(nlp_query: str) -> str:
         
     if HAS_GENAI and api_key:
         try:
+            try:
+                from .agents.llm_chain import TEMP_FACTUAL
+            except ImportError:
+                from agents.llm_chain import TEMP_FACTUAL
             client = genai.Client(api_key=api_key)
             prompt = f"""
             You are a Text-to-SQL translator. Translate the following user question into a clean SQLite query.
@@ -2093,9 +2163,14 @@ async def translate_text_to_sql(nlp_query: str) -> str:
             User question: "{nlp_query}"
             SQL query:
             """
+            # Text-to-SQL is a factual translation: the same question must always
+            # produce the same query. This call previously passed no temperature at
+            # all, so it inherited the provider default (~1.0) and could emit a
+            # different query each time. Pinned to the deterministic setting.
             response = client.models.generate_content(
                 model='gemini-2.5-flash',
-                contents=prompt
+                contents=prompt,
+                config={"temperature": TEMP_FACTUAL}
             )
             sql = response.text.strip()
             if sql.startswith("```"):

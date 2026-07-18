@@ -907,11 +907,12 @@
                                 </div>
                                 <div class="space-y-1">
                                     <label class="font-extrabold text-slate-500 uppercase tracking-wider block">Target Role</label>
+                                    <!-- Options are (re)populated dynamically from the live requisitions
+                                         in loadAdminRequisitions(); these are the seed-time fallback only. -->
                                     <select id="reg-role" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-brand-blue">
                                         <option value="Data Engineer">Data Engineer</option>
                                         <option value="Risk Analyst">Risk Analyst</option>
                                         <option value="Project Manager">Project Manager</option>
-                                        <option value="Software Engineer">Software Engineer</option>
                                     </select>
                                 </div>
                                 <div class="space-y-1">
@@ -1249,6 +1250,10 @@
                         <h3 id="detail-name" class="font-outfit font-bold text-lg text-slate-800">Talent Name</h3>
                         <p id="detail-role" class="text-xs text-slate-500">Target Role & BU</p>
                         <span id="detail-role-slots" class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+                        <!-- Live readiness + status. Previously the readiness % only
+                             appeared inside a narrative sentence, so a candidate at
+                             100% with every competency Met showed no clear figure. -->
+                        <span id="detail-readiness-chip" class="inline-block mt-0.5 ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
                     </div>
                 </div>
                 <button onclick="closeTalentDetailModal()" class="text-slate-400 hover:text-slate-650 p-1 rounded-lg hover:bg-slate-100 transition-colors font-bold">
@@ -1518,10 +1523,23 @@
             }
         }
 
-        function refreshDiagnosticForCurrent(event) {
+        async function refreshDiagnosticForCurrent(event) {
             if (event) event.preventDefault();
             if (!CURRENT_DIAG_ID) return;
-            openDiagnosticFor(CURRENT_DIAG_ID, { refresh: true });
+            await openDiagnosticFor(CURRENT_DIAG_ID, { refresh: true });
+            // The re-run recomputes and PERSISTS a new readiness score/status, but the
+            // roster cards behind this modal were rendered earlier and would still show
+            // the old number after closing. Re-render them so the new value shows
+            // everywhere, not just inside the modal.
+            try {
+                if (currentTab === 'ld') {
+                    await loadDashboard();
+                } else if (currentTab === 'admin') {
+                    await loadAdminView();
+                }
+            } catch (e) {
+                console.error('Roster refresh after re-run failed:', e);
+            }
         }
 
         function axisValidateDoc(file, label) {
@@ -2919,6 +2937,32 @@
             }
         }
 
+        async function loadPsfRoles() {
+            // Fill the candidate-registration "Target Role" dropdown (#reg-role) with
+            // the full PSF job-role catalog (~31 roles) served by /api/v1/psf/roles.
+            const sel = document.getElementById('reg-role');
+            if (!sel) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/psf/roles`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const roles = (data && data.roles) ? data.roles : [];
+                if (roles.length === 0) return;   // keep the hardcoded fallback options
+                const prev = sel.value;
+                sel.innerHTML = '';
+                roles.forEach(r => {
+                    const opt = document.createElement('option');
+                    opt.value = r.role;
+                    opt.textContent = r.career_path ? `${r.role} — ${r.career_path}` : r.role;
+                    sel.appendChild(opt);
+                });
+                if (roles.some(r => r.role === prev)) sel.value = prev;
+            } catch (err) {
+                console.error('Failed to load PSF roles:', err);
+                // leave the seed-time fallback <option>s in place
+            }
+        }
+
         async function loadAdminRequisitions() {
             try {
                 const res = await fetch(API_BASE + "/api/v1/ld/bus");
@@ -2971,25 +3015,9 @@
                     });
                 }
 
-                // Populate Target Role dropdown dynamically
-                const regRoleSelect = document.getElementById('reg-role');
-                if (regRoleSelect) {
-                    const currentSelection = regRoleSelect.value;
-                    const uniqueRoles = [...new Set(requisitions.map(r => r.role))];
-                    
-                    if (uniqueRoles.length > 0) {
-                        regRoleSelect.innerHTML = '';
-                        uniqueRoles.forEach(role => {
-                            const opt = document.createElement('option');
-                            opt.value = role;
-                            opt.textContent = role;
-                            regRoleSelect.appendChild(opt);
-                        });
-                        if (uniqueRoles.includes(currentSelection)) {
-                            regRoleSelect.value = currentSelection;
-                        }
-                    }
-                }
+                // NOTE: the Target Role dropdown (#reg-role) is now populated from the
+                // full PSF job-role catalog via loadPsfRoles(), not from the 3 open
+                // requisitions, so users can register a candidate against any real job.
             } catch (err) {
                 console.error("Failed to load admin requisitions:", err);
                 showToast('Load Error', 'Failed to load corporate requisitions.', false);
@@ -3695,6 +3723,17 @@
                     };
                     feedItems.unshift(newFeedItem);
 
+                    // The bypass CHANGES the passport server-side (competency
+                    // credited -> new readiness score, gap removed, status may
+                    // flip). Refresh every surface that shows those numbers,
+                    // otherwise the open View keeps rendering the pre-bypass
+                    // values and the override looks like it did nothing.
+                    if (typeof data.readiness_score === 'number') {
+                        showToast('Readiness updated',
+                            `${data.competency_updated || module} credited — ${name} now at ` +
+                            `${Math.round(data.readiness_score * 100)}% (${data.candidate_status || ''}).`,
+                            true);
+                    }
                     await loadMetrics();
                     await loadTalents();
                     if (simData.agent_traces) {
@@ -3816,6 +3855,20 @@
 
                 document.getElementById('detail-name').innerText = passport.name;
                 document.getElementById('detail-role').innerText = `${passport.role} @ ${passport.target_bu}`;
+
+                // Readiness badge - always reflects the freshly computed passport.
+                const readyChip = document.getElementById('detail-readiness-chip');
+                if (readyChip) {
+                    const pct = Math.round((passport.readiness_score || 0) * 100);
+                    const st = passport.status || '';
+                    const tone = (pct >= 80)
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : (pct >= 50)
+                            ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                            : 'bg-rose-100 text-rose-800 border border-rose-200';
+                    readyChip.className = `inline-block mt-0.5 ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${tone}`;
+                    readyChip.textContent = `READINESS ${pct}%${st ? ' · ' + st.replace(/_/g, ' ') : ''}`;
+                }
                 
                 const initials = getInitials(passport.name);
                 document.getElementById('detail-avatar').innerText = initials;
@@ -3936,19 +3989,57 @@
                                 <span class="text-[10px] text-slate-400 font-extrabold uppercase">Week ${week.week}</span>
                                 <span class="text-[9px] px-2 py-0.5 rounded-full border ${statusStyle} uppercase font-bold tracking-wider">${week.status}</span>
                             </div>
-                            <h5 class="font-outfit font-semibold text-sm text-slate-800 leading-snug">${week.topic}</h5>
+                            <h5 class="font-outfit font-semibold text-sm text-slate-800 leading-snug">
+                                ${week.topic}
+                                ${(week.competencies && week.competencies.length > 1)
+                                    ? `<button type="button" data-toggle-comps
+                                         class="ml-1 text-[10px] font-bold text-brand-blue hover:underline align-middle">
+                                         (show all ${week.competencies.length})
+                                       </button>`
+                                    : ''}
+                            </h5>
+                            ${(week.competencies && week.competencies.length > 1)
+                                ? `<ul data-comp-list class="hidden mt-1 pl-3 space-y-0.5 border-l-2 border-slate-200">
+                                     ${week.competencies.map(c => `
+                                       <li class="text-[10px] leading-snug ${
+                                            (week.status === 'Done') ? 'text-slate-500 line-through' : 'text-slate-600'}">
+                                          ${c}
+                                       </li>`).join('')}
+                                   </ul>`
+                                : ''}
                         </div>
                         <p class="text-[10px] ${notesStyle} leading-relaxed">${week.notes}</p>
                     `;
+
+                    // "+N more" expands the full competency list for this module.
+                    const toggleBtn = weekCard.querySelector('[data-toggle-comps]');
+                    const compList = weekCard.querySelector('[data-comp-list]');
+                    if (toggleBtn && compList) {
+                        toggleBtn.addEventListener('click', (ev) => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            const hidden = compList.classList.toggle('hidden');
+                            toggleBtn.textContent = hidden
+                                ? `(show all ${week.competencies.length})`
+                                : '(hide)';
+                        });
+                    }
                     pathwayContainer.appendChild(weekCard);
                 });
 
                 // Attach dynamically targeted admin button actions
                 document.getElementById('btn-detail-reassess').onclick = () => {
+                    // Same as the override button: the profile closes, so flag it
+                    // to be reopened once the reassessment finishes.
+                    window.REOPEN_PROFILE_AFTER_OVERRIDE = passport.id;
                     triggerTalentReassess(passport.id, passport.name);
                     closeTalentDetailModal();
                 };
                 document.getElementById('btn-detail-override').onclick = () => {
+                    // Remember that the profile was open. The override dialog closes
+                    // it, so after saving we reopen it automatically - otherwise the
+                    // new readiness only appeared after a manual browser refresh.
+                    window.REOPEN_PROFILE_AFTER_OVERRIDE = passport.id;
                     openModifyPathwayModal(passport.id, passport.name);
                     closeTalentDetailModal();
                 };
@@ -3999,20 +4090,84 @@
                     <span class="text-xs text-slate-700 font-semibold truncate">${role} @ ${bu}${conf !== null ? ` · <span class="text-indigo-650 font-bold">${conf}%</span>` : ''}</span>
                 </div>
                 <button id="detail-rematch-btn" onclick="rematchTalent('${id}', '${(name||'').replace(/'/g,"\\'")}')"
+                    title="Re-ranks placement: refreshes Top Best-Fit Roles and Top 3 Alternatives. Does not change readiness or the learning pathway."
                     class="text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-all active:scale-95 ${stale
                         ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 animate-pulse'
                         : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}">
-                    Re-run Matchmaking
+                    Re-run
                 </button>`;
 
             // Stale => the passport moved underneath the cached match. Prompt the user.
             if (stale) {
-                showToast('Matchmaking outdated',
-                    `${name}'s passport changed. Re-run matchmaking to refresh the placement result.`, false);
+                showToast('Evaluation outdated',
+                    `${name}'s evaluation changed. Re-run to re-rank the Top Best-Fit Roles.`, false);
             }
         }
 
-        // Name-view "Re-run Matchmaking": recomputes MATCH ONLY (passport untouched).
+        // Name-view "Re-run": refreshes the PLACEMENT panels only -
+        // "Top Best-Fit Roles" and "Top 3 Alternatives" - plus the match strip.
+        // The evaluation/pathway are already current (bypassing recomputes them),
+        // so this deliberately leaves the 4-week grid and readiness untouched.
+        async function rematchTalent(id, name) {
+            const btn = document.getElementById('detail-rematch-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'Re-ranking…'; btn.classList.remove('animate-pulse'); }
+            try {
+                const res = await fetch(API_BASE + "/api/v1/ld/talents/" + id + "/rematch", { method: 'POST' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Re-run failed');
+
+                // Match strip is now in sync (no longer stale).
+                renderPlacementMatch(id, data.matchmaking, false, name);
+
+                // Re-rank and re-render "Top Best-Fit Roles" + "Top 3 Alternatives".
+                if (typeof loadInlineMatches === 'function') {
+                    await loadInlineMatches(id);
+                }
+
+                showToast('Placement refreshed',
+                    `Top Best-Fit Roles re-ranked for ${name || 'candidate'}.`, true);
+            } catch (e) {
+                showToast('Re-run failed', e.message, false);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Re-run'; }
+            }
+        }
+
+        function renderPlacementMatch(id, match, stale, name) {
+            const box = document.getElementById('detail-placement-match');
+            if (!box) return;
+            match = match || {};
+            const bu = match.matched_bu || '—';
+            const role = match.matched_role || 'General Pool';
+            const conf = typeof match.match_confidence === 'number'
+                ? Math.round((match.match_confidence <= 1 ? match.match_confidence * 100 : match.match_confidence)) : null;
+            const staleBadge = stale
+                ? `<span class="text-[9px] font-black uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-200 rounded-full px-2 py-0.5">Outdated</span>`
+                : `<span class="text-[9px] font-black uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full px-2 py-0.5">Current</span>`;
+            box.innerHTML = `
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Placement Match</span>
+                    ${staleBadge}
+                    <span class="text-xs text-slate-700 font-semibold truncate">${role} @ ${bu}${conf !== null ? ` · <span class="text-indigo-650 font-bold">${conf}%</span>` : ''}</span>
+                </div>
+                <button id="detail-rematch-btn" onclick="rematchTalent('${id}', '${(name||'').replace(/'/g,"\\'")}')"
+                    title="Re-ranks placement: refreshes Top Best-Fit Roles and Top 3 Alternatives. Does not change readiness or the learning pathway."
+                    class="text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-all active:scale-95 ${stale
+                        ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 animate-pulse'
+                        : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                    Re-run
+                </button>`;
+
+            // Stale => the passport moved underneath the cached match. Prompt the user.
+            if (stale) {
+                showToast('Evaluation outdated',
+                    `${name}'s evaluation changed. Re-run to re-rank the Top Best-Fit Roles.`, false);
+            }
+        }
+
+        // Name-view "Re-run": FULL regeneration. Recomputes the evaluation
+        // (passport), regenerates the pathway, clears any manual pathway progress,
+        // and re-runs matchmaking — then re-renders the modal with the new results.
         async function rematchTalent(id, name) {
             const btn = document.getElementById('detail-rematch-btn');
             if (btn) { btn.disabled = true; btn.textContent = 'Re-running…'; btn.classList.remove('animate-pulse'); }
@@ -4020,12 +4175,29 @@
                 const res = await fetch(API_BASE + "/api/v1/ld/talents/" + id + "/rematch", { method: 'POST' });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.detail || 'Re-run failed');
-                showToast('Matchmaking refreshed', `Placement re-evaluated for ${name || 'candidate'}.`, true);
-                // Re-render just the placement strip from the fresh, now-current match.
+
+                showToast('Re-run complete',
+                    `${name || 'Candidate'} re-evaluated — readiness ${(Math.round((data.readiness_score || 0) * 100))}%. Pathway and matchmaking regenerated.`,
+                    true);
+
+                // Refresh the placement strip from the fresh (in-sync) match.
                 renderPlacementMatch(id, data.matchmaking, false, name);
+
+                // The passport/pathway changed too, so re-open the detail view to
+                // show the regenerated evaluation instead of the stale one.
+                if (typeof viewTalentProfile === 'function') {
+                    await viewTalentProfile(id);
+                }
+                // Keep the surrounding dashboard/roster figures consistent.
+                if (currentTab === 'ld') {
+                    await loadDashboard();
+                } else if (currentTab === 'admin') {
+                    await loadAdminView();
+                }
             } catch (e) {
-                if (btn) { btn.disabled = false; btn.textContent = 'Re-run Matchmaking'; }
                 showToast('Re-run failed', e.message, false);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Re-run'; }
             }
         }
 
@@ -4058,11 +4230,20 @@
                     };
                     feedItems.unshift(newFeedItem);
 
-                    if (currentTab === 'ld') {
-                        await loadDashboard();
-                    } else if (currentTab === 'admin') {
-                        await loadAdminView();
+                    // Refresh every roster (the L&D list only returns
+                    // DEPLOYMENT_READY people, so trainees live in the admin one)
+                    // and reopen the profile so the new readiness shows at once.
+                    await loadMetrics();
+                    await loadTalents();
+                    if (typeof loadAdminTalents === 'function') await loadAdminTalents();
+                    if (typeof loadDashboard === 'function') await loadDashboard();
+                    const dm = document.getElementById('talent-detail-modal');
+                    const openNow = dm && !dm.classList.contains('hidden');
+                    if ((openNow || window.REOPEN_PROFILE_AFTER_OVERRIDE === id)
+                        && typeof viewTalentProfile === 'function') {
+                        await viewTalentProfile(id);
                     }
+                    window.REOPEN_PROFILE_AFTER_OVERRIDE = null;
                 } else {
                     showToast('Reassessment Failed', data.detail || 'Could not reassess.', false);
                 }
@@ -4072,11 +4253,50 @@
             }
         }
 
-        function openModifyPathwayModal(id, name) {
+        async function openModifyPathwayModal(id, name) {
             document.getElementById('override-talent-id').value = id;
             document.getElementById('override-talent-name').value = name;
             document.getElementById('override-notes').value = "";
             document.getElementById('modify-pathway-modal').classList.remove('hidden');
+
+            // Populate the module picker from THIS candidate's live pathway.
+            // It used to be a fixed "Week 1..4" list, which was ambiguous: once
+            // completed modules appear at the front of the grid, "Week 1" no
+            // longer means the module the user is looking at, so a bypass could
+            // silently target an already-completed week and appear to do nothing.
+            const sel = document.getElementById('override-module');
+            if (!sel) return;
+            const prevHTML = sel.innerHTML;
+            sel.innerHTML = '<option value="">Loading modules…</option>';
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/ld/diagnostic_view/${id}`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const pathway = (data.routing && data.routing.pathway) ? data.routing.pathway : [];
+                if (!pathway.length) { sel.innerHTML = prevHTML; return; }
+                sel.innerHTML = '';
+                pathway.forEach(w => {
+                    const opt = document.createElement('option');
+                    opt.value = 'Week ' + w.week;
+                    // NOTE: completed modules are deliberately NOT disabled.
+                    // They must stay selectable so an admin can pick "Add Module"
+                    // to re-activate a finished week (put the competency back on
+                    // the plan). Disabling them greyed out the whole list once a
+                    // candidate finished every week, leaving no way to undo.
+                    opt.textContent = `Week ${w.week} — ${w.topic || w.competency || 'Module'} (${w.status})`;
+                    sel.appendChild(opt);
+                });
+                // Default to the Active module, else the first selectable one.
+                const active = pathway.find(w => w.status === 'Active');
+                if (active) sel.value = 'Week ' + active.week;
+                else {
+                    const firstOpen = Array.from(sel.options).find(o => !o.disabled);
+                    if (firstOpen) sel.value = firstOpen.value;
+                }
+            } catch (err) {
+                console.error('Could not load pathway for override modal:', err);
+                sel.innerHTML = prevHTML;
+            }
         }
 
         function handleRowAction(selectElement, id, name) {
@@ -4157,8 +4377,49 @@
                     };
                     feedItems.unshift(newFeedItem);
 
-                    await loadMetrics();
-                    await loadTalents();
+                    // ---- AUTO-REFRESH EVERY SURFACE ----------------------------
+                    // A bypass credits competencies and recomputes readiness on the
+                    // server. Each loader is wrapped separately so one failing (e.g.
+                    // a container that is not in the DOM on the current tab) cannot
+                    // abort the rest - previously a single throw here skipped the
+                    // admin table refresh, so the % only changed after a manual
+                    // browser refresh.
+                    if (typeof data.readiness_score === 'number') {
+                        showToast('Readiness updated',
+                            `${data.competency_updated || module} credited - ${name} now at `
+                            + `${Math.round(data.readiness_score * 100)}%`
+                            + `${data.candidate_status ? ' (' + data.candidate_status.replace(/_/g, ' ') + ')' : ''}.`,
+                            true);
+                    }
+                    const _safe = async (fn, label) => {
+                        try { if (typeof fn === 'function') await fn(); }
+                        catch (err) { console.error('refresh failed:', label, err); }
+                    };
+                    await _safe(loadAdminTalents, 'adminTalents');   // the inspector table
+                    await _safe(loadMetrics, 'metrics');
+                    await _safe(loadTalents, 'talents');
+                    await _safe(loadAdminRequisitions, 'requisitions');
+                    await _safe(loadDashboard, 'dashboard');
+                    await _safe(loadAnalytics, 'analytics');
+
+                    // Re-render the open workspace / profile. The profile may be
+                    // HIDDEN because opening this dialog closed it, so reopen it
+                    // when we flagged that it was open.
+                    try {
+                        if (typeof CURRENT_DIAG_ID !== 'undefined' && CURRENT_DIAG_ID === id
+                            && typeof openDiagnosticFor === 'function') {
+                            await openDiagnosticFor(id, { refresh: false });
+                        }
+                        const dm = document.getElementById('talent-detail-modal');
+                        const wasOpen = dm && !dm.classList.contains('hidden');
+                        if ((wasOpen || window.REOPEN_PROFILE_AFTER_OVERRIDE === id)
+                            && typeof viewTalentProfile === 'function') {
+                            await viewTalentProfile(id);
+                        }
+                    } catch (err) {
+                        console.error('Post-override modal refresh failed:', err);
+                    }
+                    window.REOPEN_PROFILE_AFTER_OVERRIDE = null;
                 } else {
                     showToast('Modification Failed', data.detail || 'Could not modify path.', false);
                 }
@@ -4677,6 +4938,7 @@
         window.addEventListener('DOMContentLoaded', async () => {
             await axisInitGate();
             switchPortalPersona('L&D');
+            loadPsfRoles();
             checkApiStatuses();
             setInterval(checkApiStatuses, 30000);
         });

@@ -113,8 +113,27 @@ def detect_providers() -> List[str]:
     return providers
 
 
+# --- Sampling temperature policy ---------------------------------------------
+# Two distinct kinds of LLM work run through this module, and they want opposite
+# sampling behaviour:
+#
+#   TEMP_FACTUAL (0.0) -> classification / extraction / grading. The same input
+#       must yield the same output, otherwise readiness scores drift between
+#       re-runs and uploaded CVs/transcripts parse differently each time.
+#       Used by: diagnostic competency grading, ontology course mapping,
+#       CV + transcript extraction, text-to-SQL.
+#
+#   TEMP_CREATIVE (0.4) -> human-facing prose. Mild randomness keeps write-ups
+#       from reading copy-pasted across candidates. Nothing numeric depends on
+#       these, so variation is harmless.
+#       Used by: matchmaker eligibility/readiness justification, routing agent
+#       sprint pathway topics and notes.
+TEMP_FACTUAL = 0.0
+TEMP_CREATIVE = 0.4
+
+
 # --- Per-provider structured (JSON) calls ------------------------------------
-def _gemini_json(prompt: str, schema: Type[BaseModel]):
+def _gemini_json(prompt: str, schema: Type[BaseModel], temperature: float = TEMP_FACTUAL):
     # http_options.timeout is in milliseconds; keep a single attempt so a dead
     # provider fails fast instead of backing off.
     client = genai.Client(
@@ -127,7 +146,7 @@ def _gemini_json(prompt: str, schema: Type[BaseModel]):
         config={
             "response_mime_type": "application/json",
             "response_schema": schema,
-            "temperature": 0.2,
+            "temperature": temperature,
         },
     )
     return schema.model_validate_json(resp.text)
@@ -159,7 +178,7 @@ def _extract_json(text: str) -> str:
     return t
 
 
-def _openai_compatible_json(prompt: str, schema: Type[BaseModel], *, api_key: str, base_url, model: str):
+def _openai_compatible_json(prompt: str, schema: Type[BaseModel], *, api_key: str, base_url, model: str, temperature: float = TEMP_FACTUAL):
     # max_retries=0 stops the SDK's default 2x backoff (which made every dead
     # call take ~2s); timeout caps a single attempt.
     client = OpenAI(api_key=api_key, base_url=base_url,
@@ -175,7 +194,7 @@ def _openai_compatible_json(prompt: str, schema: Type[BaseModel], *, api_key: st
     ]
 
     def _call(use_response_format: bool):
-        kwargs = dict(model=model, messages=messages, temperature=0.2)
+        kwargs = dict(model=model, messages=messages, temperature=temperature)
         if use_response_format:
             kwargs["response_format"] = {"type": "json_object"}
         # For OpenRouter, turn OFF chain-of-thought reasoning. Models like Hy3
@@ -199,7 +218,8 @@ def _openai_compatible_json(prompt: str, schema: Type[BaseModel], *, api_key: st
     return schema.model_validate_json(_extract_json(text))
 
 
-def generate_structured(prompt: str, schema: Type[BaseModel], *, label: str = "") -> BaseModel:
+def generate_structured(prompt: str, schema: Type[BaseModel], *, label: str = "",
+                        temperature: float = TEMP_FACTUAL) -> BaseModel:
     """
     Try each configured provider in order and return the first parsed `schema`
     object. On any provider failure, log it and shift to the next provider.
@@ -226,15 +246,17 @@ def generate_structured(prompt: str, schema: Type[BaseModel], *, label: str = ""
                     api_key=os.getenv("OPENROUTER_API_KEY"),
                     base_url="https://openrouter.ai/api/v1",
                     model=os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
+                    temperature=temperature,
                 )
             elif name == "Gemini":
-                out = _gemini_json(prompt, schema)
+                out = _gemini_json(prompt, schema, temperature=temperature)
             elif name == "Groq":
                 out = _openai_compatible_json(
                     prompt, schema,
                     api_key=os.getenv("GROQ_API_KEY"),
                     base_url="https://api.groq.com/openai/v1",
                     model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+                    temperature=temperature,
                 )
             else:  # OpenAI
                 out = _openai_compatible_json(
@@ -242,6 +264,7 @@ def generate_structured(prompt: str, schema: Type[BaseModel], *, label: str = ""
                     api_key=os.getenv("OPENAI_API_KEY"),
                     base_url=None,
                     model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+                    temperature=temperature,
                 )
             axis_log(f"[AXIS][CHAIN] {label}: {name} SUCCEEDED -- live AI used.")
             return out
