@@ -2,6 +2,7 @@ import os
 import time
 import random
 import asyncio
+import json   # module-level: used by the matchmaking SSE stream
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 from contextlib import asynccontextmanager
@@ -726,8 +727,24 @@ async def get_psf_roles():
 @app.post("/api/v1/ld/matchmake")
 async def run_matchmaking(req: Optional[MatchmakingRequest] = None, talent_ids: Optional[str] = None):
     """
-    Triggers the predictive matchmaking agent to evaluate candidates against BU requirements.
-    Returns agent execution traces as a Server-Sent Events stream.
+    FULL RE-EVALUATION of the roster, streamed as Server-Sent Events.
+
+    For EVERY candidate (or only `?talent_ids=T001,T004` when supplied) this:
+      1. re-runs the Ontology + Diagnostic agents  -> fresh skill matrix, gaps,
+         readiness score and status,
+      2. regenerates the upskilling pathway (keeping the stable week ->
+         competency grouping so Done/Active cards do not shuffle),
+      3. re-runs matchmaking and stamps it in sync with the new passport,
+      4. PERSISTS all of it to the database and re-registers the candidate in
+         the vector engine.
+
+    Previously this endpoint only streamed agent narration and committed
+    nothing, so results disappeared as soon as the tab was closed, and it
+    silently skipped anyone who was not already DEPLOYMENT_READY. Everyone is
+    processed now, regardless of status.
+
+    Progress tokens use the shape the dashboard expects:
+        {"step": "...", "status": "...", "message": "..."}
     """
     selected_ids = None
     if talent_ids:
@@ -736,33 +753,96 @@ async def run_matchmaking(req: Optional[MatchmakingRequest] = None, talent_ids: 
         selected_ids = req.filters["talent_ids"]
 
     async def trace_generator():
+        def _tok(step: str, message: str, status: str = "RUNNING") -> str:
+            return f"data: {json.dumps({'step': step, 'status': status, 'message': message})}\n\n"
+
+        # Pull the id list first; each candidate then gets its own short session
+        # so a long recompute never holds a transaction open.
         async with AsyncSessionLocal() as session:
             if selected_ids is not None:
-                result = await session.execute(select(TalentRoster).filter(TalentRoster.id.in_(selected_ids)))
+                result = await session.execute(
+                    select(TalentRoster).filter(TalentRoster.id.in_(selected_ids)))
             else:
                 result = await session.execute(select(TalentRoster))
-            talents = result.scalars().all()
-            
-        candidates_list = []
-        for t_db in talents:
-            if t_db.id == "T011":
-                continue
-            # _candidate_dict() carries projects + extracurriculars (and credits
-            # BYPASS overrides). Hand-building the dict here dropped both, which
-            # froze Experiential (20%) and Cultural (10%) at the neutral prior.
-            candidate = _candidate_dict(t_db)
-            candidates_list.append(candidate)
-            
-        active_candidates = [c for c in candidates_list if c["status"] == "DEPLOYMENT_READY" and c["id"] != "T011"]
-        
-        # Consume the generator state string stream from execute_talent_pipeline_stream
-        for candidate in active_candidates:
-            async for token_str in live_orchestrator.execute_talent_pipeline_stream(candidate):
-                yield f"data: {token_str}\n\n"
-                
-        # Yield complete signal as a JSON-serialized status token
-        import json
-        yield f"data: {json.dumps({'step': 'SYSTEM', 'status': 'COMPLETE', 'message': 'SYSTEM | COMPLETE: Matchmaking simulation pipeline finished successfully.'})}\n\n"
+            ids = [t.id for t in result.scalars().all()]
+
+        total = len(ids)
+        yield _tok("SYSTEM", f"Starting full re-evaluation of {total} candidate(s).")
+
+        processed, failed = 0, 0
+        for idx, tid in enumerate(ids, start=1):
+            try:
+                async with AsyncSessionLocal() as session:
+                    row = await session.execute(
+                        select(TalentRoster).filter(TalentRoster.id == tid))
+                    t_db = row.scalar_one_or_none()
+                    if not t_db:
+                        continue
+
+                    name = t_db.name
+                    candidate = _candidate_dict(t_db)
+                    prior_plan = (t_db.passport_json or {}).get("pathway_plan")
+
+                    yield _tok("ONTOLOGY",
+                               f"[{idx}/{total}] {name}: mapping academic records to PSF competencies.")
+
+                    # 1 + 2: diagnostic + routing (kept off the event loop).
+                    bundle = await asyncio.to_thread(
+                        compute_passport_bundle, candidate, prior_plan)
+
+                    passport = bundle.get("passport", {})
+                    score = passport.get("readiness_score", 0.0)
+                    gaps = passport.get("gaps", []) or []
+                    yield _tok("DIAGNOSTIC",
+                               f"[{idx}/{total}] {name}: readiness {round(score * 100)}% "
+                               f"({len(gaps)} gap(s)).")
+                    yield _tok("ROUTING",
+                               f"[{idx}/{total}] {name}: upskilling pathway regenerated.")
+
+                    # 3: matchmaking, stamped in sync with the new passport.
+                    await asyncio.to_thread(_fill_match, bundle, candidate)
+                    match = bundle.get("match", {}) or {}
+
+                    # 4: persist everything.
+                    t_db.passport_json = bundle
+                    t_db.readiness_score = passport.get("readiness_score", t_db.readiness_score)
+                    t_db.gaps = gaps
+                    t_db.status = passport.get("status", t_db.status)
+                    session.add(t_db)
+                    await session.commit()
+
+                    vec_payload = {
+                        "id": t_db.id, "name": t_db.name, "role": t_db.role,
+                        "target_bu": t_db.target_bu,
+                        "readiness_score": t_db.readiness_score,
+                        "status": t_db.status,
+                        "academic_records": list(t_db.academic_records or []),
+                        "certifications": list(t_db.certifications or []),
+                        "gaps": gaps,
+                    }
+
+                try:
+                    vector_engine.register_candidate_vector(vec_payload)
+                except Exception as ve:
+                    print(f"[MATCHMAKE] vector registration skipped for {tid}: {ve}")
+
+                processed += 1
+                yield _tok("MATCHMAKER",
+                           f"[{idx}/{total}] {name}: best fit "
+                           f"{match.get('matched_role', 'n/a')} @ "
+                           f"{match.get('matched_bu', 'n/a')} "
+                           f"({round(float(match.get('match_confidence', 0)) * 100)}%). Saved.")
+            except Exception as e:
+                failed += 1
+                yield _tok("SYSTEM", f"[{idx}/{total}] {tid}: failed - {e}", status="ERROR")
+
+        yield _tok(
+            "SYSTEM",
+            f"COMPLETE: re-evaluated and saved {processed} of {total} candidate(s)"
+            + (f", {failed} failed" if failed else "")
+            + ". Results are persisted.",
+            status="COMPLETE",
+        )
 
     return StreamingResponse(trace_generator(), media_type="text/event-stream")
 
