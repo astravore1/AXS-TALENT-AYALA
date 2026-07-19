@@ -17,7 +17,7 @@ Defaults
 Usage
 -----
     from axis_log import axis_log
-    axis_log("[AXIS][CHAIN] Gemini FAILED (...) -> shifting to OpenAI...")
+    axis_log("[AXIS][CHAIN] OpenRouter FAILED (...) -> using offline engine...")
 
 Then tail / search it:
     tail -f axis.log
@@ -56,7 +56,7 @@ def axis_log(message: str) -> None:
 
 
 # --- Third-party error capture -------------------------------------------------
-# CrewAI / google-genai / openai log their own tracebacks (429 quota, 503 overload)
+# CrewAI / openai / litellm log their own tracebacks (429 quota, 503 overload)
 # to the ROOT logger, which spams the terminal. Route those to a SEPARATE file so
 # axis.log stays a clean narrative and the terminal stays readable. They remain
 # fully searchable in axis_errors.log.

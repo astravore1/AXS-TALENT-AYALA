@@ -133,19 +133,10 @@
                     </span>
                     <span class="text-slate-200">|</span>
                     
-                    <span id="api-status-gemini" class="flex items-center gap-1 font-semibold text-slate-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Gemini
+                    <span id="api-status-openrouter" class="flex items-center gap-1 font-semibold text-slate-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> OpenRouter
                     </span>
-                    <span class="text-slate-200">|</span>
-                    
-                    <span id="api-status-groq" class="flex items-center gap-1 font-semibold text-slate-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Groq
-                    </span>
-                    <span class="text-slate-200">|</span>
-                    
-                    <span id="api-status-openai" class="flex items-center gap-1 font-semibold text-slate-400">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> OpenAI
-                    </span>
+                    <span id="api-status-model" class="text-[9px] text-slate-400 font-mono"></span>
                 </div>
             </div>
 
@@ -821,55 +812,6 @@
                     </div>
                 </div>
 
-                <!-- Market Demand Simulator Widget -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-1.5 h-5 bg-gradient-to-b from-[#ea580c] to-amber-500 rounded-full"></span>
-                            <h4 class="font-outfit font-bold text-sm text-slate-800">Predictive Market Demand Simulator</h4>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <button onclick="runIngestionWorkerPipeline(event)" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-[10px] rounded-lg shadow-sm transition-all active:scale-[0.98] flex items-center gap-1 font-sans">
-                                <svg class="w-3 h-3 text-slate-650" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
-                                </svg>
-                                Run Ingestion Worker Pipeline
-                            </button>
-                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Dynamic Requisition Manager</span>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
-                        <!-- Dropdown for BU selection -->
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-extrabold text-slate-450 uppercase tracking-wider block">Target Business Unit</label>
-                            <select id="simulator-bu" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-brand-blue">
-                                <option value="Globe">Globe</option>
-                                <option value="BPI">BPI</option>
-                                <option value="Ayala Land">Ayala Land</option>
-                            </select>
-                        </div>
-                        <!-- Input field for new requisition -->
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-extrabold text-slate-450 uppercase tracking-wider block">New Vacancy Requisition (Role)</label>
-                            <input id="simulator-role" type="text" placeholder="e.g. Cybersecurity Analyst" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-brand-blue">
-                        </div>
-                        <!-- Slider for demand surge percentage -->
-                        <div class="space-y-2">
-                            <div class="flex justify-between items-center">
-                                <label class="text-[10px] font-extrabold text-slate-450 uppercase tracking-wider">Demand Surge</label>
-                                <span id="slider-val-label" class="text-xs font-bold text-orange-655">+20%</span>
-                            </div>
-                            <input id="simulator-surge-slider" type="range" min="0" max="50" value="20" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-[#ea580c]" oninput="document.getElementById('slider-val-label').innerText = '+' + this.value + '%'">
-                        </div>
-                        <!-- Activation Button -->
-                        <div>
-                            <button onclick="activateDemandSimulator(event)" class="w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-650 hover:from-brand-blueHover hover:to-indigo-750 text-white font-bold text-xs rounded-xl shadow transition-all active:scale-[0.98] flex items-center justify-center gap-1.5 font-sans">
-                                Activate Simulator
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <!-- Left: Forms Section -->
                     <div class="space-y-6">
@@ -1018,55 +960,6 @@
                     </div>
                 </div>
                 
-                <!-- Interactive AI SQL Assistant & Database Sandbox Console -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-1.5 h-5 bg-gradient-to-b from-slate-900 to-slate-700 rounded-full animate-pulse"></span>
-                            <h4 class="font-outfit font-bold text-sm text-slate-800">AI SQL Assistant & Database Sandbox Console</h4>
-                        </div>
-                        <span class="text-[9px] bg-slate-100 border border-slate-200 text-slate-600 font-bold px-2.5 py-0.5 rounded-full uppercase">
-                            Direct SQLite Access
-                        </span>
-                    </div>
-                    
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <!-- Left: NLP Query & SQL Input -->
-                        <div class="lg:col-span-1 space-y-3 font-sans text-xs">
-                            <div class="space-y-1">
-                                <label class="font-extrabold text-slate-550 uppercase tracking-wider block">Ask AI (Natural Language Query)</label>
-                                <div class="flex gap-2">
-                                    <input type="text" id="sandbox-nlp-input" placeholder="e.g. List all active requisitions at BPI" class="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-750 focus:outline-none focus:border-brand-blue">
-                                    <button onclick="translateNLPtoSQL()" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-sm">
-                                        Translate
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="space-y-1">
-                                <label class="font-extrabold text-slate-550 uppercase tracking-wider block">Raw SQL Query</label>
-                                <textarea id="sandbox-sql-input" rows="3" placeholder="SELECT * FROM talent_roster WHERE status = 'DEPLOYMENT_READY';" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-mono text-slate-700 focus:outline-none focus:border-brand-blue"></textarea>
-                            </div>
-                            <button onclick="executeSandboxQuery()" class="w-full py-2.5 bg-slate-850 hover:bg-slate-900 text-white font-bold rounded-xl shadow transition-all active:scale-[0.98] flex items-center justify-center gap-1.5">
-                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
-                                </svg>
-                                Execute SQL Query
-                            </button>
-                        </div>
-                        
-                        <!-- Right: Query Output Grid -->
-                        <div class="lg:col-span-2 flex flex-col border border-slate-200/80 rounded-xl overflow-hidden shadow-inner bg-slate-50/50 min-h-[220px] max-h-[300px]">
-                            <div class="bg-slate-100 border-b border-slate-200 px-4 py-2 flex justify-between items-center text-[10px] text-slate-500 font-bold uppercase tracking-wider">
-                                <span>Query Result Table</span>
-                                <span id="sandbox-status-label" class="text-slate-400">Ready</span>
-                            </div>
-                            <div class="flex-grow overflow-auto p-4" id="sandbox-table-wrapper">
-                                <p class="text-xs text-slate-400 italic text-center py-10">Run a query to inspect SQLite database tables.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Live Ingestion Configurator -->
                 <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4 font-sans">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1105,7 +998,7 @@
 
     <!-- ======================= MODALS ======================= -->
 
-    <!-- Gemini-style Central Pop-Up Modal Overlay -->
+    <!-- Central Pop-Up Modal Overlay -->
     <div id="gemini-agent-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-2xl w-full p-8 shadow-2xl border border-slate-150 max-h-[85vh] overflow-y-auto transform scale-95 transition-all duration-300 flex flex-col">
             <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6 font-sans">
@@ -3207,12 +3100,12 @@
 
 
         // ======================= GEMINI AGENT MODAL & LOGGER =======================
-        function openGeminiModal() {
+        function openCentralModal() {
             const modal = document.getElementById('gemini-agent-modal');
             if (modal) modal.classList.remove('hidden');
         }
 
-        function closeGeminiModal() {
+        function closeCentralModal() {
             const modal = document.getElementById('gemini-agent-modal');
             if (modal) modal.classList.add('hidden');
         }
@@ -3692,93 +3585,6 @@
                 }
             }
             printNextLine();
-        }
-
-        async function activateDemandSimulator(event) {
-            if (event) event.preventDefault();
-            
-            const bu = document.getElementById('simulator-bu').value;
-            const role = document.getElementById('simulator-role').value.trim();
-            const surge = document.getElementById('simulator-surge-slider').value;
-            
-            openAgentLifecycleModal();
-            const logContainer = document.getElementById('agent-telemetry-log');
-            if (logContainer) logContainer.innerHTML = "ONTOLOGY_AGENT | INITIALIZING: Commencing demand surge simulation...\n";
-
-            try {
-                if (role !== "") {
-                    if (logContainer) logContainer.innerHTML += `ONTOLOGY_AGENT | REGISTERING: Creating new slot vacancy for ${role} under ${bu}...\n`;
-                    const reqRes = await fetch(API_BASE + "/api/v1/ld/bus/add_requisition", {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            bu_name: bu,
-                            role: role,
-                            required_skills: ["Data Pipelines", "Security", "Analytics"],
-                            vacancies: 1
-                        })
-                    });
-                    if (reqRes.ok) {
-                        showToast('Requisition Created', `Successfully added new vacancy for ${role}.`);
-                    } else {
-                        const errData = await reqRes.json();
-                        console.warn("Requisition creation warning:", errData);
-                    }
-                }
-                
-                if (logContainer) logContainer.innerHTML += `PREDICTIVE_MATCHMAKER | SIMULATING: Spawning regional demand surge of +${surge}% on ${bu}...\n`;
-                const simRes = await fetch(API_BASE + "/api/v1/ld/simulate_demand", {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        scaling_factor: `${bu} +${surge}%`
-                    })
-                });
-                
-                const simData = await simRes.json();
-                if (simRes.ok) {
-                    showToast('Simulation Succeeded', `Simulated +${surge}% demand surge for ${bu}.`, true);
-                    
-                    // Add alignment social post
-                    const newFeedItem = {
-                        id: `feed-propose-${Date.now()}`,
-                        author: "Gerard Mendoza",
-                        role: "L&D Program Lead · Ayala Group",
-                        avatar: "GM",
-                        avatarBg: "bg-amber-600",
-                        timestamp: "Just now",
-                        message: `Simulated a massive vacancy demand surge of +${surge}% for ${bu}. Spurred agents to accelerate pipeline readiness calculations for relevant technical candidates. ⚡🎯`,
-                        likes: 0,
-                        liked: false,
-                        comments: []
-                    };
-                    feedItems.unshift(newFeedItem);
-
-                    // The bypass CHANGES the passport server-side (competency
-                    // credited -> new readiness score, gap removed, status may
-                    // flip). Refresh every surface that shows those numbers,
-                    // otherwise the open View keeps rendering the pre-bypass
-                    // values and the override looks like it did nothing.
-                    if (typeof data.readiness_score === 'number') {
-                        showToast('Readiness updated',
-                            `${data.competency_updated || module} credited — ${name} now at ` +
-                            `${Math.round(data.readiness_score * 100)}% (${data.candidate_status || ''}).`,
-                            true);
-                    }
-                    await loadMetrics();
-                    await loadTalents();
-                    if (simData.agent_traces) {
-                        streamTelemetryLog(simData.agent_traces, 'agent-telemetry-log');
-                    }
-                } else {
-                    showToast('Simulation Failed', simData.detail || 'Could not simulate demand.', false);
-                    closeAgentLifecycleModal();
-                }
-            } catch (err) {
-                console.error("Demand simulation failed:", err);
-                showToast('Network Error', 'Server connection timed out.', false);
-                closeAgentLifecycleModal();
-            }
         }
 
         async function runIngestionWorkerPipeline(event) {
@@ -4549,127 +4355,6 @@
             await applyPathwayOverride({ id, name, moduleId: module, action, notes, label: module });
         }
 
-        async function translateNLPtoSQL() {
-            const input = document.getElementById('sandbox-nlp-input');
-            const nlpQuery = input.value.trim();
-            if (!nlpQuery) {
-                showToast('Validation Error', 'Please type a natural language question first.', false);
-                return;
-            }
-            const btn = document.querySelector('[onclick="translateNLPtoSQL()"]');
-            const originalText = btn.innerText;
-            btn.disabled = true;
-            btn.innerText = 'Translating...';
-            
-            try {
-                const res = await fetch(API_BASE + "/api/v1/admin/sandbox/nlp", {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ query: nlpQuery })
-                });
-                if (!res.ok) throw new Error('Translation failed');
-                const data = await res.json();
-                document.getElementById('sandbox-sql-input').value = data.sql;
-                showToast('Success', 'AI generated SQL query translation.', true);
-            } catch (e) {
-                console.error(e);
-                showToast('Translation Error', 'Failed to communicate with translation service.', false);
-            } finally {
-                btn.disabled = false;
-                btn.innerText = originalText;
-            }
-        }
-
-        async function executeSandboxQuery() {
-            const sqlQuery = document.getElementById('sandbox-sql-input').value.trim();
-            if (!sqlQuery) {
-                showToast('Validation Error', 'Please input a SQL query first.', false);
-                return;
-            }
-            
-            const statusLabel = document.getElementById('sandbox-status-label');
-            const tableWrapper = document.getElementById('sandbox-table-wrapper');
-            statusLabel.innerText = 'Running...';
-            statusLabel.className = 'text-indigo-500 font-bold';
-            
-            try {
-                const res = await fetch(API_BASE + "/api/v1/admin/sandbox/query", {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ sql: sqlQuery })
-                });
-                
-                const data = await res.json();
-                if (data.status === 'error') {
-                    statusLabel.innerText = 'Error';
-                    statusLabel.className = 'text-red-500 font-bold';
-                    tableWrapper.innerHTML = `
-                        <div class="p-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-mono">
-                            ${data.message}
-                        </div>
-                    `;
-                    showToast('Query Error', 'SQL syntax or execution failed.', false);
-                    return;
-                }
-                
-                statusLabel.innerText = 'Success';
-                statusLabel.className = 'text-emerald-500 font-bold';
-                
-                if (data.type === 'select') {
-                    if (data.rows.length === 0) {
-                        tableWrapper.innerHTML = `
-                            <p class="text-xs text-slate-550 text-center py-10 font-bold">Query returned 0 rows.</p>
-                        `;
-                        return;
-                    }
-                    
-                    // Render interactive table
-                    let html = `
-                        <table class="w-full text-left text-[11px] border-collapse bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-                            <thead>
-                                <tr class="bg-slate-100 border-b border-slate-250 text-slate-500 font-bold uppercase tracking-wider">
-                    `;
-                    data.columns.forEach(col => {
-                        html += `<th class="p-2.5">${col}</th>`;
-                    });
-                    html += `</tr></thead><tbody class="divide-y divide-slate-150 text-slate-700">`;
-                    
-                    data.rows.forEach(row => {
-                        html += `<tr class="hover:bg-slate-50">`;
-                        data.columns.forEach(col => {
-                            let val = row[col];
-                            if (val === null || val === undefined) {
-                                val = `<span class="text-slate-400 italic">null</span>`;
-                            } else if (typeof val === 'object') {
-                                val = `<code class="text-[9px] bg-slate-100 p-1 rounded font-mono">${JSON.stringify(val)}</code>`;
-                            }
-                            html += `<td class="p-2.5 max-w-[200px] truncate" title="${String(val).replace(/"/g, '&quot;')}">${val}</td>`;
-                        });
-                        html += `</tr>`;
-                    });
-                    html += `</tbody></table>`;
-                    tableWrapper.innerHTML = html;
-                } else {
-                    tableWrapper.innerHTML = `
-                        <div class="p-5 bg-emerald-50 border border-emerald-250 text-emerald-800 text-xs rounded-xl font-bold flex flex-col items-center justify-center space-y-1">
-                            <span class="text-sm font-black">Mutation Query Executed Successfully!</span>
-                            <span class="text-emerald-600 font-normal">Rows affected: ${data.rows_affected}</span>
-                        </div>
-                    `;
-                    // Refresh data in tables
-                    await Promise.all([loadMetrics(), loadTalents(), loadAnalytics(), loadAdminTalents(), loadAdminRequisitions()]);
-                }
-                showToast('Success', 'Database query executed.', true);
-            } catch (e) {
-                console.error(e);
-                statusLabel.innerText = 'Network Error';
-                statusLabel.className = 'text-red-500 font-bold';
-                tableWrapper.innerHTML = `
-                    <p class="text-xs text-red-550 text-center py-10 font-bold">Network error while connecting to sandbox API.</p>
-                `;
-            }
-        }
-
         function animateAgenticFlow() {
             const nodes = ['node-ontology', 'node-diagnostic', 'node-routing', 'node-matchmaker'];
             
@@ -5005,11 +4690,10 @@
 
         async function checkApiStatuses() {
             const backendStatusEl = document.getElementById('api-status-backend');
-            const geminiStatusEl = document.getElementById('api-status-gemini');
-            const groqStatusEl = document.getElementById('api-status-groq');
-            const openaiStatusEl = document.getElementById('api-status-openai');
+            const openrouterStatusEl = document.getElementById('api-status-openrouter');
+            const modelLabelEl = document.getElementById('api-status-model');
 
-            if (!backendStatusEl || !geminiStatusEl || !groqStatusEl || !openaiStatusEl) return;
+            if (!backendStatusEl || !openrouterStatusEl) return;
 
             try {
                 const res = await fetch(API_BASE + "/api/v1/system/status");
@@ -5034,9 +4718,10 @@
                         }
                     };
 
-                    updateStatus(geminiStatusEl, "Gemini", data.providers.Gemini);
-                    updateStatus(groqStatusEl, "Groq", data.providers.Groq);
-                    updateStatus(openaiStatusEl, "OpenAI", data.providers.OpenAI);
+                    updateStatus(openrouterStatusEl, "OpenRouter", data.providers.OpenRouter);
+                    // Show which upstream model OpenRouter is pointed at, so the
+                    // demo makes it obvious what actually answered.
+                    if (modelLabelEl) modelLabelEl.innerText = data.model ? `(${data.model})` : "";
                 } else {
                     throw new Error("System status returned error");
                 }
@@ -5045,12 +4730,9 @@
                 backendStatusEl.className = "flex items-center gap-1.5 font-semibold text-rose-655 animate-pulse";
                 backendStatusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Backend (Offline)';
                 
-                [geminiStatusEl, groqStatusEl, openaiStatusEl].forEach(el => {
-                    const rawName = el.id.split('-').pop();
-                    const capitalizedName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
-                    el.className = "flex items-center gap-1.5 font-semibold text-slate-400";
-                    el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> ${capitalizedName}`;
-                });
+                openrouterStatusEl.className = "flex items-center gap-1.5 font-semibold text-slate-400";
+                openrouterStatusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> OpenRouter';
+                if (modelLabelEl) modelLabelEl.innerText = "";
             }
         }
 

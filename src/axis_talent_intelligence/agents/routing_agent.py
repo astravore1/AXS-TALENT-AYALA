@@ -7,12 +7,6 @@ try:
 except ImportError:
     from agents.llm_chain import generate_structured, TEMP_CREATIVE
 
-try:
-    from google import genai
-    HAS_GENAI = True
-except ImportError:
-    HAS_GENAI = False
-
 class SprintPathwayItem(BaseModel):
     sprint_name: str = Field(..., description="Name of the sprint.")
     duration_days: int = Field(..., description="Duration in days.")
@@ -37,14 +31,11 @@ class RoutingAgent:
     identified in the Skill Passport.
     """
     def __init__(self):
-        self.api_key = os.environ.get("GEMINI_API_KEY")
-        if HAS_GENAI and self.api_key:
-            try:
-                self.client = genai.Client(api_key=self.api_key)
-            except Exception:
-                self.client = None
-        else:
-            self.client = None
+        # No provider client is held here: every LLM call goes through
+        # llm_chain.generate_structured (OpenRouter + circuit breaker), so the
+        # agent stays provider-agnostic. The old google-genai client built here
+        # was never actually called.
+        pass
 
 
     def generate_sprint_pathway(self, skill_passport: Dict[str, Any]) -> Dict[str, Any]:
@@ -67,7 +58,7 @@ class RoutingAgent:
         """
         
         try:
-            # Runs the Gemini -> Groq -> OpenAI chain with the circuit breaker.
+            # Runs the OpenRouter chain with the circuit breaker.
             # Learning-path topics/notes are prose -> keep some variety.
             data = generate_structured(prompt, SprintPathwayResponse, label=f"Routing[{name}]",
                                        temperature=TEMP_CREATIVE)

@@ -8,9 +8,11 @@ try:
     from .vector_service import vector_engine
     #llm_chain connect (fix hr prob)
     from .llm_chain import generate_structured, TEMP_CREATIVE
+    from .axis_log import axis_log
 except ImportError:
     from agents.vector_service import vector_engine
     from agents.llm_chain import generate_structured, TEMP_CREATIVE
+    from agents.axis_log import axis_log
 
 class MatchExplanation(BaseModel):
     eligibility: str = Field(..., description="A 2-sentence baseline assessment of how the candidate's existing skills match the core requirements.")
@@ -117,6 +119,10 @@ class PredictiveMatchmaker:
         pct = int(match_confidence * 100)
         
         # Dynamic justification based on vector matching weights and actual candidate skills alignment
+        # llm_used tells the caller whether this prose came from a live provider
+        # or from the deterministic offline engine. app.py uses it to retry a
+        # degraded match later instead of caching the offline text forever.
+        llm_used = False
         if best_match:
             candidate_skills = skill_passport.get("skills", [])
             
@@ -146,18 +152,71 @@ class PredictiveMatchmaker:
                     f"Eligibility: {llm_explanation.eligibility}\n\n"
                     f"Readiness: {llm_explanation.readiness}"
                 )
+                llm_used = True
                 
             except Exception as e:
-                # Fallback: Use deterministic hardcoded string if all LLM providers fail
-                matched_skills_present = [s for s in essential_skills if any(s.lower() in str(cs).lower() for cs in candidate_skills)]
-                skills_matched_str = ", ".join(matched_skills_present) if matched_skills_present else "general technical skills"
-                agent_justification = (
-                    f"Eligibility: {skill_passport.get('name')} shows a vector alignment profile of {pct}% "
-                    f"for the technical position of {matched_role} at {matched_bu}.\n\n"
-                    f"Readiness: Driven by verified competencies in {skills_matched_str}. Gap analysis requires manual review due to LLM timeout."
-                )
+                # Every provider failed (or all are in cooldown). Fall back to the
+                # deterministic engine -- but log WHY first. This used to be a
+                # silent except that blamed "LLM timeout" no matter the real
+                # cause, which made a quota 429 or an open circuit breaker
+                # indistinguishable from an actual timeout.
+                axis_log(f"[AXIS][MATCH] {skill_passport.get('name')}: LLM justification "
+                         f"failed ({str(e).replace(chr(10), ' ').strip()[:160]}) "
+                         f"-> deterministic gap analysis.")
+
+                # Real offline gap analysis: compare the role's essential skills
+                # against what the candidate actually holds, and say what's
+                # missing. No "requires manual review" hand-wave.
+                present, missing = [], []
+                for req in essential_skills:
+                    hit = any(req.lower() in str(cs).lower() or str(cs).lower() in req.lower()
+                              for cs in candidate_skills)
+                    (present if hit else missing).append(req)
+
+                if present and missing:
+                    eligibility = (
+                        f"{skill_passport.get('name')} aligns at {pct}% with the {matched_role} "
+                        f"requirement at {matched_bu}, holding {len(present)} of "
+                        f"{len(essential_skills)} essential competencies: {', '.join(present)}."
+                    )
+                    readiness = (
+                        f"Deployment is gated on {len(missing)} outstanding "
+                        f"{'competency' if len(missing) == 1 else 'competencies'}: "
+                        f"{', '.join(missing)}. The assigned sprint '{sprint_name}' targets "
+                        f"{'it' if len(missing) == 1 else 'these'} directly; "
+                        f"expect readiness on completion."
+                    )
+                elif present:
+                    eligibility = (
+                        f"{skill_passport.get('name')} aligns at {pct}% with the {matched_role} "
+                        f"requirement at {matched_bu} and holds all {len(essential_skills)} "
+                        f"essential competencies: {', '.join(present)}."
+                    )
+                    readiness = (
+                        "No essential competency gaps remain against this requisition. "
+                        f"Candidate can move to deployment review; '{sprint_name}' applies as "
+                        "reinforcement rather than remediation."
+                    )
+                else:
+                    gap_list = [str(g) for g in (skill_passport.get("gaps") or [])][:3]
+                    eligibility = (
+                        f"{skill_passport.get('name')} aligns at {pct}% with the {matched_role} "
+                        f"requirement at {matched_bu} on overall profile similarity, but none of "
+                        f"the essential competencies ({', '.join(essential_skills)}) are yet evidenced."
+                    )
+                    readiness = (
+                        f"All {len(essential_skills)} essential competencies are open gaps"
+                        + (f", alongside {', '.join(gap_list)}" if gap_list else "")
+                        + f". '{sprint_name}' is the entry path; this is a build, not a transfer."
+                    )
+
+                agent_justification = f"Eligibility: {eligibility}\n\nReadiness: {readiness}"
         else:
+            # No BU slot at all -- a terminal deterministic state, not a
+            # degraded one. Nothing here wanted an LLM, so it must not be
+            # queued for retry.
             agent_justification = f"Eligibility: {skill_passport.get('name')} matched to the General Corporate Talent Pool.\n\nReadiness: Awaiting baseline onboarding."
+            llm_used = True
 
         return {
             "talent_id": skill_passport.get("id"),
@@ -167,7 +226,10 @@ class PredictiveMatchmaker:
             "match_confidence": match_confidence,
             "cosine_similarity": highest_similarity,
             "sprint_pathway": sprint_name,
-            "agent_justification": agent_justification
+            "agent_justification": agent_justification,
+            # False => prose came from the offline engine, so this match is a
+            # candidate for automatic recompute once a provider is live again.
+            "llm_used": llm_used
         }
 
     def execute_matchmaking(self, passports: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

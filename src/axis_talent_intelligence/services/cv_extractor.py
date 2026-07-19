@@ -6,7 +6,7 @@ reliable and needs no OCR install.
 
 Pipeline:
     1. TEXT   : pdfplumber pulls the text layer.
-    2. STRUCTURE: the shared LLM chain (Gemini -> Groq -> OpenAI + circuit
+    2. STRUCTURE: the shared LLM chain (OpenRouter + circuit
        breaker) turns text into structured data; an offline regex/keyword parser
        takes over if no provider answers.
     3. VALIDATE: extracted courses must have a REAL printed grade and look like a

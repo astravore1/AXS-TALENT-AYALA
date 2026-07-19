@@ -1,20 +1,25 @@
 """
-Shared multi-provider LLM chain for the AXIS agents.
+Shared LLM chain for the AXIS agents.
 
-Why this exists
----------------
-The Ontology and Diagnostic agents used to call Gemini directly, so when Gemini
-returned an error (e.g. a 429 free-tier quota exhaustion) they dropped STRAIGHT
-to the offline heuristics. This module makes them try providers in order and
-shift to the next VALID one on the first failure, re-running the same request:
+Routing
+-------
+AXIS runs on OpenRouter ONLY. There is exactly one hop:
 
-        Gemini  ->  Groq  ->  OpenAI  ->  (raise -> caller uses offline)
+        OpenRouter  ->  (raise -> caller uses its deterministic offline engine)
 
-A provider only counts if it has a REAL key. Placeholder values such as
-"your-groq-key-here" or "replace" are treated as NOT configured, so Groq drops
-off the list until you paste a real Groq key.
+OpenRouter is itself a router across many upstream models, so the old
+Gemini -> Groq -> OpenAI ladder was redundant: switching models is now a matter
+of changing OPENROUTER_MODEL, not adding another SDK and another key.
 
-All logging goes to the terminal (stdout), never the UI.
+OpenRouter only counts if OPENROUTER_API_KEY is a REAL key. Placeholders such as
+"your-openrouter-key-here" or "replace" are treated as NOT configured, in which
+case every agent runs its offline heuristics and nothing hits the network.
+
+The circuit breaker still applies: once the call fails, OpenRouter is skipped
+for a cooldown window (length depends on WHY it failed) instead of being retried
+for every candidate.
+
+All logging goes to the AXIS log, never the UI.
 """
 
 import os
@@ -38,9 +43,6 @@ _COOLDOWN_QUOTA = int(os.getenv("AXIS_COOLDOWN_QUOTA", "900"))    # 15 min
 _COOLDOWN_RATE = int(os.getenv("AXIS_COOLDOWN_RATE", "60"))       # 1 min
 _COOLDOWN_TRANSIENT = int(os.getenv("AXIS_COOLDOWN_TRANSIENT", "15"))
 _REQUEST_TIMEOUT = int(os.getenv("AXIS_LLM_TIMEOUT", "30"))        # seconds per attempt
-# Gemini rejects any http deadline below 10s ("Minimum allowed deadline is 10s"),
-# so floor the value the Gemini client sees regardless of AXIS_LLM_TIMEOUT.
-_GEMINI_TIMEOUT = max(10, _REQUEST_TIMEOUT)
 
 # provider name -> epoch time it becomes eligible again
 _BREAKER: dict = {}
@@ -68,11 +70,23 @@ def reset_breakers() -> None:
     """Clear all cooldowns (e.g. after a manual reset)."""
     _BREAKER.clear()
 
+
+def providers_available() -> bool:
+    """
+    True if at least one configured provider is OUT of cooldown right now.
+
+    Purely local (no network call, no cost). Callers use this to decide whether
+    a previously-degraded result is worth recomputing: if every provider is
+    still on cooldown, retrying would just burn time and land on the offline
+    path again, so there's no point.
+    """
+    return any(not _breaker_open(p) for p in detect_providers())
+
 # Keys that are placeholders / not real credentials.
 _PLACEHOLDERS = {
     "", "replace", "changeme", "none", "null",
-    "your-groq-key-here", "your-api-key-here", "your-openai-key-here",
-    "your-key-here", "sk-proj-...",
+    "your-openrouter-key-here", "your-api-key-here", "your-key-here",
+    "sk-or-v1-...", "sk-proj-...",
 }
 
 
@@ -83,13 +97,8 @@ def _valid(key) -> bool:
 
 # --- SDK availability ---------------------------------------------------------
 try:
-    from google import genai
-    HAS_GENAI = True
-except ImportError:
-    HAS_GENAI = False
-
-try:
-    # The openai>=1.x SDK talks to OpenAI AND to Groq (via base_url override).
+    # OpenRouter speaks the OpenAI wire format, so the openai>=1.x SDK is the
+    # only client AXIS needs. google-genai is no longer a dependency.
     from openai import OpenAI
     HAS_OPENAI_SDK = True
 except ImportError:
@@ -98,19 +107,14 @@ except ImportError:
 
 def detect_providers() -> List[str]:
     """
-    Ordered list of provider names that have BOTH a real key and a usable SDK.
-    This is what the agents fall through, in this order.
+    ["OpenRouter"] if it has a real key and the SDK is installed, else [].
+
+    Still returns a LIST so every existing call site keeps working unchanged.
+    An empty list means "offline deterministic only".
     """
-    providers: List[str] = []
     if HAS_OPENAI_SDK and _valid(os.getenv("OPENROUTER_API_KEY")):
-        providers.append("OpenRouter")
-    if HAS_GENAI and _valid(os.getenv("GEMINI_API_KEY")):
-        providers.append("Gemini")
-    if HAS_OPENAI_SDK and _valid(os.getenv("GROQ_API_KEY")):
-        providers.append("Groq")
-    if HAS_OPENAI_SDK and _valid(os.getenv("OPENAI_API_KEY")):
-        providers.append("OpenAI")
-    return providers
+        return ["OpenRouter"]
+    return []
 
 
 # --- Sampling temperature policy ---------------------------------------------
@@ -132,26 +136,7 @@ TEMP_FACTUAL = 0.0
 TEMP_CREATIVE = 0.4
 
 
-# --- Per-provider structured (JSON) calls ------------------------------------
-def _gemini_json(prompt: str, schema: Type[BaseModel], temperature: float = TEMP_FACTUAL):
-    # http_options.timeout is in milliseconds; keep a single attempt so a dead
-    # provider fails fast instead of backing off.
-    client = genai.Client(
-        api_key=os.getenv("GEMINI_API_KEY"),
-        http_options={"timeout": _GEMINI_TIMEOUT * 1000},
-    )
-    resp = client.models.generate_content(
-        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
-        contents=prompt,
-        config={
-            "response_mime_type": "application/json",
-            "response_schema": schema,
-            "temperature": temperature,
-        },
-    )
-    return schema.model_validate_json(resp.text)
-
-
+# --- Structured (JSON) call ---------------------------------------------------
 import re as _re
 import json as _json
 
@@ -221,72 +206,43 @@ def _openai_compatible_json(prompt: str, schema: Type[BaseModel], *, api_key: st
 def generate_structured(prompt: str, schema: Type[BaseModel], *, label: str = "",
                         temperature: float = TEMP_FACTUAL) -> BaseModel:
     """
-    Try each configured provider in order and return the first parsed `schema`
-    object. On any provider failure, log it and shift to the next provider.
+    Call OpenRouter and return the parsed `schema` object.
 
-    Raises RuntimeError if no provider is configured, or if every provider
-    fails, so the calling agent can fall back to its offline heuristics.
+    Raises RuntimeError if OpenRouter is unconfigured, in cooldown, or the call
+    fails, so the calling agent falls back to its deterministic offline engine.
     """
-    providers = detect_providers()
-    if not providers:
-        raise RuntimeError("no LLM providers configured")
+    if not detect_providers():
+        raise RuntimeError("OpenRouter not configured (set OPENROUTER_API_KEY) -> offline")
 
-    # Live providers = configured AND not currently in cooldown.
-    live = [p for p in providers if not _breaker_open(p)]
-    if not live:
-        # Everyone is on cooldown; go straight to offline without any network call.
-        raise RuntimeError("all providers on cooldown (circuit breaker) -> offline")
+    if _breaker_open("OpenRouter"):
+        # Still cooling down from a recent failure. Go straight to the offline
+        # engine rather than paying the timeout again for a known-bad provider.
+        raise RuntimeError("OpenRouter on cooldown (circuit breaker) -> offline")
 
-    last_err = None
-    for i, name in enumerate(live):
-        try:
-            if name == "OpenRouter":
-                out = _openai_compatible_json(
-                    prompt, schema,
-                    api_key=os.getenv("OPENROUTER_API_KEY"),
-                    base_url="https://openrouter.ai/api/v1",
-                    model=os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
-                    temperature=temperature,
-                )
-            elif name == "Gemini":
-                out = _gemini_json(prompt, schema, temperature=temperature)
-            elif name == "Groq":
-                out = _openai_compatible_json(
-                    prompt, schema,
-                    api_key=os.getenv("GROQ_API_KEY"),
-                    base_url="https://api.groq.com/openai/v1",
-                    model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
-                    temperature=temperature,
-                )
-            else:  # OpenAI
-                out = _openai_compatible_json(
-                    prompt, schema,
-                    api_key=os.getenv("OPENAI_API_KEY"),
-                    base_url=None,
-                    model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
-                    temperature=temperature,
-                )
-            axis_log(f"[AXIS][CHAIN] {label}: {name} SUCCEEDED -- live AI used.")
-            return out
-        except Exception as e:
-            last_err = e
-            short = str(e).replace("\n", " ").strip()[:160]
-            cd = _trip(name, e)  # open the breaker so we skip it next time
-            nxt = live[i + 1] if i + 1 < len(live) else None
-            if nxt:
-                axis_log(f"[AXIS][CHAIN] {label}: {name} FAILED ({short}) "
-                         f"-> disabled {cd}s, shifting to {nxt}...")
-            else:
-                axis_log(f"[AXIS][CHAIN] {label}: {name} FAILED ({short}) "
-                         f"-> disabled {cd}s, no providers left, using offline engine.")
-
-    raise RuntimeError(f"all providers failed: {last_err}")
+    try:
+        out = _openai_compatible_json(
+            prompt, schema,
+            api_key=os.getenv("OPENROUTER_API_KEY"),
+            base_url="https://openrouter.ai/api/v1",
+            model=os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
+            temperature=temperature,
+        )
+        axis_log(f"[AXIS][CHAIN] {label}: OpenRouter SUCCEEDED -- live AI used.")
+        return out
+    except Exception as e:
+        short = str(e).replace("\n", " ").strip()[:160]
+        cd = _trip("OpenRouter", e)
+        axis_log(f"[AXIS][CHAIN] {label}: OpenRouter FAILED ({short}) "
+                 f"-> disabled {cd}s, using offline engine. "
+                 f"To switch models, change OPENROUTER_MODEL.")
+        raise RuntimeError(f"OpenRouter failed: {e}")
 
 
 # --- One-time startup announcement -------------------------------------------
 _validated = detect_providers()
 if _validated:
-    axis_log(f"[AXIS][CHAIN] Validated agent AI providers (fallback order): "
-          f"{' -> '.join(_validated)} -> Offline(deterministic)")
+    axis_log(f"[AXIS][CHAIN] Agent AI routing: OpenRouter "
+             f"({os.getenv('OPENROUTER_MODEL', 'openai/gpt-4o-mini')}) "
+             f"-> Offline(deterministic)")
 else:
-    axis_log("[AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.")
+    axis_log("[AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.")

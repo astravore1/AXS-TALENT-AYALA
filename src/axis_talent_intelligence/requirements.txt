@@ -19,12 +19,14 @@ sentence-transformers
 # --- Job "scraper" (parses mock HTML) ---
 beautifulsoup4
 
-# --- LLM providers (all optional; app runs offline without any key) ---
-# Gemini agents (ontology / diagnostic / routing / text-to-SQL) read GEMINI_API_KEY
-google-genai
-# CrewAI orchestrator; works with Gemini, Groq, or OpenAI keys
-crewai
+# --- LLM provider (optional; app runs offline without a key) ---
+# AXIS routes ALL agent traffic through OpenRouter, which speaks the OpenAI wire
+# format -- so the openai SDK is the only client needed. Set OPENROUTER_API_KEY
+# and pick the upstream model with OPENROUTER_MODEL.
+# google-genai is intentionally NOT listed: nothing imports it any more.
 openai
+# CrewAI orchestrator; reaches OpenRouter via LiteLLM's "openrouter/" prefix
+crewai
 
 #Configs and .env file
 python-dotenv

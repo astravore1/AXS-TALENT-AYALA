@@ -5,7 +5,7 @@ Setup (one time):
     pip install python-dotenv
 
 Usage in your code:
-    from config import GEMINI_API_KEY, GROQ_API_KEY, OPENAI_API_KEY
+    from config import OPENROUTER_API_KEY, OPENROUTER_MODEL
 
 This finds the .env file sitting NEXT TO this config.py, no matter
 which folder you run python from.
@@ -20,19 +20,19 @@ from dotenv import load_dotenv
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(dotenv_path=env_path)
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+# AXIS routes all LLM traffic through OpenRouter. OPENROUTER_MODEL picks the
+# upstream model (e.g. "openai/gpt-4o-mini", "google/gemini-2.5-flash") without
+# needing another key or SDK.
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
 
 
 def check_keys():
     problems = []
     for name, value in {
-        "GEMINI_API_KEY": GEMINI_API_KEY,
-        "GROQ_API_KEY": GROQ_API_KEY,
-        "OPENAI_API_KEY": OPENAI_API_KEY,
+        "OPENROUTER_API_KEY": OPENROUTER_API_KEY,
     }.items():
-        if not value or value in ("replace", "your-groq-key-here"):
+        if not value or value in ("replace", "your-openrouter-key-here"):
             problems.append(name)
     if problems:
         print(f"[config] Warning: these keys are not set yet: {', '.join(problems)}")

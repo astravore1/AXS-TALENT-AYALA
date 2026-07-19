@@ -50,13 +50,29 @@ except ImportError:
 # "configured" if its key is present AND not one of these.
 _PLACEHOLDER_KEYS = {
     "", "replace", "changeme", "none", "null",
-    "your-groq-key-here", "your-api-key-here", "your-openai-key-here",
-    "your-key-here", "sk-proj-...",
+    "your-openrouter-key-here", "your-api-key-here", "your-key-here",
+    "sk-or-v1-...", "sk-proj-...",
 }
 
 
 def _valid_key(key) -> bool:
     return bool(key) and str(key).strip().lower() not in _PLACEHOLDER_KEYS
+
+
+def _litellm_model() -> str:
+    """
+    OPENROUTER_MODEL as a LiteLLM model string.
+
+    OpenRouter names models like "openai/gpt-4o-mini" or "google/gemini-2.5-flash".
+    LiteLLM needs an "openrouter/" prefix to route them, giving
+    "openrouter/openai/gpt-4o-mini". The .env value is shared with llm_chain.py
+    (which talks to OpenRouter directly and wants it WITHOUT the prefix), so the
+    prefix is applied here rather than being baked into the env var -- and only
+    if it isn't already present, so setting either form in .env works.
+    """
+    model = (os.getenv("OPENROUTER_MODEL") or "openai/gpt-4o-mini").strip()
+    return model if model.startswith("openrouter/") else f"openrouter/{model}"
+
 
 # --- Pydantic Schemas for Structured Output ---
 
@@ -164,35 +180,21 @@ def search_candidate_top_matches(query_text: str) -> str:
     return json.dumps(cleaned_results)
 
 
-# Initialize the orchestration LLM based on whichever provider key is set.
-# Priority: Gemini (GEMINI_API_KEY) -> Groq (GROQ_API_KEY) -> OpenAI (OPENAI_API_KEY).
-# This is what fixes the "invalid OpenAI key" error: previously the crew was
-# hard-wired to the Groq/OpenAI-compatible endpoint, so a GEMINI_API_KEY was
-# ignored and the call failed. If NO key is set (or construction fails),
-# local_llm stays None and the orchestrator runs the deterministic offline
-# fallback pipeline instead of crashing.
+# Initialize the orchestration LLM. AXIS routes through OpenRouter only, so
+# there is one key to check: OPENROUTER_API_KEY. LiteLLM (which CrewAI uses
+# underneath) reaches OpenRouter with the "openrouter/" model prefix, so the
+# model string is OPENROUTER_MODEL with that prefix applied if it's missing.
+# If the key is absent (or construction fails), local_llm stays None and the
+# orchestrator runs the deterministic offline pipeline instead of crashing.
 local_llm = None
 if HAS_CREWAI:
-    _gemini_key = os.getenv("GEMINI_API_KEY")
-    _groq_key = os.getenv("GROQ_API_KEY")
-    _openai_key = os.getenv("OPENAI_API_KEY")
+    _openrouter_key = os.getenv("OPENROUTER_API_KEY")
     try:
-        if _gemini_key:
+        if _valid_key(_openrouter_key):
             local_llm = LLM(
-                model="gemini/gemini-2.5-flash",
-                api_key=_gemini_key,
-                temperature=0.2,
-            )
-        elif _groq_key:
-            local_llm = LLM(
-                model="groq/llama-3.3-70b-versatile",
-                api_key=_groq_key,
-                temperature=0.2,
-            )
-        elif _openai_key:
-            local_llm = LLM(
-                model="openai/gpt-4o-mini",
-                api_key=_openai_key,
+                model=_litellm_model(),
+                api_key=_openrouter_key,
+                base_url="https://openrouter.ai/api/v1",
                 temperature=0.2,
             )
 
@@ -204,17 +206,13 @@ if HAS_CREWAI:
     except Exception:
         local_llm = None
 
-# One-time startup summary of which AI providers are available (POC visibility).
-_detected_providers = [
-    name for name, keyname in (("Gemini", "GEMINI_API_KEY"), ("Groq", "GROQ_API_KEY"), ("OpenAI", "OPENAI_API_KEY"))
-    if _valid_key(os.getenv(keyname))
-]
+# One-time startup summary of AI availability (POC visibility).
 if not HAS_CREWAI:
     axis_log("[AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.")
-elif _detected_providers:
-    axis_log(f"[AXIS][PROVIDER] Detected AI providers (priority order): {' -> '.join(_detected_providers)} -> Offline(deterministic)")
+elif _valid_key(os.getenv("OPENROUTER_API_KEY")):
+    axis_log(f"[AXIS][PROVIDER] Orchestrator routing: OpenRouter ({_litellm_model()}) -> Offline(deterministic)")
 else:
-    axis_log("[AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.")
+    axis_log("[AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.")
 
 
 def _provider_terminal_log(message: str):
@@ -235,25 +233,20 @@ def _provider_terminal_log(message: str):
 
 def build_llm_chain():
     """
-    Builds an ORDERED list of (provider_name, LLM) for every provider whose key
-    is set, so the orchestrator can try them one after another and fall from one
-    to the next on failure (e.g. a Gemini 429 rate-limit).
+    Builds the (provider_name, LLM) list the orchestrator runs through.
 
-    Order: Gemini -> Groq -> OpenAI. Model names can be overridden with the
-    GEMINI_MODEL / GROQ_MODEL / OPENAI_MODEL environment variables.
-    Returns [] if CrewAI isn't installed or no keys are set (deterministic mode).
+    AXIS is OpenRouter-only, so this is a one-element list -- but it stays a
+    LIST so the existing iterate-and-fall-through call sites work untouched.
+    Pick the upstream model with OPENROUTER_MODEL.
+    Returns [] if CrewAI isn't installed or the key is unset (deterministic mode).
     """
     chain = []
     if not HAS_CREWAI:
         return chain
 
     specs = []
-    if _valid_key(os.getenv("GEMINI_API_KEY")):
-        specs.append(("Gemini", os.getenv("GEMINI_MODEL", "gemini/gemini-2.5-flash"), os.getenv("GEMINI_API_KEY")))
-    if _valid_key(os.getenv("GROQ_API_KEY")):
-        specs.append(("Groq", os.getenv("GROQ_MODEL", "groq/llama-3.3-70b-versatile"), os.getenv("GROQ_API_KEY")))
-    if _valid_key(os.getenv("OPENAI_API_KEY")):
-        specs.append(("OpenAI", os.getenv("OPENAI_MODEL", "openai/gpt-4o-mini"), os.getenv("OPENAI_API_KEY")))
+    if _valid_key(os.getenv("OPENROUTER_API_KEY")):
+        specs.append(("OpenRouter", _litellm_model(), os.getenv("OPENROUTER_API_KEY")))
 
     # Honour the shared circuit breaker: a provider that recently failed (429
     # quota, 503 overload) is skipped entirely instead of being retried for
@@ -269,7 +262,8 @@ def build_llm_chain():
 
     for name, model, key in specs:
         try:
-            llm = LLM(model=model, api_key=key, temperature=0.2)
+            llm = LLM(model=model, api_key=key,
+                      base_url="https://openrouter.ai/api/v1", temperature=0.2)
             llm.supports_function_calling = lambda: False
             chain.append((name, model, llm))
         except Exception:
@@ -555,7 +549,7 @@ class LiveAgentOrchestrator:
         Executes the multi-agent pipeline and streams JSON status tokens in real-time.
 
         Provider cascade: tries every configured provider in order
-        (Gemini -> Groq -> OpenAI). If one fails (e.g. a 429 rate-limit / quota),
+        (OpenRouter). If it fails (e.g. a 429 rate-limit / quota),
         it announces the shift in the log stream and tries the next provider.
         If all providers fail (or none are configured), it drops to the offline
         deterministic engine. The pipeline therefore never hard-fails.

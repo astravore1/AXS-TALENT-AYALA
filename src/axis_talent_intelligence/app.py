@@ -8,7 +8,7 @@ from typing import Dict, Any, List, Optional
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 
-# Route third-party tracebacks (CrewAI/Gemini/OpenAI 429s) to axis_errors.log
+# Route third-party tracebacks (CrewAI/OpenRouter 429s) to axis_errors.log
 # instead of the terminal. Set AXIS_ERRORS_CONSOLE=1 to see them live again.
 try:
     from agents.axis_log import install_error_capture, axis_log
@@ -328,9 +328,6 @@ class AddRequisitionRequest(BaseModel):
     required_skills: List[str]
     vacancies: Optional[int] = 1
 
-class SimulateDemandRequest(BaseModel):
-    scaling_factor: str
-
 class RemediateDriftRequest(BaseModel):
     bu: str
 
@@ -464,7 +461,51 @@ def _compute_match(candidate: Dict[str, Any]) -> Dict[str, Any]:
         return matchmaker.match_talent_to_bus(candidate)
     except Exception as e:
         return {"match_confidence": 0.0,
-                "agent_justification": f"Matchmaking unavailable: {str(e)[:120]}"}
+                "agent_justification": f"Matchmaking unavailable: {str(e)[:120]}",
+                "llm_used": False}
+
+def llm_providers_available() -> bool:
+    """Is any LLM provider configured AND out of cooldown right now? Local check,
+    no network call. Same dual-import dance as the other llm_chain call sites."""
+    try:
+        from agents.llm_chain import providers_available
+    except ImportError:
+        from .agents.llm_chain import providers_available
+    return providers_available()
+
+def _match_degraded(bundle: Dict[str, Any]) -> bool:
+    """
+    True when the cached match's prose came from the OFFLINE engine because every
+    provider was down or in cooldown at the time.
+
+    This is the bug this predicate exists to kill: a degraded justification used
+    to be cached exactly like a real one, so a single 429 during seeding froze
+    the offline text into the DB permanently. Every later open hit the cache,
+    never re-called the LLM, and the candidate read as AI-less forever even
+    after the providers recovered.
+
+    Matches written before this flag existed have no `llm_used` key. Treat those
+    as fine (default True) -- re-billing the whole roster on upgrade would be a
+    worse surprise than leaving old rows alone; the name view's "Re-run
+    Matchmaking" refreshes them on demand.
+    """
+    match = bundle.get("match")
+    return bool(match) and not match.get("llm_used", True)
+
+def _should_retry_match(bundle: Dict[str, Any]) -> bool:
+    """
+    Retry a degraded match only when a provider is actually live again.
+
+    Without the availability check this would re-attempt on every single page
+    open while the outage lasts, adding the full provider timeout to each view
+    just to land on the same offline text.
+    """
+    if not _match_degraded(bundle):
+        return False
+    try:
+        return llm_providers_available()
+    except Exception:
+        return False
 
 async def ensure_passport(session, t_db) -> Dict[str, Any]:
     """
@@ -525,44 +566,27 @@ async def get_init_status():
 async def get_system_status():
     import os
     try:
-        from agents.llm_chain import _valid, _breaker_open, HAS_GENAI, HAS_OPENAI_SDK
+        from agents.llm_chain import _valid, _breaker_open, HAS_OPENAI_SDK
     except ImportError:
-        from .agents.llm_chain import _valid, _breaker_open, HAS_GENAI, HAS_OPENAI_SDK
+        from .agents.llm_chain import _valid, _breaker_open, HAS_OPENAI_SDK
 
-    # Gemini
-    gemini_key = os.getenv("GEMINI_API_KEY", "")
-    if not (HAS_GENAI and _valid(gemini_key)):
-        gemini_status = "unconfigured"
-    elif _breaker_open("Gemini"):
-        gemini_status = "offline"
+    # AXIS routes all agent traffic through OpenRouter. One provider, three
+    # states: unconfigured (no usable key/SDK), offline (key is fine but the
+    # circuit breaker is open after a recent failure), online.
+    openrouter_key = os.getenv("OPENROUTER_API_KEY", "")
+    if not (HAS_OPENAI_SDK and _valid(openrouter_key)):
+        openrouter_status = "unconfigured"
+    elif _breaker_open("OpenRouter"):
+        openrouter_status = "offline"
     else:
-        gemini_status = "online"
-
-    # Groq
-    groq_key = os.getenv("GROQ_API_KEY", "")
-    if not (HAS_OPENAI_SDK and _valid(groq_key)):
-        groq_status = "unconfigured"
-    elif _breaker_open("Groq"):
-        groq_status = "offline"
-    else:
-        groq_status = "online"
-
-    # OpenAI
-    openai_key = os.getenv("OPENAI_API_KEY", "")
-    if not (HAS_OPENAI_SDK and _valid(openai_key)):
-        openai_status = "unconfigured"
-    elif _breaker_open("OpenAI"):
-        openai_status = "offline"
-    else:
-        openai_status = "online"
+        openrouter_status = "online"
 
     return {
         "status": "online",
         "backend": "online",
+        "model": os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
         "providers": {
-            "Gemini": gemini_status,
-            "Groq": groq_status,
-            "OpenAI": openai_status
+            "OpenRouter": openrouter_status
         }
     }
 
@@ -1144,10 +1168,13 @@ async def get_diagnostic_view(talent_id: str, refresh: bool = False):
             # rather than reshuffling the grid under the admin.
             bundle = await asyncio.to_thread(
                 compute_passport_bundle, candidate, (prev or {}).get("pathway_plan"))
-            if prev.get("match"):
+            if prev.get("match") and not _should_retry_match(prev):
                 bundle["match"] = prev["match"]
                 bundle["match_rev"] = prev.get("match_rev")   # old rev vs new passport_rev -> stale
             else:
+                # No match yet, OR the cached one is offline-engine text and a
+                # provider is live again — either way, compute a real one rather
+                # than carrying the degraded prose into the new passport.
                 await asyncio.to_thread(_fill_match, bundle, candidate)
             changed = True
         else:
@@ -1155,7 +1182,11 @@ async def get_diagnostic_view(talent_id: str, refresh: bool = False):
             # computed (compute-once). A STALE match is left as-is on purpose — the
             # user re-runs it from the name view; we don't silently re-bill here.
             bundle = dict(t_db.passport_json)
-            if not bundle.get("match"):
+            # Compute-once, with ONE exception: a match whose prose fell back to
+            # the offline engine isn't a real result, so it doesn't count as
+            # computed. Refill it as soon as a provider is live again --
+            # otherwise the offline text stays cached forever.
+            if not bundle.get("match") or _should_retry_match(bundle):
                 await asyncio.to_thread(_fill_match, bundle, candidate)
                 changed = True
 
@@ -1229,9 +1260,11 @@ async def get_talent_detail(talent_id: str):
             await session.commit()
         else:
             bundle = dict(t_db.passport_json)
-            # Compute-once: only fill the match if it has never been computed. A
-            # STALE match is NOT recomputed here — the user does that via rematch.
-            if not bundle.get("match"):
+            # Compute-once: only fill the match if it has never been computed, or
+            # if what's cached is offline-engine text that can now be upgraded to
+            # a real AI justification. A STALE match is NOT recomputed here — the
+            # user does that via rematch.
+            if not bundle.get("match") or _should_retry_match(bundle):
                 await asyncio.to_thread(_fill_match, bundle, candidate)
                 t_db.passport_json = bundle
                 await session.commit()
@@ -2049,119 +2082,6 @@ async def get_ld_analytics():
         axis_log(f"[AXIS][LEDGER] analytics failed: {str(e)[:200]}")
         return {"error": str(e)[:200]}
 
-@app.post("/api/v1/ld/simulate_demand")
-async def simulate_demand(req: SimulateDemandRequest):
-    """
-    Accepts demand scaling factor (e.g. 'Globe +20%') and returns predictive impact data.
-    """
-    factor = req.scaling_factor.strip()
-    
-    bu = "Globe"
-    percentage = 20
-    
-    if "+" in factor:
-        parts = factor.split("+")
-        bu = parts[0].strip()
-        try:
-            percentage = int(parts[1].replace("%", "").strip())
-        except ValueError:
-            pass
-            
-    async with AsyncSessionLocal() as session:
-        result_bu = await session.execute(select(BUDemand))
-        bu_demands = result_bu.scalars().all()
-        
-        result_t = await session.execute(select(TalentRoster))
-        talents = result_t.scalars().all()
-        
-    # Calculate vacancy surge targets
-    original_vacancies = 0
-    new_vacancies = 0
-    for slot in bu_demands:
-        if slot.bu_name.lower() == bu.lower():
-            original_vacancies = slot.vacancies
-            surge_amount = max(1, int(original_vacancies * (percentage / 100.0)))
-            new_vacancies = original_vacancies + surge_amount
-            
-    # Find candidates who must be accelerated
-    candidates_to_accelerate = []
-    for candidate in talents:
-        if candidate.target_bu.lower() == bu.lower() and candidate.status != "REDEPLOYED" and candidate.id != "T011":
-            days_to_compress = 7 if candidate.status == "TRAINING" else 14
-            candidates_to_accelerate.append({
-                "talent_id": candidate.id,
-                "talent_name": candidate.name,
-                "status": candidate.status,
-                "target_role": candidate.role,
-                "current_readiness": candidate.readiness_score,
-                "days_to_accelerate": days_to_compress,
-                "reason": f"SURGE DEMAND: Target BU {bu} vacancy increase requires deployment timeline compression."
-            })
-            
-    # Run the real-time telemetry stream via streaming orchestrator for the first eligible candidate under this BU
-    additional_traces = []
-    if candidates_to_accelerate:
-        # Retrieve candidate model from talents
-        candidate_obj = None
-        for t in talents:
-            if t.id == candidates_to_accelerate[0]["talent_id"]:
-                candidate_obj = t
-                break
-        
-        if candidate_obj:
-            # Construct candidate profile dict
-            talent_data = _candidate_dict(candidate_obj)
-            
-            # Find the latest role registered under this BU to evaluate against
-            # (or use the candidate's target role as fallback)
-            async with AsyncSessionLocal() as session:
-                result_req = await session.execute(
-                    select(BUDemand)
-                    .filter(BUDemand.bu_name.ilike(bu))
-                )
-                reqs = result_req.scalars().all()
-            
-            surge_role = candidate_obj.role
-            baseline_roles = {"data engineer", "risk analyst", "project manager"}
-            for r in reqs:
-                if r.role.lower() not in baseline_roles:
-                    surge_role = r.role
-                    break
-            
-            surge_context = {
-                "role": surge_role,
-                "surge_percentage": percentage
-            }
-            
-            try:
-                import json
-                async for token_str in live_orchestrator.execute_talent_pipeline_stream(talent_data, surge_context=surge_context):
-                    try:
-                        token_data = json.loads(token_str)
-                        msg = token_data.get("message", "")
-                        if msg:
-                            additional_traces.append(msg)
-                    except Exception:
-                        pass
-            except Exception as stream_err:
-                additional_traces.append(f"SYSTEM | ERROR: Streaming failed: {stream_err}")
-
-    # Build agent traces combining surge updates with dynamic telemetry traces
-    agent_traces = [
-        f"PREDICTIVE_MATCHMAKER | SURGE: Demand scaling vector surge of +{percentage}% simulated for BU: {bu}.",
-        f"PREDICTIVE_MATCHMAKER | TARGETS: Vacancies scaled from {original_vacancies} to {new_vacancies} active slots."
-    ] + additional_traces
-    
-    return {
-        "status": "success",
-        "bu_impacted": bu,
-        "scaling_percentage": percentage,
-        "original_vacancies": original_vacancies,
-        "new_vacancies_target": new_vacancies,
-        "candidates_to_accelerate": candidates_to_accelerate,
-        "agent_traces": agent_traces
-    }
-
 
 @app.post("/api/v1/ld/remediate_drift")
 async def remediate_drift(req: RemediateDriftRequest):
@@ -2445,124 +2365,6 @@ async def deploy_to_lms(req: Dict[str, Any]):
     import logging
     logging.info(f"LMS | RECEIVED: Deploying pathway to corporate LMS: {req.get('routing', {}).get('routing_rationale')}")
     return {"status": "success", "message": "Pathway successfully dispatched to corporate LMS."}
-
-class SQLSandboxRequest(BaseModel):
-    sql: str
-
-class NLPSandboxRequest(BaseModel):
-    query: str
-
-async def translate_text_to_sql(nlp_query: str) -> str:
-    # Rule-based fallback dictionary
-    nlp_query_lower = nlp_query.lower().strip()
-    
-    if "list all active requisitions" in nlp_query_lower or "all requisitions" in nlp_query_lower or "list all job" in nlp_query_lower:
-        return "SELECT * FROM bu_demand;"
-    elif "requisitions at bpi" in nlp_query_lower or "bpi jobs" in nlp_query_lower or "bpi requisitions" in nlp_query_lower:
-        return "SELECT * FROM bu_demand WHERE bu_name = 'BPI';"
-    elif "requisitions at globe" in nlp_query_lower or "globe jobs" in nlp_query_lower or "globe requisitions" in nlp_query_lower:
-        return "SELECT * FROM bu_demand WHERE bu_name = 'Globe';"
-    elif "requisitions at ayala land" in nlp_query_lower or "ayala land jobs" in nlp_query_lower or "ayala land requisitions" in nlp_query_lower:
-        return "SELECT * FROM bu_demand WHERE bu_name = 'Ayala Land';"
-    elif "list all candidates" in nlp_query_lower or "all talents" in nlp_query_lower or "all candidates" in nlp_query_lower:
-        return "SELECT * FROM talent_roster;"
-    elif "ready candidates" in nlp_query_lower or "deployment ready" in nlp_query_lower or "ready talents" in nlp_query_lower:
-        return "SELECT * FROM talent_roster WHERE status = 'DEPLOYMENT_READY';"
-    elif "candidates in training" in nlp_query_lower or "training talents" in nlp_query_lower:
-        return "SELECT * FROM talent_roster WHERE status = 'TRAINING';"
-    elif "redeployed candidates" in nlp_query_lower or "redeployed talents" in nlp_query_lower:
-        return "SELECT * FROM talent_roster WHERE status = 'REDEPLOYED';"
-    elif "bpi candidates" in nlp_query_lower or "candidates for bpi" in nlp_query_lower:
-        return "SELECT * FROM talent_roster WHERE target_bu = 'BPI';"
-    elif "globe candidates" in nlp_query_lower or "candidates for globe" in nlp_query_lower:
-        return "SELECT * FROM talent_roster WHERE target_bu = 'Globe';"
-    elif "ayala land candidates" in nlp_query_lower or "candidates for ayala land" in nlp_query_lower:
-        return "SELECT * FROM talent_roster WHERE target_bu = 'Ayala Land';"
-    
-    # Try LLM translation if API key is present
-    api_key = os.environ.get("GEMINI_API_KEY")
-    try:
-        from google import genai
-        HAS_GENAI = True
-    except ImportError:
-        HAS_GENAI = False
-        
-    if HAS_GENAI and api_key:
-        try:
-            try:
-                from .agents.llm_chain import TEMP_FACTUAL
-            except ImportError:
-                from agents.llm_chain import TEMP_FACTUAL
-            client = genai.Client(api_key=api_key)
-            prompt = f"""
-            You are a Text-to-SQL translator. Translate the following user question into a clean SQLite query.
-            Only return the SQL query string itself, without markdown blocks, without backticks, and without any explanation.
-            
-            Database schema:
-            1. talent_roster:
-               - id (TEXT, primary key)
-               - name (TEXT)
-               - role (TEXT)
-               - target_bu (TEXT)
-               - readiness_score (REAL)
-               - status (TEXT, e.g. 'ASSESSING', 'TRAINING', 'DEPLOYMENT_READY', 'REDEPLOYED')
-               - academic_records (TEXT, JSON string)
-               - certifications (TEXT, JSON string)
-               - gaps (TEXT, JSON string)
-            
-            2. bu_demand:
-               - bu_name (TEXT)
-               - role (TEXT)
-               - vacancies (INTEGER)
-               - filled (INTEGER)
-               - skills (TEXT, JSON string)
-            
-            User question: "{nlp_query}"
-            SQL query:
-            """
-            # Text-to-SQL is a factual translation: the same question must always
-            # produce the same query. This call previously passed no temperature at
-            # all, so it inherited the provider default (~1.0) and could emit a
-            # different query each time. Pinned to the deterministic setting.
-            response = client.models.generate_content(
-                model='gemini-2.5-flash',
-                contents=prompt,
-                config={"temperature": TEMP_FACTUAL}
-            )
-            sql = response.text.strip()
-            if sql.startswith("```"):
-                sql = sql.replace("```sql", "").replace("```", "").strip()
-            return sql
-        except Exception:
-            pass
-            
-    # Default fallback: search by name
-    return f"SELECT * FROM talent_roster WHERE name LIKE '%{nlp_query}%';"
-
-@app.post("/api/v1/admin/sandbox/nlp")
-async def translate_nlp(req: NLPSandboxRequest):
-    sql = await translate_text_to_sql(req.query)
-    return {"status": "success", "sql": sql}
-
-@app.post("/api/v1/admin/sandbox/query")
-async def execute_sandbox_query(req: SQLSandboxRequest):
-    async with AsyncSessionLocal() as session:
-        from sqlalchemy import text
-        try:
-            result = await session.execute(text(req.sql))
-            # If it's a SELECT query, we fetch all rows
-            if req.sql.strip().lower().startswith("select"):
-                rows = result.fetchall()
-                keys = list(result.keys())
-                data = []
-                for row in rows:
-                    data.append(dict(zip(keys, row)))
-                return {"status": "success", "type": "select", "columns": keys, "rows": data}
-            else:
-                await session.commit()
-                return {"status": "success", "type": "mutation", "rows_affected": result.rowcount}
-        except Exception as e:
-            return {"status": "error", "message": str(e)}
 
 # --- Explainability: show the candidate WHY they scored what they scored ------
 
