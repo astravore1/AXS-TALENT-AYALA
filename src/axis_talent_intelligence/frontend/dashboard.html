@@ -768,13 +768,20 @@
                     <div class="flex items-center space-x-2">
                         <span class="w-1.5 h-5 bg-gradient-to-b from-blue-600 to-indigo-650 rounded-full"></span>
                         <h4 class="font-outfit font-bold text-xs uppercase tracking-wider text-slate-500">AXIS Enterprise Financial & Velocity Ledger</h4>
+                        <a href="/ledger" class="ml-auto px-3.5 py-1.5 bg-brand-blue hover:bg-brand-blueHover text-white text-[11px] font-bold rounded-lg shadow transition-all active:scale-[0.98] flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m4 10V11m4 6V9M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            View Ledger Breakdown
+                        </a>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Card 1: Total Recruitment Capital Saved -->
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow transition-all">
+                        <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
                                 <span class="text-[10px] font-bold text-slate-550 uppercase tracking-wider block">Total Recruitment Capital Saved</span>
                                 <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-recruitment-saved">PHP 0</h3>
+                                <p class="text-[10px] text-slate-500 leading-snug" id="ledger-recruitment-sub">&nbsp;</p>
                             </div>
                             <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-100">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -783,10 +790,11 @@
                             </div>
                         </div>
                         <!-- Card 2: Micro-Learning Cost Mitigation -->
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow transition-all">
+                        <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
                                 <span class="text-[10px] font-bold text-slate-555 uppercase tracking-wider block">Micro-Learning Cost Mitigation</span>
                                 <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-training-mitigated">PHP 0</h3>
+                                <p class="text-[10px] text-slate-500 leading-snug" id="ledger-training-sub">&nbsp;</p>
                             </div>
                             <div class="p-2.5 bg-indigo-50 text-indigo-650 rounded-xl border border-indigo-100">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -795,13 +803,14 @@
                             </div>
                         </div>
                         <!-- Card 3: Net Platform ROI -->
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow transition-all">
+                        <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
                                 <span class="text-[10px] font-bold text-slate-555 uppercase tracking-wider block">Net Platform ROI</span>
                                 <div class="flex items-center space-x-2">
                                     <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-net-roi">0.0%</h3>
                                     <span id="ledger-roi-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Positive</span>
                                 </div>
+                                <p class="text-[10px] text-slate-500 leading-snug" id="ledger-roi-sub">&nbsp;</p>
                             </div>
                             <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -2291,6 +2300,7 @@
                 const recruitmentSaved = data.recruitment_savings_php || 0;
                 const trainingSaved = data.training_savings_php || 0;
                 const roiPercentage = data.roi_percentage || 0.0;
+                const budgetSpent = data.budget_spent_php || 0;
 
                 const recEl = document.getElementById('ledger-recruitment-saved');
                 if (recEl) recEl.innerText = formatPHP(recruitmentSaved);
@@ -2309,6 +2319,27 @@
                     } else {
                         pillEl.classList.add('hidden');
                     }
+                }
+
+                // Show each card's workings underneath the figure, so the number
+                // is never a bare assertion. Full trail lives at /ledger.
+                const s = data.ledger_summary;
+                const setSub = (id, text) => {
+                    const el = document.getElementById(id);
+                    if (el) el.innerHTML = text || '&nbsp;';
+                };
+                if (s) {
+                    setSub('ledger-recruitment-sub',
+                        `${s.redeployed_count} redeployed &times; ${formatPHP(s.recruitment_rate_php)}`);
+                    setSub('ledger-training-sub',
+                        `${s.modules_completed} module${s.modules_completed === 1 ? '' : 's'} completed &middot; ` +
+                        `${formatPHP(s.evidenced_php)} evidenced + ${formatPHP(s.asserted_php)} asserted`);
+                    setSub('ledger-roi-sub',
+                        `(${formatPHP(s.gross_savings_php)} saved &minus; ${formatPHP(budgetSpent)}) &divide; ${formatPHP(budgetSpent)}`);
+                } else {
+                    setSub('ledger-recruitment-sub', '');
+                    setSub('ledger-training-sub', '');
+                    setSub('ledger-roi-sub', '');
                 }
 
                 // Render LinkedIn Activity feed
@@ -3963,6 +3994,9 @@
                     let statusStyle = "";
                     let cardBg = "bg-white border-slate-250";
                     let notesStyle = "text-slate-500";
+                    // "Done" and "Bypassed" both mean every competency in the
+                    // module is met; only then is there credit to withdraw.
+                    const isComplete = (week.status === "Done" || week.status === "Bypassed");
 
                     if (week.status === "Done") {
                         statusStyle = "bg-slate-100 text-slate-500 border-slate-200";
@@ -4009,6 +4043,32 @@
                                 : ''}
                         </div>
                         <p class="text-[10px] ${notesStyle} leading-relaxed">${week.notes}</p>
+                        <div class="flex items-center gap-1.5 pt-2 border-t border-slate-200/70">
+                            <button type="button" data-mark-done ${isComplete ? 'disabled' : ''}
+                                title="${isComplete
+                                    ? 'Every competency in this module is already met'
+                                    : 'Credit every competency in this module and recalculate readiness'}"
+                                class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold border transition-all active:scale-[0.97] ${isComplete
+                                    ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed'
+                                    : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'}">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Accomplished
+                            </button>
+                            <button type="button" data-mark-undone ${isComplete ? '' : 'disabled'}
+                                title="${isComplete
+                                    ? 'Withdraw the credit and put this module back on the plan'
+                                    : 'This module is not complete yet'}"
+                                class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold border transition-all active:scale-[0.97] ${isComplete
+                                    ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                                    : 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed'}">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                                Not yet
+                            </button>
+                        </div>
                     `;
 
                     // "+N more" expands the full competency list for this module.
@@ -4024,6 +4084,31 @@
                                 : '(hide)';
                         });
                     }
+                    // Check / cross run the SAME server action as the
+                    // Bypass/Edit Path dialog, so readiness, candidate status,
+                    // the % beside the View button and the ledger all move
+                    // together. The profile re-renders itself afterwards.
+                    const wire = (sel, action, verb) => {
+                        const btn = weekCard.querySelector(sel);
+                        if (!btn || btn.disabled) return;
+                        btn.addEventListener('click', async (ev) => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            weekCard.querySelectorAll('button').forEach(b => b.disabled = true);
+                            btn.innerHTML = '<span class="text-[10px]">Saving…</span>';
+                            await applyPathwayOverride({
+                                id: passport.id,
+                                name: passport.name,
+                                moduleId: 'Week ' + week.week,
+                                action: action,
+                                notes: `Week ${week.week} ${verb} from the candidate profile.`,
+                                label: `Week ${week.week}`
+                            });
+                        });
+                    };
+                    wire('[data-mark-done]', 'BYPASS', 'marked accomplished');
+                    wire('[data-mark-undone]', 'ADD', 'reopened');
+
                     pathwayContainer.appendChild(weekCard);
                 });
 
@@ -4340,6 +4425,115 @@
             document.getElementById('modify-pathway-modal').classList.add('hidden');
         }
 
+        // ---------------------------------------------------------------------
+        // ONE code path for every pathway override, wherever it is triggered
+        // from: the Bypass/Edit Path dialog, or the check / cross buttons on a
+        // week card. Both must move the same numbers - readiness, candidate
+        // status, the % beside the View button, and the financial ledger - so
+        // the request and the refresh chain live here rather than being copied.
+        // ---------------------------------------------------------------------
+        async function applyPathwayOverride(opts) {
+            const { id, name, moduleId, action, notes = "" } = opts;
+            const label = opts.label || moduleId;
+
+            try {
+                const res = await fetch(API_BASE + "/api/v1/ld/talents/" + id + "/override_pathway", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ module_id: moduleId, action: action, notes: notes })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    showToast('Modification Failed', data.detail || 'Could not modify path.', false);
+                    return false;
+                }
+
+                // The server reports what it actually did. A bypass on a module
+                // that is already complete changes nothing, and saying so is
+                // better than a success toast over an unchanged number.
+                if (data.already_completed) {
+                    showToast('Already complete', data.message
+                        || `${label} is already finished for ${name}.`, false);
+                } else if (data.passport_changed === false && action === 'ADD') {
+                    showToast('Nothing to undo',
+                        `${label} was completed from ${name}'s own records, not an override, `
+                        + `so there is no credit to withdraw.`, false);
+                } else {
+                    const actionStr = action === "BYPASS" ? "marked complete" : "reopened";
+                    showToast('Pathway updated', `${label} ${actionStr} for ${name}.`, true);
+                }
+
+                if (typeof data.readiness_score === 'number' && data.passport_changed) {
+                    showToast('Readiness updated',
+                        `${data.competency_updated || label} credited - ${name} now at `
+                        + `${Math.round(data.readiness_score * 100)}%`
+                        + `${data.candidate_status ? ' (' + data.candidate_status.replace(/_/g, ' ') + ')' : ''}.`,
+                        true);
+                }
+
+                if (data.passport_changed) {
+                    const actionStr = action === "BYPASS" ? "completed" : "reopened";
+                    feedItems.unshift({
+                        id: `feed-propose-${Date.now()}`,
+                        author: "Gerard Mendoza",
+                        role: "L&D Program Lead · Ayala Group",
+                        avatar: "GM",
+                        avatarBg: "bg-amber-600",
+                        timestamp: "Just now",
+                        message: `Applied administrative override on candidate ${name}'s learning pathway. `
+                               + `Marked ${label} as ${actionStr}. 🛠️🛤️`,
+                        likes: 0,
+                        liked: false,
+                        comments: []
+                    });
+                }
+
+                // ---- AUTO-REFRESH EVERY SURFACE ----------------------------
+                // Each loader is wrapped separately so one failing (e.g. a
+                // container that is not in the DOM on the current tab) cannot
+                // abort the rest - previously a single throw here skipped the
+                // admin table refresh, so the % only changed after a manual
+                // browser refresh. loadAnalytics is in this list because a
+                // credited competency also moves the financial ledger.
+                const _safe = async (fn, lbl) => {
+                    try { if (typeof fn === 'function') await fn(); }
+                    catch (err) { console.error('refresh failed:', lbl, err); }
+                };
+                await _safe(loadAdminTalents, 'adminTalents');   // the inspector table
+                await _safe(loadMetrics, 'metrics');
+                await _safe(loadTalents, 'talents');             // % beside the View button
+                await _safe(loadAdminRequisitions, 'requisitions');
+                await _safe(loadDashboard, 'dashboard');
+                await _safe(loadAnalytics, 'analytics');         // ledger cards
+
+                // Re-render the open workspace / profile. The profile may be
+                // HIDDEN because a dialog closed it, so reopen it when we
+                // flagged that it was open.
+                try {
+                    if (typeof CURRENT_DIAG_ID !== 'undefined' && CURRENT_DIAG_ID === id
+                        && typeof openDiagnosticFor === 'function') {
+                        await openDiagnosticFor(id, { refresh: false });
+                    }
+                    const dm = document.getElementById('talent-detail-modal');
+                    const wasOpen = dm && !dm.classList.contains('hidden');
+                    if ((wasOpen || window.REOPEN_PROFILE_AFTER_OVERRIDE === id)
+                        && typeof viewTalentProfile === 'function') {
+                        await viewTalentProfile(id);
+                    }
+                } catch (err) {
+                    console.error('Post-override modal refresh failed:', err);
+                }
+                window.REOPEN_PROFILE_AFTER_OVERRIDE = null;
+                return true;
+
+            } catch (e) {
+                console.error("Modify pathway failed:", e);
+                showToast('Override Failed', 'Server connection error.', false);
+                return false;
+            }
+        }
+
         async function submitModifyPathway(event) {
             event.preventDefault();
             const id = document.getElementById('override-talent-id').value;
@@ -4347,86 +4541,12 @@
             const module = document.getElementById('override-module').value;
             const action = document.getElementById('override-action').value;
             const notes = document.getElementById('override-notes').value.trim();
-            
-            try {
-                const res = await fetch(API_BASE + "/api/v1/ld/talents/" + id + "/override_pathway", {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ module_id: module, action: action, notes: notes })
-                });
-                
-                const data = await res.json();
-                if (res.ok) {
-                    const actionStr = action === "BYPASS" ? "bypassed" : "re-activated";
-                    showToast('Pathway Modified', `Successfully ${actionStr} ${module} for ${name}.`, true);
-                    closeModifyPathwayModal();
-                    document.getElementById('override-notes').value = "";
-                    
-                    // Add alignment social post
-                    const newFeedItem = {
-                        id: `feed-propose-${Date.now()}`,
-                        author: "Gerard Mendoza",
-                        role: "L&D Program Lead · Ayala Group",
-                        avatar: "GM",
-                        avatarBg: "bg-amber-600",
-                        timestamp: "Just now",
-                        message: `Applied administrative override on candidate ${name}'s learning pathway. Manually set ${module} to ${actionStr}. 🛠️🛤️`,
-                        likes: 0,
-                        liked: false,
-                        comments: []
-                    };
-                    feedItems.unshift(newFeedItem);
 
-                    // ---- AUTO-REFRESH EVERY SURFACE ----------------------------
-                    // A bypass credits competencies and recomputes readiness on the
-                    // server. Each loader is wrapped separately so one failing (e.g.
-                    // a container that is not in the DOM on the current tab) cannot
-                    // abort the rest - previously a single throw here skipped the
-                    // admin table refresh, so the % only changed after a manual
-                    // browser refresh.
-                    if (typeof data.readiness_score === 'number') {
-                        showToast('Readiness updated',
-                            `${data.competency_updated || module} credited - ${name} now at `
-                            + `${Math.round(data.readiness_score * 100)}%`
-                            + `${data.candidate_status ? ' (' + data.candidate_status.replace(/_/g, ' ') + ')' : ''}.`,
-                            true);
-                    }
-                    const _safe = async (fn, label) => {
-                        try { if (typeof fn === 'function') await fn(); }
-                        catch (err) { console.error('refresh failed:', label, err); }
-                    };
-                    await _safe(loadAdminTalents, 'adminTalents');   // the inspector table
-                    await _safe(loadMetrics, 'metrics');
-                    await _safe(loadTalents, 'talents');
-                    await _safe(loadAdminRequisitions, 'requisitions');
-                    await _safe(loadDashboard, 'dashboard');
-                    await _safe(loadAnalytics, 'analytics');
+            closeModifyPathwayModal();
+            document.getElementById('override-notes').value = "";
 
-                    // Re-render the open workspace / profile. The profile may be
-                    // HIDDEN because opening this dialog closed it, so reopen it
-                    // when we flagged that it was open.
-                    try {
-                        if (typeof CURRENT_DIAG_ID !== 'undefined' && CURRENT_DIAG_ID === id
-                            && typeof openDiagnosticFor === 'function') {
-                            await openDiagnosticFor(id, { refresh: false });
-                        }
-                        const dm = document.getElementById('talent-detail-modal');
-                        const wasOpen = dm && !dm.classList.contains('hidden');
-                        if ((wasOpen || window.REOPEN_PROFILE_AFTER_OVERRIDE === id)
-                            && typeof viewTalentProfile === 'function') {
-                            await viewTalentProfile(id);
-                        }
-                    } catch (err) {
-                        console.error('Post-override modal refresh failed:', err);
-                    }
-                    window.REOPEN_PROFILE_AFTER_OVERRIDE = null;
-                } else {
-                    showToast('Modification Failed', data.detail || 'Could not modify path.', false);
-                }
-            } catch (e) {
-                console.error("Modify pathway failed:", e);
-                showToast('Override Failed', 'Server connection error.', false);
-            }
+            // Same code path as the check / cross buttons on a week card.
+            await applyPathwayOverride({ id, name, moduleId: module, action, notes, label: module });
         }
 
         async function translateNLPtoSQL() {

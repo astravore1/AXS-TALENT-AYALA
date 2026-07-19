@@ -11,9 +11,9 @@ from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 # Route third-party tracebacks (CrewAI/Gemini/OpenAI 429s) to axis_errors.log
 # instead of the terminal. Set AXIS_ERRORS_CONSOLE=1 to see them live again.
 try:
-    from agents.axis_log import install_error_capture
+    from agents.axis_log import install_error_capture, axis_log
 except ImportError:
-    from .agents.axis_log import install_error_capture
+    from .agents.axis_log import install_error_capture, axis_log
 install_error_capture()
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -24,9 +24,9 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parent / ".env")
 # Import database models and engine
 try:
-    from database.models import AsyncSessionLocal, TalentRoster, BUDemand, engine, Base
+    from database.models import AsyncSessionLocal, TalentRoster, BUDemand, LedgerSettings, engine, Base
 except ImportError:
-    from .database.models import AsyncSessionLocal, TalentRoster, BUDemand, engine, Base
+    from .database.models import AsyncSessionLocal, TalentRoster, BUDemand, LedgerSettings, engine, Base
 
 # Synchronous table creation fallback on import to guarantee database tables exist
 # even if lifespan or startup events are bypassed by the test runner.
@@ -1692,6 +1692,279 @@ async def add_requisition(req: AddRequisitionRequest):
     }
 
 
+# --- Enterprise ledger: cost attribution -------------------------------------
+#
+# Every peso on the admin dashboard is traced back to a named candidate and a
+# named module here. Two rules make the figures auditable:
+#
+#   1. A module only earns savings once it is COMPLETE. Active/Ready modules are
+#      still work in front of you, not money kept.
+#   2. Inside a completed module the value is split evenly across the
+#      competencies it trains, so a 6-competency module is not priced the same
+#      as a 1-competency one, and a partly-bypassed module splits correctly.
+#
+# Each competency is then classified by HOW it was closed:
+#
+#   ASSERTED  - an L&D admin pressed Bypass. The certification carries
+#               source="pathway_override" and score 1.0. Nobody verified it.
+#   EVIDENCED - the module closed on the candidate's own transcript,
+#               certifications, or projects. The passport proved it.
+#
+# They are reported as separate lines on purpose. Bypass asserts UNVERIFIED
+# mastery, so folding it into one total would let an administrator inflate the
+# platform's own ROI simply by clicking Bypass.
+
+LEDGER_DEFAULTS: Dict[str, float] = {
+    "recruitment_cost_php": 200000.0,
+    "module_hours": 40.0,
+    "hourly_rate_php": 2900.0,
+    "platform_cost_php": 150000.0,
+}
+
+COMPLETED_MODULE_STATES = {"Done", "Bypassed"}
+
+
+async def get_ledger_rates(session) -> Dict[str, float]:
+    """Current cost assumptions, seeding the defaults row on first use."""
+    row = (await session.execute(
+        select(LedgerSettings).filter(LedgerSettings.id == 1))).scalar_one_or_none()
+    if not row:
+        row = LedgerSettings(id=1, **LEDGER_DEFAULTS)
+        session.add(row)
+        await session.commit()
+    return {
+        "recruitment_cost_php": float(row.recruitment_cost_php),
+        "module_hours": float(row.module_hours),
+        "hourly_rate_php": float(row.hourly_rate_php),
+        "platform_cost_php": float(row.platform_cost_php),
+    }
+
+
+def _asserted_competencies(certifications) -> set:
+    """Competencies credited by an L&D bypass rather than earned by evidence.
+
+    This is the DURABLE trace of a bypass. The old analytics code counted
+    pathway weeks labelled "Bypassed", but override_pathway deletes that
+    cosmetic label the moment it credits the competency, so the counter could
+    only ever read zero.
+    """
+    out = set()
+    for c in certifications or []:
+        if not isinstance(c, dict):
+            continue
+        try:
+            score = float(c.get("score") or 0)
+        except (TypeError, ValueError):
+            continue
+        if score >= 0.999 and c.get("source") == "pathway_override" and c.get("skill"):
+            out.add(c["skill"])
+    return out
+
+
+def build_ledger(rows: List[Any], rates: Dict[str, float]) -> Dict[str, Any]:
+    """Full per-candidate cost attribution for the whole roster."""
+    module_value = round(rates["module_hours"] * rates["hourly_rate_php"], 2)
+    candidates: List[Dict[str, Any]] = []
+
+    for t_db in rows:
+        bundle = t_db.passport_json or {}
+        pathway = apply_pathway_overrides(t_db.id, list(bundle.get("pathway") or []))
+        asserted_set = _asserted_competencies(t_db.certifications)
+
+        modules: List[Dict[str, Any]] = []
+        asserted_php = evidenced_php = 0.0
+        asserted_n = evidenced_n = 0
+
+        for wk in pathway:
+            comps = [c for c in (wk.get("competencies") or []) if c]
+            if not comps and wk.get("competency"):
+                comps = [wk["competency"]]
+            complete = wk.get("status") in COMPLETED_MODULE_STATES
+            # An empty module is filler ("no outstanding competency assigned"),
+            # not a saving. Skipping it here stops padding the total.
+            if not complete or not comps:
+                continue
+
+            # Even split, with the residue landing on the last competency so a
+            # module's rows always reconcile to exactly module_value. Without
+            # this, 116,000 split six ways loses a fraction on every row and the
+            # grand total reads 898,999.90 instead of 899,000.
+            per_comp = round(module_value / len(comps), 2)
+            allocations = [per_comp] * len(comps)
+            allocations[-1] = round(module_value - per_comp * (len(comps) - 1), 2)
+
+            rows_out, m_asserted, m_evidenced = [], 0.0, 0.0
+            for comp, value in zip(comps, allocations):
+                basis = "asserted" if comp in asserted_set else "evidenced"
+                if basis == "asserted":
+                    m_asserted += value
+                    asserted_n += 1
+                else:
+                    m_evidenced += value
+                    evidenced_n += 1
+                rows_out.append({"competency": comp, "basis": basis, "value_php": value})
+
+            asserted_php += m_asserted
+            evidenced_php += m_evidenced
+            modules.append({
+                "week": wk.get("week"),
+                "topic": wk.get("topic"),
+                "status": wk.get("status"),
+                "module_value_php": module_value,
+                "competency_count": len(comps),
+                "value_per_competency_php": per_comp,
+                "asserted_php": round(m_asserted, 2),
+                "evidenced_php": round(m_evidenced, 2),
+                "competencies": rows_out,
+            })
+
+        redeployed = t_db.status == "REDEPLOYED"
+        recruitment_php = rates["recruitment_cost_php"] if redeployed else 0.0
+        training_php = round(asserted_php + evidenced_php, 2)
+
+        candidates.append({
+            "id": t_db.id,
+            "name": t_db.name,
+            "role": t_db.role,
+            "target_bu": t_db.target_bu,
+            "status": t_db.status,
+            "redeployed": redeployed,
+            "recruitment_php": recruitment_php,
+            "modules_completed": len(modules),
+            "asserted_competencies": asserted_n,
+            "evidenced_competencies": evidenced_n,
+            "asserted_php": round(asserted_php, 2),
+            "evidenced_php": round(evidenced_php, 2),
+            "training_php": training_php,
+            "total_php": round(training_php + recruitment_php, 2),
+            "modules": modules,
+        })
+
+    # Biggest contributors first; the page is read top-down as an audit trail.
+    candidates.sort(key=lambda c: c["total_php"], reverse=True)
+
+    asserted_total = round(sum(c["asserted_php"] for c in candidates), 2)
+    evidenced_total = round(sum(c["evidenced_php"] for c in candidates), 2)
+    training_total = round(asserted_total + evidenced_total, 2)
+    recruitment_total = round(sum(c["recruitment_php"] for c in candidates), 2)
+    gross = round(training_total + recruitment_total, 2)
+    platform_cost = rates["platform_cost_php"]
+    net = round(gross - platform_cost, 2)
+    roi = round((net / platform_cost) * 100, 1) if platform_cost else 0.0
+
+    return {
+        "rates": rates,
+        "module_value_php": module_value,
+        "totals": {
+            "redeployed_count": sum(1 for c in candidates if c["redeployed"]),
+            "recruitment_php": recruitment_total,
+            "modules_completed": sum(c["modules_completed"] for c in candidates),
+            "asserted_competencies": sum(c["asserted_competencies"] for c in candidates),
+            "evidenced_competencies": sum(c["evidenced_competencies"] for c in candidates),
+            "asserted_php": asserted_total,
+            "evidenced_php": evidenced_total,
+            "training_php": training_total,
+            "gross_savings_php": gross,
+            "platform_cost_php": platform_cost,
+            "net_savings_php": net,
+            "roi_percentage": roi,
+        },
+        "candidates": candidates,
+    }
+
+
+class LedgerRatesRequest(BaseModel):
+    recruitment_cost_php: Optional[float] = None
+    module_hours: Optional[float] = None
+    hourly_rate_php: Optional[float] = None
+    platform_cost_php: Optional[float] = None
+
+
+@app.get("/api/v1/ld/ledger/settings")
+async def get_ledger_settings():
+    """The cost assumptions the ledger is currently using."""
+    async with AsyncSessionLocal() as session:
+        rates = await get_ledger_rates(session)
+    return {"rates": rates, "defaults": LEDGER_DEFAULTS}
+
+
+@app.post("/api/v1/ld/ledger/settings")
+async def update_ledger_settings(req: LedgerRatesRequest):
+    """Change a cost assumption. Every figure recalculates from the new rate."""
+    updates = {k: v for k, v in req.model_dump().items() if v is not None}
+    for field, value in updates.items():
+        if value < 0:
+            raise HTTPException(status_code=400,
+                                detail=f"{field} cannot be negative.")
+    if updates.get("platform_cost_php") == 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Platform cost cannot be zero — ROI would divide by zero.")
+
+    async with AsyncSessionLocal() as session:
+        await get_ledger_rates(session)  # guarantees the row exists
+        row = (await session.execute(
+            select(LedgerSettings).filter(LedgerSettings.id == 1))).scalar_one()
+        for field, value in updates.items():
+            setattr(row, field, float(value))
+        session.add(row)
+        await session.commit()
+        rates = await get_ledger_rates(session)
+    return {"status": "success", "message": "Cost assumptions updated.", "rates": rates}
+
+
+@app.post("/api/v1/ld/ledger/settings/reset")
+async def reset_ledger_settings():
+    """Restore the original cost assumptions."""
+    async with AsyncSessionLocal() as session:
+        await get_ledger_rates(session)
+        row = (await session.execute(
+            select(LedgerSettings).filter(LedgerSettings.id == 1))).scalar_one()
+        for field, value in LEDGER_DEFAULTS.items():
+            setattr(row, field, value)
+        session.add(row)
+        await session.commit()
+        rates = await get_ledger_rates(session)
+    return {"status": "success", "message": "Cost assumptions reset to defaults.", "rates": rates}
+
+
+@app.get("/api/v1/ld/ledger/explain")
+async def explain_ledger():
+    """Line-by-line audit of every peso on the ledger cards. No LLM, no guessing."""
+    async with AsyncSessionLocal() as session:
+        rates = await get_ledger_rates(session)
+        rows = (await session.execute(select(TalentRoster))).scalars().all()
+        ledger = build_ledger(rows, rates)
+
+    ledger["method"] = {
+        "recruitment": (
+            "Each candidate whose status is REDEPLOYED counts once at the "
+            "recruitment cost rate — an external hire the group did not have to run."
+        ),
+        "training": (
+            "Only completed modules count. A module's value is split evenly across "
+            "the competencies it trains, so module size is reflected in the figure."
+        ),
+        "asserted_vs_evidenced": (
+            "Asserted savings come from an L&D bypass, which records mastery without "
+            "verifying it. Evidenced savings come from the candidate's own transcript, "
+            "certifications, or projects. They are listed separately because only the "
+            "second kind is independently supported."
+        ),
+        "roi": "Net ROI = (gross savings − platform cost) ÷ platform cost.",
+    }
+    return ledger
+
+
+@app.get("/ledger", response_class=HTMLResponse)
+async def serve_ledger_explainer():
+    """Human-readable breakdown of the financial ledger."""
+    html_path = Path(__file__).parent / "frontend" / "ledger.html"
+    if not html_path.exists():
+        return HTMLResponse(content="<h1>ledger.html not found</h1>", status_code=404)
+    return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
+
+
 # --- High-tier Analytics, Compliance Drift, & Scaling Simulator ---
 
 @app.get("/api/v1/ld/analytics")
@@ -1702,35 +1975,20 @@ async def get_ld_analytics():
     """
     try:
         async with AsyncSessionLocal() as session:
+            rates = await get_ledger_rates(session)
             result = await session.execute(select(TalentRoster))
             talents = result.scalars().all()
-            
-        total_bypassed_weeks = 0
-        redeployed_count = 0
-        
-        for t_db in talents:
-            # Use the cached bundle (computed on write); fall back to compute
-            # in-memory only if a legacy row has none. No AI call on the hot path.
-            bundle = t_db.passport_json or compute_passport_bundle(_candidate_dict(t_db))
-            # Overrides are cheap/in-memory, so still apply them on read.
-            pathway = apply_pathway_overrides(t_db.id, list(bundle["pathway"]))
-            
-            # Count weeks that are bypassed
-            bypassed_count = sum(1 for w in pathway if w["status"] == "Bypassed")
-            total_bypassed_weeks += bypassed_count
-            
-            if t_db.status == "REDEPLOYED":
-                redeployed_count += 1
-                
-        # Financial calculation model:
-        # Bypassed week = 40 hours saved * $50/hour = $2,000 (~Php 116,000)
-        # Redeployed candidate = Php 200,000 saved in traditional recruitment/onboarding overhead
-        bypassed_savings = total_bypassed_weeks * 116000
-        redeployed_savings = redeployed_count * 200000
-        total_savings = bypassed_savings + redeployed_savings
-        
-        budget_spent = 150000
-        roi_percent = round(((total_savings - budget_spent) / budget_spent) * 100, 1) if budget_spent else 0.0
+            # One shared engine backs both this endpoint and /ld/ledger/explain,
+            # so the headline cards and the breakdown page can never disagree.
+            ledger = build_ledger(talents, rates)
+
+        totals = ledger["totals"]
+        redeployed_savings = totals["recruitment_php"]
+        bypassed_savings = totals["training_php"]
+        total_savings = totals["gross_savings_php"]
+        budget_spent = totals["platform_cost_php"]
+        roi_percent = totals["roi_percentage"]
+        total_bypassed_weeks = totals["modules_completed"]
         
         compliance_drift_logs = [
             {
@@ -1760,17 +2018,36 @@ async def get_ld_analytics():
         ]
         
         return {
+            # Original keys, unchanged shape so the existing dashboard keeps working.
             "recruitment_savings_php": redeployed_savings,
             "training_savings_php": bypassed_savings,
             "total_savings_php": total_savings,
             "total_bypassed_weeks": total_bypassed_weeks,
             "budget_spent_php": budget_spent,
             "roi_percentage": roi_percent,
+            # Enough detail for the cards to show their own workings inline.
+            "ledger_summary": {
+                "redeployed_count": totals["redeployed_count"],
+                "recruitment_rate_php": rates["recruitment_cost_php"],
+                "modules_completed": totals["modules_completed"],
+                "module_value_php": ledger["module_value_php"],
+                "module_hours": rates["module_hours"],
+                "hourly_rate_php": rates["hourly_rate_php"],
+                "asserted_php": totals["asserted_php"],
+                "evidenced_php": totals["evidenced_php"],
+                "asserted_competencies": totals["asserted_competencies"],
+                "evidenced_competencies": totals["evidenced_competencies"],
+                "gross_savings_php": totals["gross_savings_php"],
+                "net_savings_php": totals["net_savings_php"],
+            },
             "compliance_drift_logs": compliance_drift_logs,
             "projected_requirements": projected_requirements
         }
-    except Exception:
-        return {}
+    except Exception as e:
+        # Returning {} here used to hide real failures as silent zeroes on the
+        # dashboard, which is exactly how a broken counter went unnoticed.
+        axis_log(f"[AXIS][LEDGER] analytics failed: {str(e)[:200]}")
+        return {"error": str(e)[:200]}
 
 @app.post("/api/v1/ld/simulate_demand")
 async def simulate_demand(req: SimulateDemandRequest):

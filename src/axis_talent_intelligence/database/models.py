@@ -35,6 +35,28 @@ class TalentRoster(Base):
     # so dashboard loads never re-run the AI.
     passport_json = Column(JSON, nullable=True)
 
+class LedgerSettings(Base):
+    """Editable cost assumptions behind the Enterprise Financial & Velocity Ledger.
+
+    Single row (id=1). These used to be magic numbers buried in the analytics
+    endpoint, which made the ROI figure impossible to audit or adjust. Storing
+    them here lets an admin change the assumptions and lets the breakdown page
+    show exactly which rate produced which peso figure.
+    """
+    __tablename__ = "ledger_settings"
+
+    id = Column(Integer, primary_key=True)
+    # Cost avoided each time a candidate is redeployed internally instead of
+    # hired externally (agency fee, advertising, screening, onboarding ramp).
+    recruitment_cost_php = Column(Float, nullable=False, default=200000.0)
+    # A learning module is priced as (hours x hourly rate) so the breakdown can
+    # show the derivation instead of an unexplained lump sum.
+    module_hours = Column(Float, nullable=False, default=40.0)
+    hourly_rate_php = Column(Float, nullable=False, default=2900.0)
+    # What running the platform costs over the same period; the ROI denominator.
+    platform_cost_php = Column(Float, nullable=False, default=150000.0)
+
+
 class BUDemand(Base):
     __tablename__ = "bu_demand"
     
