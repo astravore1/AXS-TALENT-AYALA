@@ -52,6 +52,27 @@ try:
                 conn.commit()
         except Exception:
             pass
+        # Retire the ASSESSING / TARGETING statuses. Nothing ever ASSIGNED them
+        # -- they existed only in seed data -- so they could be left but never
+        # entered, which made them permanently stuck bars on the status chart.
+        # Existing databases get folded into TRAINING, the state a candidate
+        # below the readiness bar actually occupies.
+        try:
+            from sqlalchemy import text
+            with sync_engine.connect() as conn:
+                conn.execute(text("UPDATE talent_roster SET status = 'TRAINING' "
+                                  "WHERE status IN ('ASSESSING', 'TARGETING')"))
+                conn.commit()
+        except Exception:
+            pass
+        # Add sprint_started_at (L&D day-by-day schedule anchor)
+        try:
+            from sqlalchemy import text
+            with sync_engine.connect() as conn:
+                conn.execute(text("ALTER TABLE talent_roster ADD COLUMN sprint_started_at VARCHAR"))
+                conn.commit()
+        except Exception:
+            pass
         # Add projects and extracurriculars columns dynamically
         try:
             from sqlalchemy import text
@@ -90,8 +111,8 @@ seed_talents: List[Dict[str, Any]] = [
     {"id": "T005", "name": "Chloe Lim", "role": "Associate Data Analyst", "target_bu": "BPI", "readiness_score": 0.67, "academic_records": [{"course": "data analytics", "grade": 0.9}, {"course": "statistics", "grade": 0.88}, {"course": "data visualization", "grade": 0.86}, {"course": "database systems", "grade": 0.85}, {"course": "business analysis", "grade": 0.84}, {"course": "python programming", "grade": 0.85}], "certifications": [{"skill": "Applications Development", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Cyber and Data Breach Incident Management", "Data Ethics", "Data Visualization and Storytelling", "Software Testing"], "status": "TRAINING"},
     {"id": "T006", "name": "Miguel Ong", "role": "Data Quality Specialist", "target_bu": "Ayala Land", "readiness_score": 0.42, "academic_records": [{"course": "business analytics", "grade": 0.9}, {"course": "data visualization", "grade": 0.88}, {"course": "database systems", "grade": 0.85}, {"course": "business needs analysis", "grade": 0.85}, {"course": "reporting & dashboards", "grade": 0.84}], "certifications": [{"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Audit and Compliance", "score": 0.85}, {"skill": "Business Risk Management", "score": 0.85}, {"skill": "Change Management", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Protection Management", "score": 0.85}, {"skill": "Data Sharing", "score": 0.85}], "projects": ["Data Quality Audit Framework"], "extracurriculars": [], "gaps": ["Artificial Intelligence Ethics and Governance", "Audit and Compliance", "Business Risk Management", "Change Management"], "status": "TRAINING"},
     {"id": "T007", "name": "Patricia Reyes", "role": "Data Analyst", "target_bu": "Globe", "readiness_score": 0.69, "academic_records": [{"course": "data analytics", "grade": 0.9}, {"course": "statistics", "grade": 0.88}, {"course": "data visualization", "grade": 0.86}, {"course": "database systems", "grade": 0.85}, {"course": "business analysis", "grade": 0.84}, {"course": "python programming", "grade": 0.85}], "certifications": [{"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}], "projects": ["Sales Trend Analysis Report"], "extracurriculars": [], "gaps": ["Cyber and Data Breach Incident Management", "Data Ethics", "Data Visualization and Storytelling", "Design Thinking Practice"], "status": "TRAINING"},
-    {"id": "T008", "name": "Marcus Valerius", "role": "Data Engineer", "target_bu": "BPI", "readiness_score": 0.33, "academic_records": [{"course": "database systems", "grade": 0.9}, {"course": "data engineering & pipelines", "grade": 0.9}, {"course": "python programming", "grade": 0.9}, {"course": "cloud computing", "grade": 0.88}, {"course": "software development", "grade": 0.86}, {"course": "software testing", "grade": 0.85}, {"course": "data visualization", "grade": 0.84}, {"course": "business needs analysis", "grade": 0.84}], "certifications": [{"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Agile Software Development", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis", "Change Management"], "status": "ASSESSING"},
-    {"id": "T009", "name": "Katrina Alcantara", "role": "Machine Learning Engineer", "target_bu": "Ayala Land", "readiness_score": 0.32, "academic_records": [{"course": "machine learning", "grade": 0.9}, {"course": "python programming", "grade": 0.88}, {"course": "statistics", "grade": 0.86}, {"course": "data engineering", "grade": 0.85}, {"course": "cloud computing", "grade": 0.84}], "certifications": [{"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Agile Software Development", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis", "Change Management"], "status": "TARGETING"},
+    {"id": "T008", "name": "Marcus Valerius", "role": "Data Engineer", "target_bu": "BPI", "readiness_score": 0.33, "academic_records": [{"course": "database systems", "grade": 0.9}, {"course": "data engineering & pipelines", "grade": 0.9}, {"course": "python programming", "grade": 0.9}, {"course": "cloud computing", "grade": 0.88}, {"course": "software development", "grade": 0.86}, {"course": "software testing", "grade": 0.85}, {"course": "data visualization", "grade": 0.84}, {"course": "business needs analysis", "grade": 0.84}], "certifications": [{"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Agile Software Development", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis", "Change Management"], "status": "TRAINING"},
+    {"id": "T009", "name": "Katrina Alcantara", "role": "Machine Learning Engineer", "target_bu": "Ayala Land", "readiness_score": 0.32, "academic_records": [{"course": "machine learning", "grade": 0.9}, {"course": "python programming", "grade": 0.88}, {"course": "statistics", "grade": 0.86}, {"course": "data engineering", "grade": 0.85}, {"course": "cloud computing", "grade": 0.84}], "certifications": [{"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}], "projects": [], "extracurriculars": [], "gaps": ["Agile Software Development", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis", "Change Management"], "status": "TRAINING"},
     {"id": "T010", "name": "Juan Dela Cruz", "role": "Data Scientist", "target_bu": "Globe", "readiness_score": 0.68, "academic_records": [{"course": "machine learning", "grade": 0.9}, {"course": "statistics", "grade": 0.9}, {"course": "data analytics", "grade": 0.88}, {"course": "python programming", "grade": 0.88}, {"course": "data visualization", "grade": 0.85}, {"course": "research methods", "grade": 0.84}, {"course": "database systems", "grade": 0.84}], "certifications": [{"skill": "Python", "score": 0.9}, {"skill": "Spark", "score": 0.88}, {"skill": "Agile Software Development", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Change Management", "score": 0.85}, {"skill": "Cloud Computing", "score": 0.85}, {"skill": "Computational Modeling", "score": 0.85}, {"skill": "Computer Vision Technology", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}, {"skill": "Continuous Integration and Continuous", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Analytics", "score": 0.85}, {"skill": "Data Engineering", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Visualization and Storytelling", "score": 0.85}, {"skill": "Design Thinking Practice", "score": 0.85}, {"skill": "Emerging Technology Synthesis", "score": 0.85}, {"skill": "Intelligent Reasoning", "score": 0.85}, {"skill": "Learning and Development", "score": 0.85}, {"skill": "Manpower Planning", "score": 0.85}, {"skill": "Pattern Recognition Systems", "score": 0.85}, {"skill": "People and Performance Management", "score": 0.85}, {"skill": "Problem Management", "score": 0.85}, {"skill": "Project Management", "score": 0.85}, {"skill": "Research", "score": 0.85}, {"skill": "Security Architecture", "score": 0.85}, {"skill": "Self-Learning Systems", "score": 0.85}, {"skill": "Software Configuration", "score": 0.85}, {"skill": "Software Design", "score": 0.85}, {"skill": "Software Testing", "score": 0.85}, {"skill": "Stakeholder Management", "score": 0.85}, {"skill": "System Integration", "score": 0.85}, {"skill": "Systems Thinking", "score": 0.85}], "projects": ["Customer Churn Prediction Model"], "extracurriculars": ["Hackathon Winner 2024"], "gaps": ["Agile Software Development", "Applications Integration", "Artificial Intelligence Ethics and Governance", "Business Needs Analysis"], "status": "REDEPLOYED"},
     {"id": "T011", "name": "Gerard Cruz", "role": "Associate Data Engineer", "target_bu": "Globe", "readiness_score": 0.83, "academic_records": [{"course": "database systems", "grade": 0.9}, {"course": "data engineering & pipelines", "grade": 0.9}, {"course": "python programming", "grade": 0.9}, {"course": "cloud computing", "grade": 0.88}, {"course": "software development", "grade": 0.86}, {"course": "software testing", "grade": 0.85}, {"course": "data visualization", "grade": 0.84}, {"course": "business needs analysis", "grade": 0.84}], "certifications": [{"skill": "Python", "score": 0.88}, {"skill": "Spark", "score": 0.85}, {"skill": "Applications Development", "score": 0.85}, {"skill": "Applications Integration", "score": 0.85}, {"skill": "Artificial Intelligence Ethics and Governance", "score": 0.85}, {"skill": "Business Needs Analysis", "score": 0.85}, {"skill": "Cloud Computing", "score": 0.85}, {"skill": "Configuration Tracking", "score": 0.85}, {"skill": "Continuous Integration and Continuous", "score": 0.85}, {"skill": "Cyber and Data Breach Incident Management", "score": 0.85}, {"skill": "Data Design", "score": 0.85}, {"skill": "Data Engineering", "score": 0.85}, {"skill": "Data Ethics", "score": 0.85}, {"skill": "Data Migration", "score": 0.85}, {"skill": "Data Visualization and Storytelling", "score": 0.85}, {"skill": "Database Administration", "score": 0.85}, {"skill": "Design Thinking Practice", "score": 0.85}, {"skill": "Software Configuration", "score": 0.85}, {"skill": "Software Testing", "score": 0.85}, {"skill": "Stakeholder Management", "score": 0.85}], "projects": ["IoT Sensor Data Aggregation Framework"], "extracurriculars": ["Hackathon Winner 2024", "Mapua Tech Innovators"], "gaps": ["Continuous Integration and Continuous", "Data Design", "Data Migration", "Design Thinking Practice"], "status": "DEPLOYMENT_READY"}
 ]
@@ -321,6 +342,11 @@ class OverridePathwayRequest(BaseModel):
     module_id: str
     action: str
     notes: Optional[str] = None
+    # Day-level scoping for the L&D Gantt. When set, only THESE competencies of
+    # the module are credited/withdrawn instead of the whole week. They are
+    # validated against the module's own competency list below, so a caller
+    # cannot credit something the pathway never assigned.
+    competencies: Optional[List[str]] = None
 
 class AddRequisitionRequest(BaseModel):
     bu_name: str
@@ -668,17 +694,16 @@ async def get_metrics():
     ready_count = sum(1 for t in talents if t.status == "DEPLOYMENT_READY" and t.id != "T011")
     training_count = sum(1 for t in talents if t.status == "TRAINING")
     redeployed_count = sum(1 for t in talents if t.status == "REDEPLOYED")
-    assessing_count = sum(1 for t in talents if t.status == "ASSESSING")
-    targeting_count = sum(1 for t in talents if t.status == "TARGETING")
     
     return {
         "deployment_ready": ready_count,
         "in_training": training_count,
         "redeployed": redeployed_count,
         "avg_sprint_days": 21,
+        # Three states, because three is what the workflow actually supports:
+        # TRAINING (default + demotion target), DEPLOYMENT_READY (auto-promoted
+        # at >=80% readiness with <=1 gap), REDEPLOYED (manual, via Deploy).
         "funnel": {
-            "Assessing": assessing_count,
-            "Targeting": targeting_count,
             "Training": training_count,
             "Deployment Ready": ready_count,
             "Redeployed": redeployed_count
@@ -927,6 +952,7 @@ async def company_matches(talent_id: str, top_n: int = 3):
         passport.setdefault("name", t_db.name)
         passport.setdefault("role", t_db.role)
         passport.setdefault("target_bu", t_db.target_bu)
+        talent_status = t_db.status
 
     slot_map = {(d["bu"], d["role"]): d for d in demand}
 
@@ -949,6 +975,11 @@ async def company_matches(talent_id: str, top_n: int = 3):
             rec["note"] = (f"{home_bu} has no open slot for a matching role — "
                            f"redirected to {rec['bu']}, which is hiring.")
     data["recommended_opening"] = rec
+    # The UI needs to know whether this candidate OCCUPIES a slot. Only a
+    # REDEPLOYED candidate does, and only for them does "full" actually block a
+    # move -- someone still training can target a fully-staffed role.
+    data["talent_status"] = talent_status
+    data["occupies_slot"] = (talent_status == "REDEPLOYED")
     return data
 
 
@@ -1033,12 +1064,13 @@ async def add_talent(req: AddTalentRequest):
         result = await session.execute(select(TalentRoster))
         talents = result.scalars().all()
         new_id = f"T{len(talents) + 1:03d}"
-        
-        # Process courses using ontology mapped outcomes
-        mapped_skills = []
-        for record in req.academic_records:
-            mapped_skills.extend(ontology_agent.map_course_to_skills(record.course))
-            
+
+        # NOTE: a loop calling ontology_agent.map_course_to_skills() over every
+        # academic record used to sit here, building a `mapped_skills` list that
+        # was then NEVER READ. It cost one LLM round-trip per course on the
+        # slowest path in the app. generate_skill_passport below does this
+        # mapping properly (batched) from the same records.
+
         # Build candidate records
         new_candidate = {
             "id": new_id,
@@ -1055,8 +1087,15 @@ async def add_talent(req: AddTalentRequest):
         }
         
         # Run diagnostic evaluation + routing ONCE, and cache the result.
-        passport = diagnostic_agent.generate_skill_passport(new_candidate)
-        pathway = routing_agent.generate_4week_pathway(passport)
+        # Both are blocking, network-bound calls. They ran directly on the event
+        # loop here -- the only call site in the file that did -- so registering a
+        # candidate froze EVERY other request until it finished. asyncio.to_thread
+        # puts them on a worker thread, matching ensure_passport / override_pathway.
+        def _evaluate():
+            p = diagnostic_agent.generate_skill_passport(new_candidate)
+            return p, routing_agent.generate_4week_pathway(p)
+
+        passport, pathway = await asyncio.to_thread(_evaluate)
         
         db_t = TalentRoster(
             id=new_id,
@@ -1353,6 +1392,184 @@ async def rematch_talent(talent_id: str):
         "message": "Placement re-ranked. Top Best-Fit Roles refreshed.",
     }
 
+class SwitchRoleRequest(BaseModel):
+    role: str
+    target_bu: Optional[str] = None
+
+
+@app.delete("/api/v1/ld/talents/{talent_id}")
+async def delete_talent(talent_id: str):
+    """
+    Permanently remove a candidate from the roster.
+
+    Also clears their in-memory pathway overrides, which live in a module-level
+    dict keyed by talent id -- leaving those behind would let a recycled id
+    (ids are generated as T{count+1}) inherit a deleted person's bypasses.
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+
+        name, status = t_db.name, t_db.status
+        # A deployed candidate occupies a requisition slot. Releasing it keeps
+        # the BU's filled count honest instead of stranding a phantom placement.
+        released = None
+        if status == "REDEPLOYED":
+            bu_row = await session.execute(
+                select(BUDemand).filter(BUDemand.bu_name.ilike(t_db.target_bu),
+                                        BUDemand.role.ilike(t_db.role)))
+            bu = bu_row.scalar_one_or_none()
+            if bu and int(bu.filled) > 0:
+                bu.filled = int(bu.filled) - 1
+                released = f"{bu.role} @ {bu.bu_name}"
+
+        await session.delete(t_db)
+        await session.commit()
+
+    db_pathway_overrides.pop(talent_id, None)
+    axis_log(f"[AXIS][ADMIN] Deleted candidate {talent_id} ({name}).")
+    return {"status": "success", "deleted_id": talent_id, "name": name,
+            "released_slot": released,
+            "message": f"{name} removed from the roster."
+                       + (f" Released 1 slot on {released}." if released else "")}
+
+
+@app.post("/api/v1/ld/talents/{talent_id}/switch_role")
+async def switch_role(talent_id: str, req: SwitchRoleRequest):
+    """
+    Move a candidate onto a different PSF role and re-run their evaluation.
+
+    Readiness is measured against the TARGET role's required competencies, so
+    changing role changes the whole picture: a new gap list, a new readiness
+    score, a new status, and a new 4-week sprint. This recomputes all of it.
+
+    Kept deliberately: the candidate's evidence (courses, certifications,
+    projects) and any competencies already credited by an override. Those are
+    facts about the person, not about the role they were aiming at.
+
+    Cleared deliberately: pathway_plan (the old week->competency pinning is
+    meaningless against a different competency set) and sprint_started_at (the
+    old schedule described a plan that no longer exists -- L&D restarts it with
+    Start pathway, which stamps a fresh date).
+    """
+    new_role = (req.role or "").strip()
+    if not new_role:
+        raise HTTPException(status_code=400, detail="role is required")
+
+    # Only allow roles the PSF repository actually knows, otherwise the
+    # matchmaker has no competency profile to score against.
+    try:
+        from agents.psf_repository import get_repository
+    except ImportError:
+        from .agents.psf_repository import get_repository
+    repo = get_repository()
+    if new_role not in repo.roles:
+        # Tolerate case/spacing differences before rejecting.
+        lookup = {r.strip().lower(): r for r in repo.roles}
+        canon = lookup.get(new_role.strip().lower())
+        if not canon:
+            raise HTTPException(status_code=400,
+                                detail=f"'{new_role}' is not a role in the PSF catalog")
+        new_role = canon
+
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+
+        old_role, old_bu = t_db.role, t_db.target_bu
+        old_score = t_db.readiness_score
+        new_bu_name = req.target_bu or t_db.target_bu
+
+        # ---- Deployment slot accounting -------------------------------------
+        # Only a REDEPLOYED candidate actually OCCUPIES a requisition slot
+        # (deploy_talent is what decrements vacancies). For anyone still in
+        # training this is purely a change of target, so no slot moves and a
+        # fully-staffed requisition is still a legitimate thing to train toward.
+        #
+        # `vacancies` is REMAINING openings, not capacity: capacity is
+        # vacancies + filled. A move therefore returns one to the old row and
+        # takes one from the new, keeping both totals constant.
+        slot_moved = None
+        if t_db.status == "REDEPLOYED":
+            new_req = (await session.execute(
+                select(BUDemand).filter(BUDemand.bu_name.ilike(new_bu_name),
+                                        BUDemand.role.ilike(new_role)))).scalar_one_or_none()
+            if not new_req:
+                raise HTTPException(status_code=400,
+                                    detail=f"No active requisition for {new_role} at {new_bu_name}")
+            if int(new_req.vacancies) <= 0:
+                raise HTTPException(
+                    status_code=409,
+                    detail=f"{new_role} at {new_bu_name} is fully staffed "
+                           f"({new_req.filled}/{int(new_req.vacancies) + int(new_req.filled)}). "
+                           f"No opening to move into.")
+
+            old_req = (await session.execute(
+                select(BUDemand).filter(BUDemand.bu_name.ilike(old_bu),
+                                        BUDemand.role.ilike(old_role)))).scalar_one_or_none()
+            if old_req and int(old_req.filled) > 0:
+                old_req.vacancies = int(old_req.vacancies) + 1   # give the opening back
+                old_req.filled = int(old_req.filled) - 1
+                session.add(old_req)
+            new_req.vacancies = int(new_req.vacancies) - 1        # consume one here
+            new_req.filled = int(new_req.filled) + 1
+            session.add(new_req)
+            slot_moved = {"from": f"{old_role} @ {old_bu}", "to": f"{new_role} @ {new_bu_name}"}
+
+        t_db.role = new_role
+        t_db.target_bu = new_bu_name
+
+        candidate = _candidate_dict(t_db)
+        candidate["role"] = new_role
+        candidate["target_bu"] = t_db.target_bu
+
+        # Full re-evaluation against the NEW role. existing_plan is omitted on
+        # purpose so the sprint is rebuilt from the new gap list.
+        bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+        passport = bundle["passport"]
+
+        t_db.passport_json = bundle
+        t_db.readiness_score = passport.get("readiness_score", t_db.readiness_score)
+        t_db.gaps = passport.get("gaps", t_db.gaps)
+        t_db.status = passport.get("status", t_db.status)
+        t_db.sprint_started_at = None          # old schedule no longer describes the plan
+        db_pathway_overrides.pop(talent_id, None)
+        t_db.pathway_overrides = []
+        if slot_moved:
+            # They are placed, not training. A recomputed readiness score must
+            # not silently demote them out of REDEPLOYED and free their slot.
+            t_db.status = "REDEPLOYED"
+
+        name = t_db.name
+        new_bu = t_db.target_bu
+        new_score = t_db.readiness_score
+        gap_count = len(t_db.gaps or [])
+        new_status = t_db.status
+        await session.commit()
+
+    axis_log(f"[AXIS][ADMIN] {name}: role switched {old_role} -> {new_role} "
+             f"(readiness {old_score:.2f} -> {new_score:.2f}).")
+    return {
+        "status": "success", "talent_id": talent_id, "name": name,
+        "previous_role": old_role, "previous_bu": old_bu,
+        "role": new_role, "target_bu": new_bu,
+        "previous_readiness": round(old_score * 100),
+        "readiness": round(new_score * 100),
+        "gaps": gap_count, "new_status": new_status,
+        "slot_moved": slot_moved,
+        "message": (f"{name} moved to {new_role} @ {new_bu}. Slot released on "
+                    f"{slot_moved['from']} and taken on {slot_moved['to']}."
+                    if slot_moved else
+                    f"{name} moved to {new_role}. Re-evaluated at "
+                    f"{round(new_score * 100)}% with {gap_count} gap"
+                    f"{'' if gap_count == 1 else 's'}; a fresh 4-week sprint is ready to start.")
+    }
+
+
 @app.post("/api/v1/ld/talents/{talent_id}/reassess")
 async def reassess_talent(talent_id: str):
     """
@@ -1485,6 +1702,121 @@ async def reassess_talent(talent_id: str):
         "agent_traces": agent_traces
     }
 
+def _met_and_override_sets(t_db) -> tuple:
+    """
+    Which competencies the candidate evidences, and which of those were credited
+    by an L&D/admin override.
+
+    This is the SINGLE source both views read. Week status (Admin) and day status
+    (L&D Gantt) are both derived from it, which is why the two can never disagree.
+    The override set is what separates "Bypassed" from genuinely "Completed".
+    """
+    met, via_override = set(), set()
+    for c in (t_db.certifications or []):
+        skill = c.get("skill")
+        if not skill:
+            continue
+        if float(c.get("score") or 0) >= 0.999:
+            met.add(skill)
+            if c.get("source") == "pathway_override":
+                via_override.add(skill)
+    # Competencies already assessed as Met in the passport count too, so a day
+    # the candidate could always do isn't shown as outstanding work.
+    bundle = t_db.passport_json or {}
+    for row in ((bundle.get("passport") or {}).get("skill_matrix") or []):
+        if str(row.get("status", "")).lower().startswith("met") and row.get("name"):
+            met.add(row["name"])
+    return met, via_override
+
+
+def _schedule_for(t_db) -> Dict[str, Any]:
+    """Build the L&D day-by-day schedule from the cached pathway."""
+    try:
+        from agents.routing_agent import build_day_schedule
+    except ImportError:
+        from .agents.routing_agent import build_day_schedule
+    bundle = t_db.passport_json or {}
+    pathway = apply_pathway_overrides(t_db.id, list(bundle.get("pathway") or []))
+    met, via_override = _met_and_override_sets(t_db)
+    return build_day_schedule(pathway, t_db.sprint_started_at,
+                              met=met, override_sourced=via_override)
+
+
+@app.get("/api/v1/ld/talents/{talent_id}/schedule")
+async def get_pathway_schedule(talent_id: str):
+    """Day-by-day dated schedule for one candidate (L&D Gantt)."""
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent not found")
+        sch = _schedule_for(t_db)
+        sch.update({"talent_id": t_db.id, "name": t_db.name,
+                    "target_bu": t_db.target_bu, "role": t_db.role,
+                    "readiness_score": t_db.readiness_score, "status": t_db.status})
+        return sch
+
+
+@app.get("/api/v1/ld/schedules")
+async def get_all_schedules(only_scheduled: bool = False):
+    """
+    Every candidate's schedule, for the L&D Gantt board.
+
+    Unscheduled candidates are INCLUDED by default (scheduled=False) so the UI
+    can offer them a Start pathway button rather than hiding them.
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster))
+        rows = result.scalars().all()
+        out = []
+        for t_db in rows:
+            sch = _schedule_for(t_db)
+            if only_scheduled and not sch.get("scheduled"):
+                continue
+            sch.update({"talent_id": t_db.id, "name": t_db.name,
+                        "target_bu": t_db.target_bu, "role": t_db.role,
+                        "readiness_score": t_db.readiness_score, "status": t_db.status})
+            out.append(sch)
+        out.sort(key=lambda x: (not x.get("scheduled"), x.get("name") or ""))
+        return {"count": len(out), "schedules": out}
+
+
+@app.post("/api/v1/ld/talents/{talent_id}/start_pathway")
+async def start_pathway(talent_id: str, start_date: Optional[str] = None):
+    """
+    Stamp the sprint start date, which is what anchors the whole Gantt.
+
+    Defaults to today. Deliberately explicit rather than automatic at
+    registration: a candidate assessed in January but starting training in March
+    should get March dates, not a timeline that quietly began without them.
+    Passing start_date="" clears it (back to unscheduled).
+    """
+    from datetime import date
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent not found")
+
+        if start_date == "":
+            t_db.sprint_started_at = None
+            await session.commit()
+            return {"status": "success", "scheduled": False,
+                    "message": f"{t_db.name}'s pathway schedule cleared."}
+        try:
+            chosen = date.fromisoformat(start_date) if start_date else date.today()
+        except ValueError:
+            raise HTTPException(status_code=400, detail="start_date must be YYYY-MM-DD")
+
+        t_db.sprint_started_at = chosen.isoformat()
+        await session.commit()
+        await session.refresh(t_db)
+        sch = _schedule_for(t_db)
+        return {"status": "success", "scheduled": True,
+                "start_date": sch.get("start_date"), "end_date": sch.get("end_date"),
+                "message": f"{t_db.name}'s 4-week pathway starts {sch.get('start_date')}."}
+
+
 @app.post("/api/v1/ld/talents/{talent_id}/override_pathway")
 async def override_pathway(talent_id: str, req: OverridePathwayRequest):
     """
@@ -1539,6 +1871,12 @@ async def override_pathway(talent_id: str, req: OverridePathwayRequest):
                 target_comps = [c for c in (wk.get("competencies") or []) if c]
                 if not target_comps and wk.get("competency"):
                     target_comps = [wk["competency"]]
+                if req.competencies:
+                    # Day-scoped call from the L&D Gantt: narrow to the subset
+                    # scheduled on that weekday, keeping the module's ordering.
+                    # Anything not belonging to this module is silently dropped.
+                    wanted = set(req.competencies)
+                    target_comps = [c for c in target_comps if c in wanted]
                 target_comp = (target_comps[0] if len(target_comps) == 1
                                else f"{len(target_comps)} competencies")
                 break
@@ -2352,6 +2690,14 @@ async def reset_database():
     except ImportError:
         from .agents.llm_chain import reset_breakers
     reset_breakers()
+    # Drop memoised course/skill mappings too, so a reset really is a clean
+    # slate and the rebuild re-asks the model rather than replaying this
+    # process's earlier answers.
+    try:
+        from agents.ontology_agent import clear_mapping_cache
+    except ImportError:
+        from .agents.ontology_agent import clear_mapping_cache
+    clear_mapping_cache()
     INIT_STATUS.update({"ready": False, "phase": "processing", "done": 0, "total": 0})
     asyncio.create_task(_background_compute())
     

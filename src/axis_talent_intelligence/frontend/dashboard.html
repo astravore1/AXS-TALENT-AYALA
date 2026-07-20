@@ -155,10 +155,6 @@
                     </button>
                 </nav>
 
-                <!-- Run Matchmaking Actions Header Button -->
-                <button onclick="runMatchmakingAction(event)" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-4 py-1.5 rounded-xl shadow-sm text-xs font-semibold transition-all">
-                    Run Matchmaking
-                </button>
 
                 <!-- Profile avatar GM -->
                 <div id="header-avatar" class="w-8 h-8 rounded-full bg-amber-500 text-white font-extrabold text-xs flex items-center justify-center shadow-sm select-none cursor-pointer">
@@ -172,17 +168,6 @@
     <main class="flex-grow">
         <div id="main-views-container" class="w-full max-w-7xl mx-auto px-6 py-8">
             
-            <!-- Toast Notification Area -->
-            <div id="toast" class="hidden fixed bottom-5 right-5 z-50 transform transition-all duration-300 translate-y-10 opacity-0 bg-white border border-slate-200 rounded-xl shadow-xl p-4 flex items-center space-x-4 max-w-md">
-                <div id="toast-icon" class="p-2 rounded-lg bg-green-50 text-green-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </div>
-                <div>
-                    <p id="toast-title" class="font-bold text-sm text-slate-800">Action Completed</p>
-                    <p id="toast-msg" class="text-xs text-slate-500">Successfully updated pipeline status.</p>
-                </div>
-            </div>
-
             <!-- ======================= 1. FEED VIEW (LinkedIn Style Home) ======================= -->
             <section id="view-feed" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
@@ -217,7 +202,7 @@
                                     <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> L&D Workforce Hub
                                 </li>
                                 <li class="hover:underline cursor-pointer flex items-center gap-1.5" onclick="switchPortalPersona('iPeople')">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-650"></span> Curriculum Matrix
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span> Curriculum Matrix
                                 </li>
                                 <li class="hover:underline cursor-pointer flex items-center gap-1.5" onclick="switchPortalPersona('Admin')">
                                     <span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span> Admin Console
@@ -270,7 +255,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse border border-emerald-300"></span>
                                 <span class="font-medium text-slate-700">AI pipelines online</span>
                             </div>
-                            <button onclick="openAgentLifecycleModal()" class="text-xs text-indigo-650 hover:text-indigo-850 font-bold block pt-1 hover:underline">
+                            <button onclick="openAgentLifecycleModal()" class="text-xs text-indigo-600 hover:text-indigo-800 font-bold block pt-1 hover:underline">
                                 Open diagnostics drawer &rarr;
                             </button>
                         </div>
@@ -284,7 +269,7 @@
                 <!-- Talent Profile Banner & Header (LinkedIn Style) -->
                 <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm relative">
                     <!-- Cover Photo Banner -->
-                    <div class="h-32 md:h-44 bg-gradient-to-r from-blue-750 via-indigo-700 to-indigo-900 relative">
+                    <div class="h-32 md:h-44 bg-gradient-to-r from-blue-700 via-indigo-700 to-indigo-900 relative">
                         <div class="absolute inset-0 bg-black/10"></div>
                         <div class="absolute right-6 top-6 bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20 flex items-center space-x-1.5">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -411,7 +396,7 @@
                             </p>
                             <div class="flex flex-wrap items-center gap-3 pt-2">
                                 <button onclick="togglePipelineModal()" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs rounded-xl transition-all shadow-sm flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 text-slate-650" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.75h16.5M3.75 9.75V19.5a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5V9.75m-16.5 0a1.5 1.5 0 011.5-1.5h4.376A1.5 1.5 0 0111.03 9.03l1.22-1.22A1.5 1.5 0 0011.187 7.5H3.75a1.5 1.5 0 00-1.5 1.5v10.5"></path>
                                     </svg>
                                     Open Pipeline
@@ -497,7 +482,7 @@
                             <span class="w-1.5 h-5 bg-indigo-600 rounded-full animate-pulse"></span>
                             <h4 class="font-outfit font-bold text-sm text-slate-800">Live Agentic Orchestration Visualizer</h4>
                         </div>
-                        <span class="text-[9px] bg-indigo-50 border border-indigo-150 text-indigo-700 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">
+                        <span class="text-[9px] bg-indigo-50 border border-indigo-100 text-indigo-700 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">
                             Multi-Agent Engine Active
                         </span>
                     </div>
@@ -538,17 +523,11 @@
                 <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
                     <!-- Left Column (60%): Deployment-ready talents -->
                     <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col">
-                        <div class="flex justify-between items-center mb-6">
+                        <div class="mb-6">
                             <div>
                                 <h4 class="text-base font-bold text-slate-800 font-sans">Deployment-ready talents</h4>
                                 <p class="text-xs text-slate-500 mt-0.5 font-sans">Hand off these talents into the matchmaking engine.</p>
                             </div>
-                            <button onclick="runMatchmakingAction(event)" class="px-4 py-2 bg-[#0284c7] hover:bg-sky-655 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow transition-all font-sans">
-                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path>
-                                </svg>
-                                Trigger All Matches
-                            </button>
                         </div>
                         
                         <!-- Talent Card List -->
@@ -560,67 +539,60 @@
                     <!-- Right Column (40%): Pipeline funnel -->
                     <div class="lg:col-span-2 space-y-6">
                         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col font-sans">
-                            <div class="mb-4">
-                                <h4 class="text-base font-bold text-slate-800 font-sans">Pipeline funnel</h4>
-                                <p class="text-xs text-slate-500 mt-0.5 font-sans">Movement across AXIS stages.</p>
+                            <div class="mb-4 flex items-start justify-between gap-2">
+                                <div>
+                                    <h4 class="text-base font-bold text-slate-800 font-sans">Workforce status</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5 font-sans">Candidates by pathway state.</p>
+                                </div>
+                                <span id="funnel-total" class="text-[9px] font-bold uppercase tracking-wider bg-slate-100 text-slate-500 px-2 py-1 rounded-md whitespace-nowrap"></span>
                             </div>
-                            <!-- Cascading Funnel Component -->
-                            <div class="flex flex-col justify-center space-y-3 flex-grow py-2" id="funnel-container">
+                            <!-- Status bar chart. Counts come from /ld/metrics, which reads the
+                                 SAME TalentRoster.status column the Admin page writes, so a status
+                                 change on Admin moves these bars with no separate bookkeeping. -->
+                            <div class="flex flex-col justify-center space-y-2.5 flex-grow py-1" id="funnel-container">
                                 <!-- Dynamic items loaded here -->
-                            </div>
-                        </div>
-
-                        <!-- Predictive Talent Supply Heatmap -->
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 font-sans">
-                            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                                <div class="flex items-center space-x-2">
-                                    <span class="w-1.5 h-5 bg-teal-500 rounded-full"></span>
-                                    <h4 class="font-outfit font-bold text-sm text-slate-800">Predictive Talent Supply Heatmap</h4>
-                                </div>
-                                <span class="text-[9px] bg-slate-100 text-slate-500 font-semibold px-2 py-0.5 rounded border border-slate-200">
-                                    4-Month Forecast
-                                </span>
-                            </div>
-                            
-                            <div class="space-y-3 font-sans text-[11px]">
-                                <p class="text-slate-550 leading-relaxed">Forecasted compliance risk across business units:</p>
-                                
-                                <div class="grid grid-cols-5 gap-1.5 text-center font-bold">
-                                    <div></div>
-                                    <div class="text-slate-400">Jul</div>
-                                    <div class="text-slate-400">Aug</div>
-                                    <div class="text-slate-400">Sep</div>
-                                    <div class="text-slate-400">Oct</div>
-                                    
-                                    <div class="text-left text-slate-600 font-bold self-center">Globe</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Data Engineer: 3 Candidates in pipeline (Surplus)">90%</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Data Engineer: 2 Candidates in pipeline (Surplus)">95%</div>
-                                    <div class="bg-amber-100 text-amber-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Critical role vacancies upcoming (Balanced)">80%</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="New graduates deployed (Surplus)">92%</div>
-                                    
-                                    <div class="text-left text-slate-600 font-bold self-center">BPI</div>
-                                    <div class="bg-amber-100 text-amber-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Risk Analyst: 1 Candidate in training (Balanced)">80%</div>
-                                    <div class="bg-rose-100 text-rose-800 p-2 rounded-lg cursor-pointer hover:opacity-90 animate-pulse" title="Risk Analyst: 0 Candidates in training (Deficit / Skill Gap Alert!)">55%</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Matched from upskilling pool (Surplus)">88%</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Matched from upskilling pool (Surplus)">90%</div>
-                                    
-                                    <div class="text-left text-slate-600 font-bold self-center">Ayala L.</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Project Manager: 4 Candidates ready (Surplus)">95%</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Project Manager: 2 Candidates ready (Surplus)">90%</div>
-                                    <div class="bg-emerald-100 text-emerald-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Project Manager: 2 Candidates ready (Surplus)">90%</div>
-                                    <div class="bg-amber-100 text-amber-800 p-2 rounded-lg cursor-pointer hover:opacity-90" title="Vacancies rising (Balanced)">82%</div>
-                                </div>
-                                
-                                <div class="flex items-center justify-between text-[9px] text-slate-400 pt-1">
-                                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-emerald-100 rounded"></span> Surplus</span>
-                                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-amber-100 rounded"></span> Balanced</span>
-                                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-rose-100 rounded animate-pulse"></span> Deficit (Risk)</span>
-                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section></section>
+
+                <!-- ============ DAY-BY-DAY PATHWAY SCHEDULE (GANTT) ============ -->
+                <!-- Replaces the old hardcoded "Predictive Talent Supply Heatmap".
+                     Every value here is derived: dates from sprint_started_at, day
+                     status from the SAME competency evidence that decides week
+                     status in the Admin view. No separate day-completion store,
+                     so the two views cannot drift apart. -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-1.5 h-5 bg-teal-500 rounded-full"></span>
+                            <h4 class="font-outfit font-bold text-sm text-slate-800">Day-by-Day Pathway Schedule</h4>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="ganttShift(-7)" class="text-slate-500 hover:text-slate-800 border border-slate-200 rounded-lg w-7 h-7 flex items-center justify-center transition" aria-label="Previous week">&#8249;</button>
+                            <span id="gantt-range" class="text-[11px] font-bold text-slate-700 min-w-[140px] text-center">Loading…</span>
+                            <button onclick="ganttShift(7)" class="text-slate-500 hover:text-slate-800 border border-slate-200 rounded-lg w-7 h-7 flex items-center justify-center transition" aria-label="Next week">&#8250;</button>
+                            <button onclick="ganttToday()" class="text-[10px] font-bold uppercase tracking-wider text-slate-600 border border-slate-200 rounded-lg px-2.5 py-1.5 hover:bg-slate-50 transition">Today</button>
+                        </div>
+                    </div>
+
+                    <div id="gantt-board" class="space-y-1.5 overflow-x-auto">
+                        <p class="text-[11px] text-slate-400 py-6 text-center">Loading schedules…</p>
+                    </div>
+
+                    <div id="gantt-detail" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3"></div>
+
+                    <div class="flex items-center gap-3 flex-wrap text-[9px] font-semibold text-slate-500 pt-2 border-t border-slate-100">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-100 border border-emerald-300"></span>Completed</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-100 border border-indigo-300"></span>Bypassed</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-blue-100 border border-blue-400"></span>Due today</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-100 border border-rose-300"></span>Overdue</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-50 border border-slate-200"></span>Upcoming</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border border-dashed border-slate-300"></span>Buffer / review</span>
+                    </div>
+                </div>
+
+            </section>
 
             <!-- ======================= 4. IPEOPLE ACADEMIC VIEW ======================= -->
             <section id="view-ipeople-portal" class="hidden space-y-6">
@@ -652,9 +624,9 @@
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:border-indigo-500/45 transition-all">
                         <div class="space-y-1">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Courses Tracked</span>
-                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-650 transition-colors" id="ip-tracked">8</h3>
+                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors" id="ip-tracked">8</h3>
                         </div>
-                        <div class="p-2.5 bg-indigo-50 text-indigo-650 rounded-xl">
+                        <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.246.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                             </svg>
@@ -664,9 +636,9 @@
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:border-indigo-500/45 transition-all">
                         <div class="space-y-1">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Avg Coverage</span>
-                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-650 transition-colors" id="ip-coverage">50%</h3>
+                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors" id="ip-coverage">50%</h3>
                         </div>
-                        <div class="p-2.5 bg-emerald-50 text-emerald-650 rounded-xl">
+                        <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
                             </svg>
@@ -676,7 +648,7 @@
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:border-indigo-500/45 transition-all">
                         <div class="space-y-1">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Rising Demand</span>
-                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-650 transition-colors" id="ip-demand">6</h3>
+                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors" id="ip-demand">6</h3>
                         </div>
                         <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -688,9 +660,9 @@
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between group hover:border-indigo-500/45 transition-all">
                         <div class="space-y-1">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Needs Realignment</span>
-                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-650 transition-colors" id="ip-realignment">4</h3>
+                            <h3 class="text-3xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors" id="ip-realignment">4</h3>
                         </div>
-                        <div class="p-2.5 bg-rose-50 text-rose-650 rounded-xl">
+                        <div class="p-2.5 bg-rose-50 text-rose-600 rounded-xl">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                             </svg>
@@ -757,7 +729,7 @@
                 <!-- AXIS Enterprise Financial & Velocity Ledger -->
                 <div class="space-y-3">
                     <div class="flex items-center space-x-2">
-                        <span class="w-1.5 h-5 bg-gradient-to-b from-blue-600 to-indigo-650 rounded-full"></span>
+                        <span class="w-1.5 h-5 bg-gradient-to-b from-blue-600 to-indigo-600 rounded-full"></span>
                         <h4 class="font-outfit font-bold text-xs uppercase tracking-wider text-slate-500">AXIS Enterprise Financial & Velocity Ledger</h4>
                         <a href="/ledger" class="ml-auto px-3.5 py-1.5 bg-brand-blue hover:bg-brand-blueHover text-white text-[11px] font-bold rounded-lg shadow transition-all active:scale-[0.98] flex items-center gap-1.5">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -770,7 +742,7 @@
                         <!-- Card 1: Total Recruitment Capital Saved -->
                         <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
-                                <span class="text-[10px] font-bold text-slate-550 uppercase tracking-wider block">Total Recruitment Capital Saved</span>
+                                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Total Recruitment Capital Saved</span>
                                 <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-recruitment-saved">PHP 0</h3>
                                 <p class="text-[10px] text-slate-500 leading-snug" id="ledger-recruitment-sub">&nbsp;</p>
                             </div>
@@ -783,11 +755,11 @@
                         <!-- Card 2: Micro-Learning Cost Mitigation -->
                         <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
-                                <span class="text-[10px] font-bold text-slate-555 uppercase tracking-wider block">Micro-Learning Cost Mitigation</span>
+                                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Micro-Learning Cost Mitigation</span>
                                 <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-training-mitigated">PHP 0</h3>
                                 <p class="text-[10px] text-slate-500 leading-snug" id="ledger-training-sub">&nbsp;</p>
                             </div>
-                            <div class="p-2.5 bg-indigo-50 text-indigo-650 rounded-xl border border-indigo-100">
+                            <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-100">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.263 15.541A11.963 11.963 0 0012 21.75c2.98 0 5.714-1.09 6.814-2.909M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
                                 </svg>
@@ -796,7 +768,7 @@
                         <!-- Card 3: Net Platform ROI -->
                         <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
-                                <span class="text-[10px] font-bold text-slate-555 uppercase tracking-wider block">Net Platform ROI</span>
+                                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Net Platform ROI</span>
                                 <div class="flex items-center space-x-2">
                                     <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-net-roi">0.0%</h3>
                                     <span id="ledger-roi-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Positive</span>
@@ -900,7 +872,15 @@
                                 </div>
                                 <div class="space-y-1">
                                     <label class="font-extrabold text-slate-500 uppercase tracking-wider block">Requisition Role Title</label>
-                                    <input id="req-role-input" required type="text" placeholder="e.g. Cloud Engineer" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-brand-blue">
+                                    <!-- Populated by loadPsfRoles() from /api/v1/psf/roles, the SAME
+                                         catalog the candidate-registration dropdown uses. Kept as a
+                                         <select> with the original id so submitCreateRequisition()
+                                         reads it unchanged. Free text used to let a requisition be
+                                         published under a role the PSF repository has no competency
+                                         profile for, which the matchmaker could never score against. -->
+                                    <select id="req-role-input" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-brand-blue">
+                                        <option value="" disabled selected>Loading roles from database…</option>
+                                    </select>
                                 </div>
                                 <div class="space-y-1">
                                     <label class="font-extrabold text-slate-500 uppercase tracking-wider block">Essential Skills (Comma separated)</label>
@@ -964,7 +944,7 @@
                 <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4 font-sans">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <div class="flex items-center space-x-2">
-                            <span class="w-1.5 h-5 bg-indigo-650 rounded-full"></span>
+                            <span class="w-1.5 h-5 bg-indigo-600 rounded-full"></span>
                             <h4 class="font-outfit font-bold text-sm text-slate-800">Job Ingestion Pipeline Configurator</h4>
                         </div>
                         <span class="text-[9px] bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold px-2.5 py-0.5 rounded-full uppercase">
@@ -978,7 +958,7 @@
                             <input type="text" id="config-scraper-url" value="https://careers.ayala.com.ph/jobs/feed" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-indigo-600">
                         </div>
                         <div class="space-y-1">
-                            <label class="font-extrabold text-slate-550 uppercase tracking-wider block">Filter Keywords</label>
+                            <label class="font-extrabold text-slate-500 uppercase tracking-wider block">Filter Keywords</label>
                             <input type="text" id="config-scraper-keywords" value="Analyst, Engineer, Developer" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-indigo-600">
                         </div>
                         <div class="flex items-end">
@@ -999,8 +979,8 @@
     <!-- ======================= MODALS ======================= -->
 
     <!-- Central Pop-Up Modal Overlay -->
-    <div id="gemini-agent-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-8 shadow-2xl border border-slate-150 max-h-[85vh] overflow-y-auto transform scale-95 transition-all duration-300 flex flex-col">
+    <div id="gemini-agent-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-8 shadow-2xl border border-slate-100 max-h-[85vh] overflow-y-auto transform scale-95 transition-all duration-300 flex flex-col">
             <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6 font-sans">
                 <div>
                     <h3 class="text-lg font-bold text-slate-800 font-sans">AXIS Core Orchestration Engine</h3>
@@ -1013,13 +993,13 @@
     </div>
 
     <!-- Agent Lifecycle Modal Overlay (Copilot Command Center) -->
-    <div id="agent-lifecycle-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4">
+    <div id="agent-lifecycle-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-2xl max-w-2xl w-full p-8 shadow-2xl border border-slate-100 max-h-[85vh] overflow-y-auto relative flex flex-col">
             <!-- Close Button -->
             <button onclick="closeAgentLifecycleModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 font-bold text-2xl p-1">×</button>
             
             <div class="flex items-center space-x-2 border-b border-slate-100 pb-4 mb-6 font-sans">
-                <span class="w-1.5 h-5 bg-gradient-to-b from-blue-650 to-indigo-650 rounded-full"></span>
+                <span class="w-1.5 h-5 bg-gradient-to-b from-blue-600 to-indigo-600 rounded-full"></span>
                 <h3 class="font-sans font-bold text-base text-slate-800">Core AI Agent Lifecycle Workspace</h3>
             </div>
             
@@ -1034,7 +1014,7 @@
                     <p class="text-[9px] text-slate-600 leading-normal">Identifies individual gaps against BU requisitions.</p>
                 </div>
                 <div class="space-y-1 p-2.5 bg-orange-50/40 border border-orange-100 rounded-xl">
-                    <span class="text-[9px] font-bold text-orange-655 tracking-wider block">3. Routing Agent</span>
+                    <span class="text-[9px] font-bold text-orange-600 tracking-wider block">3. Routing Agent</span>
                     <p class="text-[9px] text-slate-600 leading-normal">Generates week-by-week upskilling pathway kanbans.</p>
                 </div>
                 <div class="space-y-1 p-2.5 bg-teal-50/40 border border-teal-100 rounded-xl">
@@ -1048,7 +1028,7 @@
                 <div class="flex justify-between items-center mb-1 font-sans">
                     <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">AI Live Telemetry Stream</label>
                     <div class="flex items-center gap-2">
-                        <span id="workspace-candidate-label" class="text-[10px] font-bold text-indigo-650"></span>
+                        <span id="workspace-candidate-label" class="text-[10px] font-bold text-indigo-600"></span>
                         <button onclick="refreshDiagnosticForCurrent(event)" class="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 font-bold font-sans">
                             Re-run
                         </button>
@@ -1077,22 +1057,22 @@
 
                         <div id="node-ontology" class="pathway-node flex flex-col items-center space-y-1.5 transition-all duration-300 opacity-40 scale-90" style="color: #3b82f6;">
                             <div class="w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-500 font-bold text-xs shadow-sm">1</div>
-                            <span class="text-[10px] font-bold text-slate-655 font-sans">Ontology</span>
+                            <span class="text-[10px] font-bold text-slate-600 font-sans">Ontology</span>
                         </div>
 
                         <div id="node-diagnostics" class="pathway-node flex flex-col items-center space-y-1.5 transition-all duration-300 opacity-40 scale-90" style="color: #8b5cf6;">
                             <div class="w-8 h-8 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-500 font-bold text-xs shadow-sm">2</div>
-                            <span class="text-[10px] font-bold text-slate-655 font-sans">Diagnostics</span>
+                            <span class="text-[10px] font-bold text-slate-600 font-sans">Diagnostics</span>
                         </div>
 
                         <div id="node-routing" class="pathway-node flex flex-col items-center space-y-1.5 transition-all duration-300 opacity-40 scale-90" style="color: #ea580c;">
-                            <div class="w-8 h-8 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-655 font-bold text-xs shadow-sm">3</div>
-                            <span class="text-[10px] font-bold text-slate-655 font-sans">Routing</span>
+                            <div class="w-8 h-8 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-600 font-bold text-xs shadow-sm">3</div>
+                            <span class="text-[10px] font-bold text-slate-600 font-sans">Routing</span>
                         </div>
 
                         <div id="node-matchmaking" class="pathway-node flex flex-col items-center space-y-1.5 transition-all duration-300 opacity-40 scale-90" style="color: #10b981;">
                             <div class="w-8 h-8 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-500 font-bold text-xs shadow-sm">4</div>
-                            <span class="text-[10px] font-bold text-slate-655 font-sans">Matchmaking</span>
+                            <span class="text-[10px] font-bold text-slate-600 font-sans">Matchmaking</span>
                         </div>
                     </div>
                 </div>
@@ -1158,7 +1138,7 @@
                         <span id="detail-readiness-chip" class="inline-block mt-0.5 ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
                     </div>
                 </div>
-                <button onclick="closeTalentDetailModal()" class="text-slate-400 hover:text-slate-650 p-1 rounded-lg hover:bg-slate-100 transition-colors font-bold">
+                <button onclick="closeTalentDetailModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors font-bold">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
@@ -1199,10 +1179,10 @@
                 <div class="space-y-4 bg-gradient-to-br from-indigo-50/50 via-slate-50 to-blue-50/30 p-5 rounded-2xl border border-indigo-100/80">
                     <div class="flex items-center justify-between border-b border-slate-200/60 pb-2">
                         <div class="flex items-center space-x-2">
-                            <span class="w-1.5 h-5 bg-indigo-650 rounded-full animate-pulse"></span>
+                            <span class="w-1.5 h-5 bg-indigo-600 rounded-full animate-pulse"></span>
                             <h4 class="font-outfit font-bold text-sm text-slate-800">Explainable AI Matchmaking Analysis</h4>
                         </div>
-                        <span class="text-[9px] bg-indigo-100/85 text-indigo-850 font-black px-2.5 py-0.5 rounded-full uppercase border border-indigo-200/50">
+                        <span class="text-[9px] bg-indigo-100/85 text-indigo-800 font-black px-2.5 py-0.5 rounded-full uppercase border border-indigo-200/50">
                             Predictive Agent Logic
                         </span>
                     </div>
@@ -1217,7 +1197,7 @@
                                 <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 Strengths & Match Drivers
                             </h5>
-                            <div class="bg-white border border-slate-150 rounded-xl p-3.5 space-y-2 shadow-sm" id="detail-match-drivers">
+                            <div class="bg-white border border-slate-100 rounded-xl p-3.5 space-y-2 shadow-sm" id="detail-match-drivers">
                                 <!-- Loaded dynamically -->
                             </div>
                         </div>
@@ -1226,7 +1206,7 @@
                                 <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                                 Recommended Bridging Strategy
                             </h5>
-                            <div class="bg-white border border-slate-150 rounded-xl p-3.5 space-y-2 shadow-sm" id="detail-bridging-strategy">
+                            <div class="bg-white border border-slate-100 rounded-xl p-3.5 space-y-2 shadow-sm" id="detail-bridging-strategy">
                                 <!-- Loaded dynamically -->
                             </div>
                         </div>
@@ -1253,7 +1233,7 @@
                             <span class="w-1.5 h-5 bg-emerald-600 rounded-full animate-pulse"></span>
                             <h4 class="font-outfit font-bold text-sm text-slate-800">Top Best-Fit Roles <span id="detail-topmatch-company" class="text-slate-400 font-medium"></span></h4>
                         </div>
-                        <span class="text-[9px] bg-emerald-100/85 text-emerald-850 font-black px-2.5 py-0.5 rounded-full uppercase border border-emerald-200/50">Same Company</span>
+                        <span class="text-[9px] bg-emerald-100/85 text-emerald-800 font-black px-2.5 py-0.5 rounded-full uppercase border border-emerald-200/50">Same Company</span>
                     </div>
                     <div id="detail-top-matches" class="space-y-3">
                         <p class="text-slate-400 italic text-xs text-center py-4">Ranking roles…</p>
@@ -1274,13 +1254,13 @@
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center font-sans text-xs">
                         <div class="space-y-2">
-                            <label class="font-extrabold text-slate-550 uppercase tracking-wider block text-[10px]">Select Target Career Goal</label>
-                            <select id="detail-career-goal" onchange="simulateCareerPath()" class="w-full bg-white border border-slate-250 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
+                            <label class="font-extrabold text-slate-500 uppercase tracking-wider block text-[10px]">Select Target Career Goal</label>
+                            <select id="detail-career-goal" onchange="simulateCareerPath()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
                                 <option value="">-- Choose a same-company role --</option>
                             </select>
                         </div>
                         
-                        <div class="md:col-span-2 bg-white border border-slate-150 rounded-xl p-4 shadow-sm min-h-[90px] flex items-center justify-center" id="detail-career-simulation-result">
+                        <div class="md:col-span-2 bg-white border border-slate-100 rounded-xl p-4 shadow-sm min-h-[90px] flex items-center justify-center" id="detail-career-simulation-result">
                             <p class="text-slate-400 italic text-center">Select a target career goal to calculate progression vectors.</p>
                         </div>
                     </div>
@@ -1311,7 +1291,7 @@
         <div class="bg-white border border-slate-200 max-w-md w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col">
             <div class="p-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
                 <h3 class="font-outfit font-bold text-lg text-slate-800">L&D Admin: Override Learning Path</h3>
-                <button onclick="closeModifyPathwayModal()" class="text-slate-400 hover:text-slate-650 p-1 rounded-lg hover:bg-slate-100 transition-colors font-bold">
+                <button onclick="closeModifyPathwayModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors font-bold">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
@@ -1587,7 +1567,7 @@
                 author: "Dr. Gerard Santiago",
                 role: "Dean of Academic Affairs · iPeople",
                 avatar: "GS",
-                avatarBg: "bg-indigo-650",
+                avatarBg: "bg-indigo-600",
                 timestamp: "5 hours ago",
                 message: "Proposed alignment for curriculum gap GAP001: realigning BS CS syllabus course PHIL104 - Ethics to BPI's Ethical Data Modeling & Governance descriptors. Synergy at work! 🤝📚",
                 likes: 8,
@@ -1634,6 +1614,16 @@
             const toastTitle = document.getElementById('toast-title');
             const toastMsg = document.getElementById('toast-msg');
 
+            // Cancel timers left over from a PREVIOUS toast. Several actions fire
+            // two toasts back to back (applyPathwayOverride sends "Pathway updated"
+            // then "Readiness updated"), and the first call's 4s hide timer used to
+            // fire while the SECOND toast was still on screen -- hiding it early,
+            // and in the worst ordering leaving the element stuck with `hidden`
+            // applied while the fade-in classes said it was visible.
+            if (toast._hideTimer) clearTimeout(toast._hideTimer);
+            if (toast._showTimer) clearTimeout(toast._showTimer);
+            if (toast._removeTimer) clearTimeout(toast._removeTimer);
+
             toastTitle.innerText = title;
             toastMsg.innerText = message;
 
@@ -1646,15 +1636,15 @@
             }
 
             toast.classList.remove('hidden');
-            setTimeout(() => {
+            toast._showTimer = setTimeout(() => {
                 toast.classList.remove('translate-y-10', 'opacity-0');
                 toast.classList.add('translate-y-0', 'opacity-100');
             }, 50);
 
-            setTimeout(() => {
+            toast._hideTimer = setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-10', 'opacity-0');
-                setTimeout(() => toast.classList.add('hidden'), 300);
+                toast._removeTimer = setTimeout(() => toast.classList.add('hidden'), 300);
             }, 4000);
         }
 
@@ -1747,7 +1737,7 @@
                 }
                 if (headerAvatar) {
                     headerAvatar.innerText = "GC";
-                    headerAvatar.className = "w-8 h-8 rounded-full bg-indigo-650 text-white font-extrabold text-xs flex items-center justify-center shadow-sm select-none cursor-pointer";
+                    headerAvatar.className = "w-8 h-8 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shadow-sm select-none cursor-pointer";
                 }
                 loadTalentView();
             }
@@ -1812,7 +1802,7 @@
                         <div class="border-t border-slate-100 pt-3 mt-3 space-y-2">
                             <span class="text-[10px] text-slate-400 font-bold uppercase block">Comments</span>
                             ${post.comments.map(c => `
-                                <div class="bg-slate-50 rounded-lg p-2.5 text-xs space-y-1 border border-slate-150">
+                                <div class="bg-slate-50 rounded-lg p-2.5 text-xs space-y-1 border border-slate-100">
                                     <div class="flex justify-between items-center font-bold text-slate-800">
                                         <span>${c.author}</span>
                                     </div>
@@ -1829,7 +1819,7 @@
                     inlineActionBtn = `
                         <div class="pt-2">
                             <button onclick="proposeCurriculumUpdate('GAP001')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg font-bold text-[10px] flex items-center gap-1.5 shadow-sm">
-                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-650"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
                                 Realign Curriculum Gap Directly
                             </button>
                         </div>
@@ -1962,7 +1952,7 @@
                     row.innerHTML = `
                         <span class="absolute -left-[41px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white ${dotColor} flex items-center justify-center"></span>
                         <span class="text-[10px] text-slate-400 font-bold">${act.timestamp}</span>
-                        <p class="text-xs text-slate-655 font-medium">${act.message}</p>
+                        <p class="text-xs text-slate-600 font-medium">${act.message}</p>
                     `;
                     activitiesContainer.appendChild(row);
                 });
@@ -1997,11 +1987,11 @@
                     let notesStyle = "text-slate-500";
 
                     if (week.status === "Done") {
-                        statusStyle = "bg-slate-100 text-slate-550 border-slate-250";
+                        statusStyle = "bg-slate-100 text-slate-500 border-slate-200";
                         cardBg = "bg-slate-50/70 border-slate-200 opacity-80 shadow-inner";
                     } else if (week.status === "Active") {
-                        statusStyle = "bg-amber-100 text-amber-850 border-amber-200 animate-pulse";
-                        cardBg = "bg-amber-50/20 border-amber-350 shadow-sm shadow-amber-500/5";
+                        statusStyle = "bg-amber-100 text-amber-800 border-amber-200 animate-pulse";
+                        cardBg = "bg-amber-50/20 border-amber-300 shadow-sm shadow-amber-500/5";
                     } else if (week.status === "Ready") {
                         statusStyle = "bg-blue-100 text-blue-800 border-blue-200";
                         cardBg = "bg-blue-50/20 border-blue-300";
@@ -2299,37 +2289,59 @@
             }
         }
 
+        // Workforce status bar chart.
+        //
+        // The five stages below are the ONLY statuses TalentRoster.status ever
+        // holds -- verified against the seed data and every assignment in app.py.
+        // There is deliberately no separate "Deployed" bar: REDEPLOYED *is* the
+        // deployed state (deploy_talent sets it), so a sixth category would be a
+        // label with nothing behind it.
+        //
+        // Counts arrive from /ld/metrics, computed straight off TalentRoster --
+        // the same rows and same column the Admin page edits. No status logic is
+        // duplicated here, so the chart cannot disagree with Admin.
         function renderPipelineFunnel(funnel) {
             const container = document.getElementById('funnel-container');
+            if (!container) return;
             container.innerHTML = '';
-            
+
+            // Three bars, because three states is what the workflow supports.
+            // ASSESSING and TARGETING were retired: nothing ever assigned them,
+            // so they could only ever be left, never entered.
             const stages = [
-                { key: 'Assessing', name: 'Assessing', color: 'bg-[#EA580C]' },
-                { key: 'Targeting', name: 'Targeting', color: 'bg-[#A855F7]' },
-                { key: 'Training', name: 'Training', color: 'bg-[#2563EB]' },
-                { key: 'Deployment Ready', name: 'Deployment Ready', color: 'bg-[#06B6D4]' },
-                { key: 'Redeployed', name: 'Redeployed', color: 'bg-[#16A34A]' }
+                { key: 'Training',         name: 'In training',      bar: 'bg-[#2563EB]', tint: 'bg-blue-50',    hint: 'Below 80% readiness, or more than one gap left' },
+                { key: 'Deployment Ready', name: 'Deployment ready', bar: 'bg-[#06B6D4]', tint: 'bg-cyan-50',    hint: 'Auto-promoted at 80%+ readiness with at most one gap' },
+                { key: 'Redeployed',       name: 'Deployed',         bar: 'bg-[#16A34A]', tint: 'bg-emerald-50', hint: 'Placed into a BU requisition via Deploy' }
             ];
 
-            const maxCount = Math.max(...stages.map(s => funnel[s.key] || 0), 1);
+            const counts = stages.map(st => funnel[st.key] || 0);
+            const total = counts.reduce((a, b) => a + b, 0);
+            const maxCount = Math.max(...counts, 1);
 
-            stages.forEach(stage => {
-                const count = funnel[stage.key] || 0;
-                // Proportional width calculation
-                const widthPct = 40 + (count / maxCount) * 60;
-                
-                const pill = document.createElement('div');
-                pill.className = `${stage.color} text-white text-center py-2 px-4 rounded-xl shadow-sm transition-all duration-500 mx-auto select-none flex flex-col justify-center items-center`;
-                pill.style.width = `${widthPct}%`;
-                pill.style.minWidth = '120px';
-                
-                pill.innerHTML = `
-                    <span class="text-xs font-bold tracking-tight">${stage.name}</span>
-                    <span class="text-[10px] opacity-90 font-medium">${count} ${count === 1 ? 'talent' : 'talents'}</span>
-                `;
-                
-                container.appendChild(pill);
+            const totalEl = document.getElementById('funnel-total');
+            if (totalEl) totalEl.innerText = `${total} total`;
+
+            stages.forEach((stage, i) => {
+                const count = counts[i];
+                // Width is proportional to the LARGEST stage, not to the total, so
+                // small stages stay legible instead of collapsing to a sliver.
+                const pct = count === 0 ? 0 : Math.max(8, (count / maxCount) * 100);
+                const row = document.createElement('div');
+                row.className = 'select-none';
+                row.innerHTML = `
+                    <div class="flex items-baseline justify-between mb-1">
+                        <span class="text-[11px] font-semibold text-slate-600 cursor-help" title="${stage.hint}">${stage.name}</span>
+                        <span class="text-[11px] font-bold ${count === 0 ? 'text-slate-300' : 'text-slate-800'}">${count}</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full ${stage.tint} overflow-hidden">
+                        <div class="h-full ${stage.bar} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+                    </div>`;
+                container.appendChild(row);
             });
+
+            if (total === 0) {
+                container.innerHTML = '<p class="text-[11px] text-slate-400 py-4 text-center">No candidates yet.</p>';
+            }
         }
 
         async function loadTalents() {
@@ -2382,7 +2394,7 @@
                                 <h5 onclick="viewTalentProfile('${t.id}')" class="font-bold text-sm text-slate-800 hover:text-blue-600 cursor-pointer transition-colors leading-tight font-sans">
                                      ${t.name}
                                 </h5>
-                                <p class="text-xs text-slate-550 mt-0.5 font-sans">
+                                <p class="text-xs text-slate-500 mt-0.5 font-sans">
                                     ${t.role} · <span class="text-[10px] text-slate-400 font-bold uppercase">${t.target_bu}</span>
                                 </p>
                             </div>
@@ -2424,7 +2436,7 @@
             const target = document.getElementById('gemini-content-target');
             if (target) {
                 target.innerHTML = `
-                    <div class="flex items-center space-x-3 text-slate-505 text-sm p-4">
+                    <div class="flex items-center space-x-3 text-slate-500 text-sm p-4">
                         <svg class="animate-spin h-5 w-5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -2535,19 +2547,11 @@
 
             if (isHidden) {
                 try {
-                    const resAssessing = await fetch(API_BASE + "/api/v1/ld/talents?status=ASSESSING");
-                    const resTargeting = await fetch(API_BASE + "/api/v1/ld/talents?status=TARGETING");
-                    const resTraining = await fetch(API_BASE + "/api/v1/ld/talents?status=TRAINING");
-                    const resReady = await fetch(API_BASE + "/api/v1/ld/talents?status=DEPLOYMENT_READY");
-                    const resRedeployed = await fetch(API_BASE + "/api/v1/ld/talents?status=REDEPLOYED");
-
-                    const assessing = await resAssessing.json();
-                    const targeting = await resTargeting.json();
-                    const training = await resTraining.json();
-                    const ready = await resReady.json();
-                    const redeployed = await resRedeployed.json();
-
-                    const all = [...assessing, ...targeting, ...training, ...ready, ...redeployed];
+                    // One request for the whole roster. This used to be five
+                    // sequential fetches, one per status -- two of which asked
+                    // for statuses that no longer exist.
+                    const resAll = await fetch(API_BASE + "/api/v1/ld/talents?status=");
+                    const all = await resAll.json();
                     const tbody = document.getElementById('all-pipeline-table');
                     tbody.innerHTML = '';
 
@@ -2561,7 +2565,7 @@
                         tr.className = "hover:bg-slate-50 transition-colors border-b border-slate-100";
 
                         let selectHTML = `
-                            <select onchange="handleRowAction(this, '${t.id}', '${t.name}')" class="bg-white border border-slate-200 text-slate-850 font-sans text-xs font-semibold px-2 py-1 rounded-lg focus:outline-none focus:border-slate-400 cursor-pointer">
+                            <select onchange="handleRowAction(this, '${t.id}', '${t.name}')" class="bg-white border border-slate-200 text-slate-800 font-sans text-xs font-semibold px-2 py-1 rounded-lg focus:outline-none focus:border-slate-400 cursor-pointer">
                                 <option value="" disabled selected>Actions</option>
                                 <option value="reassess">Reassess</option>
                                 <option value="override">Override</option>
@@ -2690,7 +2694,7 @@
                         <div class="flex justify-between items-start">
                             <div>
                                 <h5 class="font-outfit font-bold text-slate-800 text-sm leading-snug">${gap.course}</h5>
-                                <p class="text-[10px] text-slate-400 mt-0.5">Track: <span class="font-semibold text-slate-600">${gap.track}</span> &mdash; Target: <span class="text-indigo-650 font-bold">${gap.bu_target}</span></p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Track: <span class="font-semibold text-slate-600">${gap.track}</span> &mdash; Target: <span class="text-indigo-600 font-bold">${gap.bu_target}</span></p>
                             </div>
                             <span class="text-[10px] font-bold px-2 py-0.5 bg-rose-50 text-rose-600 border border-rose-200 rounded">
                                 ${gap.coverage}% Map
@@ -2698,7 +2702,7 @@
                         </div>
                         <div class="border-t border-slate-200 pt-2 text-[11px] space-y-1">
                             <span class="text-slate-400 uppercase font-extrabold text-[9px] tracking-wider">Unmapped Competencies</span>
-                            <p class="text-slate-655 font-medium leading-relaxed">${gap.skills_missing}</p>
+                            <p class="text-slate-600 font-medium leading-relaxed">${gap.skills_missing}</p>
                         </div>
                         ${actionButtonHTML}
                     `;
@@ -2733,7 +2737,7 @@
                         author: "Dr. Gerard Santiago",
                         role: "Dean of Academic Affairs · iPeople",
                         avatar: "GS",
-                        avatarBg: "bg-indigo-650",
+                        avatarBg: "bg-indigo-600",
                         timestamp: "Just now",
                         message: `Submitted a curriculum realignment proposal to sync BS Computer Science curriculum with corporate frameworks. standardizing outcomes for Ethical Modeling gaps. 🎓📚`,
                         likes: 0,
@@ -2816,19 +2820,9 @@
 
         async function loadAdminTalents() {
             try {
-                const resAssessing = await fetch(API_BASE + "/api/v1/ld/talents?status=ASSESSING");
-                const resTargeting = await fetch(API_BASE + "/api/v1/ld/talents?status=TARGETING");
-                const resTraining = await fetch(API_BASE + "/api/v1/ld/talents?status=TRAINING");
-                const resReady = await fetch(API_BASE + "/api/v1/ld/talents?status=DEPLOYMENT_READY");
-                const resRedeployed = await fetch(API_BASE + "/api/v1/ld/talents?status=REDEPLOYED");
-
-                const assessing = await resAssessing.json();
-                const targeting = await resTargeting.json();
-                const training = await resTraining.json();
-                const ready = await resReady.json();
-                const redeployed = await resRedeployed.json();
-
-                const all = [...assessing, ...targeting, ...training, ...ready, ...redeployed];
+                // One request for the whole roster (was five sequential ones).
+                const resAll = await fetch(API_BASE + "/api/v1/ld/talents?status=");
+                const all = await resAll.json();
                 const tbody = document.getElementById('admin-talents-table-body');
                 if (tbody) {
                     tbody.innerHTML = '';
@@ -2850,6 +2844,7 @@
                                 <button onclick="openDiagnosticFor('${t.id}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded text-[10px] font-bold text-indigo-700">View</button>
                                 <button onclick="triggerTalentReassess('${t.id}', '${t.name}')" class="px-2 py-1 bg-white hover:bg-slate-50 border border-slate-200 rounded text-[10px] font-bold text-slate-700 ml-1">Upskill</button>
                                 <button onclick="openModifyPathwayModal('${t.id}', '${t.name}')" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-[10px] font-bold text-slate-700 ml-1">Override</button>
+                                <button onclick="deleteTalent('${t.id}', '${(t.name || '').replace(/'/g, "\\'")}')" class="px-2 py-1 bg-white hover:bg-rose-50 border border-rose-200 rounded text-[10px] font-bold text-rose-600 ml-1">Delete</button>
                             </td>
                         `;
                         tbody.appendChild(tr);
@@ -2861,29 +2856,302 @@
             }
         }
 
+        // Permanently removes a candidate. Destructive and irreversible, so it
+        // confirms first -- the button sits one pixel from Override in a dense table.
+        async function deleteTalent(talentId, name) {
+            if (!confirm(`Delete ${name} (${talentId})?\n\nThis permanently removes the candidate, their skill passport and their pathway progress. This cannot be undone.`)) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/ld/talents/${talentId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Delete failed');
+                showToast('Candidate deleted', data.message || `${name} removed.`, true);
+                // Everything that counts or lists candidates has to be refreshed.
+                await Promise.all([loadAdminTalents(), loadMetrics(), loadTalents(),
+                                   loadGanttBoard(), loadAnalytics()]);
+            } catch (err) {
+                showToast('Delete failed', err.message, false);
+            }
+        }
+
+        // Moves a candidate onto a different PSF role from the Top Best-Fit Roles
+        // panel, then re-runs their evaluation and rebuilds the 4-week sprint
+        // against that role's competencies.
+        async function switchCandidateRole(talentId, role, bu, occupiesSlot) {
+            const msg = occupiesSlot
+                ? `Move this candidate into ${role}${bu ? ' @ ' + bu : ''}?\n\nOne opening is released on their current requisition and one is taken here. Vacancy counts update immediately on the Admin demand matrix.`
+                : `Move this candidate to ${role}${bu ? ' @ ' + bu : ''}?\n\nTheir competencies will be re-evaluated against this role and a new 4-week sprint generated. Existing certifications and completed competencies are kept; the current sprint schedule is cleared and restarted. No deployment slot is consumed — they are not deployed yet.`;
+            if (!confirm(msg)) return;
+            const body = { role: role };
+            if (bu) body.target_bu = bu;
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/ld/talents/${talentId}/switch_role`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Role switch failed');
+                showToast('Role switched', data.message, true);
+                document.getElementById('company-matches-modal').classList.add('hidden');
+                await Promise.all([loadAdminTalents(), loadMetrics(), loadTalents(),
+                                   loadGanttBoard(), loadAnalytics(),
+                                   loadAdminRequisitions()]);   // vacancy counts moved
+            } catch (err) {
+                showToast('Could not switch role', err.message, false);
+            }
+        }
+
+        // ================= DAY-BY-DAY PATHWAY SCHEDULE (GANTT) =================
+        // Reads /ld/schedules. Day status arrives already derived by the backend
+        // from the same competency evidence that decides week status, so this
+        // view never computes its own truth and can't disagree with Admin.
+        let ganttWeekStart = null;   // Monday of the week on screen (Date)
+        let ganttData = [];
+        let ganttSel = null;         // {tid, date}
+
+        const GANTT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+        const GANTT_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const GANTT_STYLE = {
+            done:     ['bg-emerald-100', 'border-emerald-300', 'text-emerald-800'],
+            bypassed: ['bg-indigo-100',  'border-indigo-300',  'text-indigo-800'],
+            today:    ['bg-blue-100',    'border-blue-400',    'text-blue-800'],
+            overdue:  ['bg-rose-100',    'border-rose-300',    'text-rose-800'],
+            upcoming: ['bg-slate-50',    'border-slate-200',   'text-slate-500'],
+            buffer:   ['bg-transparent', 'border-slate-200 border-dashed', 'text-slate-400']
+        };
+
+        function ganttMonday(d) {
+            const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+            x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+            return x;
+        }
+        function ganttIso(d) {
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+                 + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function ganttShift(days) {
+            ganttWeekStart.setDate(ganttWeekStart.getDate() + days);
+            ganttSel = null; renderGantt();
+        }
+        function ganttToday() { ganttWeekStart = ganttMonday(new Date()); ganttSel = null; renderGantt(); }
+
+        async function loadGanttBoard() {
+            if (!ganttWeekStart) ganttWeekStart = ganttMonday(new Date());
+            const board = document.getElementById('gantt-board');
+            if (!board) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/ld/schedules`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                ganttData = data.schedules || [];
+                renderGantt();
+            } catch (err) {
+                console.error('Gantt load failed:', err);
+                board.innerHTML = '<p class="text-[11px] text-rose-500 py-6 text-center">Could not load schedules.</p>';
+            }
+        }
+
+        function renderGantt() {
+            const board = document.getElementById('gantt-board');
+            if (!board) return;
+            const days = [];
+            for (let i = 0; i < 5; i++) {
+                const d = new Date(ganttWeekStart); d.setDate(d.getDate() + i); days.push(d);
+            }
+            const todayIso = ganttIso(new Date());
+            document.getElementById('gantt-range').innerText =
+                `${GANTT_MON[days[0].getMonth()]} ${days[0].getDate()} – ${GANTT_MON[days[4].getMonth()]} ${days[4].getDate()}, ${days[4].getFullYear()}`;
+
+            if (!ganttData.length) {
+                board.innerHTML = '<p class="text-[11px] text-slate-400 py-6 text-center">No candidates yet.</p>';
+                return;
+            }
+
+            // Flatten every scheduled day into date -> entry for O(1) lookup.
+            const byDate = {};
+            ganttData.forEach(s => {
+                if (!s.scheduled) return;
+                const m = {};
+                (s.weeks || []).forEach(w => (w.days || []).forEach(d => { m[d.date] = { d, week: w }; }));
+                byDate[s.talent_id] = m;
+            });
+
+            let html = '<div class="min-w-[640px]">';
+            html += '<div class="grid gap-1.5 mb-1.5" style="grid-template-columns:150px repeat(5,1fr);"><div></div>'
+                 + days.map(d => {
+                        const isToday = ganttIso(d) === todayIso;
+                        return `<div class="text-center text-[9px] font-bold uppercase tracking-wider py-1 rounded ${isToday ? 'bg-blue-100 text-blue-700' : 'text-slate-400'}">${GANTT_DAYS[d.getDay() === 0 ? 6 : d.getDay() - 1]} ${d.getDate()}</div>`;
+                   }).join('') + '</div>';
+
+            ganttData.forEach(s => {
+                html += '<div class="grid gap-1.5 mb-1.5 items-stretch" style="grid-template-columns:150px repeat(5,1fr);">';
+                const pct = Math.round((s.readiness_score || 0) * 100);
+                html += `<div class="flex flex-col justify-center pr-2 min-w-0">
+                            <p class="text-[11px] font-bold text-slate-800 truncate">${s.name}</p>
+                            <p class="text-[9px] text-slate-500 truncate">${s.target_bu} · ${pct}%</p>
+                         </div>`;
+
+                if (!s.scheduled) {
+                    html += `<div class="col-span-5 flex items-center justify-between gap-2 bg-slate-50 border border-dashed border-slate-200 rounded-lg px-3 py-2">
+                                <span class="text-[10px] text-slate-500">Pathway not scheduled yet.</span>
+                                <button onclick="ganttStartPathway('${s.talent_id}','${s.name.replace(/'/g, "\\'")}')" class="text-[9px] font-bold uppercase tracking-wider bg-brand-blue text-white rounded-lg px-3 py-1.5 hover:bg-blue-700 transition">Start pathway</button>
+                             </div></div>`;
+                    return;
+                }
+
+                days.forEach(d => {
+                    const iso = ganttIso(d);
+                    const hit = (byDate[s.talent_id] || {})[iso];
+                    if (!hit) { html += '<div class="rounded-lg border border-dashed border-slate-100 min-h-[42px]"></div>'; return; }
+                    const st = GANTT_STYLE[hit.d.status] || GANTT_STYLE.upcoming;
+                    const sel = ganttSel && ganttSel.tid === s.talent_id && ganttSel.date === iso;
+                    const ring = sel ? 'ring-2 ring-slate-800' : (iso === todayIso ? 'ring-1 ring-blue-400' : '');
+                    const n = (hit.d.competencies || []).length;
+                    html += `<div onclick="ganttSelectDay('${s.talent_id}','${iso}')" title="${hit.d.label}"
+                                  class="cursor-pointer rounded-lg border ${st[0]} ${st[1]} ${ring} min-h-[42px] px-1.5 py-1 flex flex-col justify-center overflow-hidden">
+                                <span class="text-[8px] font-bold uppercase tracking-wider ${st[2]} opacity-70">W${hit.week.week}${n > 1 ? ' · ' + n : ''}</span>
+                                <span class="text-[10px] ${st[2]} truncate leading-tight">${hit.d.label}</span>
+                             </div>`;
+                });
+                html += '</div>';
+            });
+            board.innerHTML = html + '</div>';
+            renderGanttDetail();
+        }
+
+        function ganttSelectDay(tid, iso) { ganttSel = { tid, date: iso }; renderGantt(); }
+
+        function renderGanttDetail() {
+            const box = document.getElementById('gantt-detail');
+            if (!box) return;
+            if (!ganttSel) { box.classList.add('hidden'); return; }
+            const s = ganttData.find(x => x.talent_id === ganttSel.tid);
+            if (!s || !s.scheduled) { box.classList.add('hidden'); return; }
+            let day = null, week = null;
+            (s.weeks || []).forEach(w => (w.days || []).forEach(d => {
+                if (d.date === ganttSel.date) { day = d; week = w; }
+            }));
+            if (!day) { box.classList.add('hidden'); return; }
+
+            const LABEL = { done: 'Completed', bypassed: 'Bypassed', today: 'Due today',
+                            overdue: 'Overdue', upcoming: 'Upcoming', buffer: 'Buffer / review' };
+            const isDone = day.status === 'done' || day.status === 'bypassed';
+            const dt = new Date(day.date + 'T00:00:00');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="flex items-start justify-between gap-3 flex-wrap">
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-bold text-slate-800">${s.name} · ${day.label}</p>
+                        <p class="text-[10px] text-slate-500">Week ${week.week} (${week.status}) · ${GANTT_DAYS[dt.getDay() === 0 ? 6 : dt.getDay() - 1]} ${GANTT_MON[dt.getMonth()]} ${dt.getDate()} · ${LABEL[day.status] || day.status}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        ${day.status === 'buffer'
+                            ? '<span class="text-[9px] text-slate-400 italic">No topic scheduled</span>'
+                            : `<button onclick="ganttToggleDay('${s.talent_id}', ${week.week}, ${isDone})" class="text-[9px] font-bold uppercase tracking-wider ${isDone ? 'bg-white border border-slate-300 text-slate-600 hover:bg-slate-50' : 'bg-emerald-600 text-white hover:bg-emerald-700'} rounded-lg px-3 py-1.5 transition">${isDone ? 'Undo completion' : 'Mark complete'}</button>`}
+                        <button onclick="ganttSel=null;renderGantt();" class="text-slate-400 hover:text-slate-700 text-sm px-1" aria-label="Close">&times;</button>
+                    </div>
+                </div>`;
+        }
+
+        async function ganttToggleDay(tid, week, isDone) {
+            const s = ganttData.find(x => x.talent_id === tid);
+            let comps = [];
+            (s.weeks || []).forEach(w => (w.days || []).forEach(d => {
+                if (d.date === ganttSel.date) comps = d.competencies || [];
+            }));
+            if (!comps.length) return;
+            try {
+                // Same endpoint the Admin week cards use. BYPASS credits, ADD
+                // withdraws; `competencies` narrows it to just this day.
+                const res = await fetch(`${API_BASE}/api/v1/ld/talents/${tid}/override_pathway`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ module_id: String(week),
+                                           action: isDone ? 'ADD' : 'BYPASS',
+                                           competencies: comps })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Request failed');
+                showToast(isDone ? 'Completion withdrawn' : 'Day completed',
+                          data.message || `${comps.length} competenc${comps.length === 1 ? 'y' : 'ies'} updated.`,
+                          true);
+                ganttSel = null;
+                // Refresh everything the credit affects, so Admin and L&D agree.
+                await Promise.all([loadGanttBoard(), loadTalents(), loadMetrics(), loadAdminTalents()]);
+            } catch (err) {
+                showToast('Update failed', err.message, false);
+            }
+        }
+
+        async function ganttStartPathway(tid, name) {
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/ld/talents/${tid}/start_pathway`, { method: 'POST' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Request failed');
+                showToast('Pathway started', data.message || `${name} scheduled.`, true);
+                ganttToday();
+                await loadGanttBoard();
+            } catch (err) {
+                showToast('Could not start pathway', err.message, false);
+            }
+        }
+
         async function loadPsfRoles() {
-            // Fill the candidate-registration "Target Role" dropdown (#reg-role) with
-            // the full PSF job-role catalog (~31 roles) served by /api/v1/psf/roles.
-            const sel = document.getElementById('reg-role');
-            if (!sel) return;
+            // Fills BOTH role dropdowns from the PSF job-role catalog (~31 roles)
+            // served by /api/v1/psf/roles:
+            //   #reg-role       -> candidate registration "Target Role"
+            //   #req-role-input -> "Publish Corporate Job Requisition"
+            // One fetch feeds both so the two lists can never drift apart.
+            const regSel = document.getElementById('reg-role');
+            const reqSel = document.getElementById('req-role-input');
+            if (!regSel && !reqSel) return;
             try {
                 const res = await fetch(`${API_BASE}/api/v1/psf/roles`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
                 const roles = (data && data.roles) ? data.roles : [];
-                if (roles.length === 0) return;   // keep the hardcoded fallback options
-                const prev = sel.value;
-                sel.innerHTML = '';
-                roles.forEach(r => {
-                    const opt = document.createElement('option');
-                    opt.value = r.role;
-                    opt.textContent = r.career_path ? `${r.role} — ${r.career_path}` : r.role;
-                    sel.appendChild(opt);
-                });
-                if (roles.some(r => r.role === prev)) sel.value = prev;
+                if (roles.length === 0) throw new Error('empty role catalog');
+
+                if (regSel) {
+                    const prev = regSel.value;
+                    regSel.innerHTML = '';
+                    roles.forEach(r => {
+                        const opt = document.createElement('option');
+                        opt.value = r.role;
+                        opt.textContent = r.career_path ? `${r.role} — ${r.career_path}` : r.role;
+                        regSel.appendChild(opt);
+                    });
+                    if (roles.some(r => r.role === prev)) regSel.value = prev;
+                }
+
+                if (reqSel) {
+                    const prev = reqSel.value;
+                    reqSel.innerHTML = '';
+                    // Placeholder keeps `required` meaningful: an untouched form
+                    // has no role selected and the browser blocks submission.
+                    const ph = document.createElement('option');
+                    ph.value = ''; ph.disabled = true; ph.selected = true;
+                    ph.textContent = 'Select a role from the PSF catalog…';
+                    reqSel.appendChild(ph);
+                    roles.forEach(r => {
+                        const opt = document.createElement('option');
+                        opt.value = r.role;
+                        // The competency count tells the admin how demanding the
+                        // role is before they publish it.
+                        const n = r.required_competencies;
+                        opt.textContent = r.career_path
+                            ? `${r.role} — ${r.career_path}${n ? ` (${n} competencies)` : ''}`
+                            : r.role;
+                        reqSel.appendChild(opt);
+                    });
+                    if (prev && roles.some(r => r.role === prev)) reqSel.value = prev;
+                }
             } catch (err) {
                 console.error('Failed to load PSF roles:', err);
-                // leave the seed-time fallback <option>s in place
+                // #reg-role keeps its seed-time fallback <option>s. #req-role-input
+                // has none, so say so plainly instead of leaving "Loading…" forever.
+                if (reqSel && reqSel.options.length <= 1) {
+                    reqSel.innerHTML =
+                        '<option value="" disabled selected>Role catalog unavailable — check the backend</option>';
+                }
             }
         }
 
@@ -2925,7 +3193,7 @@
                                     <span class="text-[9px] text-slate-400 font-bold uppercase block mt-1">${r.bu_name}</span>
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <span class="text-[9px] bg-indigo-50 text-indigo-700 border border-indigo-250 font-black px-2 py-0.5 rounded-full uppercase">
+                                    <span class="text-[9px] bg-indigo-50 text-indigo-700 border border-indigo-200 font-black px-2 py-0.5 rounded-full uppercase">
                                         ${r.vacancies} open
                                     </span>
                                     <span class="text-[9px] text-slate-400 block mt-1">${r.filled} placed</span>
@@ -3048,7 +3316,7 @@
             const skillsInput = document.getElementById('req-skills-input').value.trim();
 
             if (!role) {
-                showToast('Validation Error', 'Requisition role name is required.', false);
+                showToast('Validation Error', 'Select a requisition role from the list.', false);
                 return;
             }
 
@@ -3076,8 +3344,9 @@
                 if (res.ok) {
                     showToast('Requisition Created', `Published ${vacancies} openings for ${role} under ${buName}.`, true);
                     
-                    // Clear inputs
-                    document.getElementById('req-role-input').value = '';
+                    // Clear inputs. The role field is a <select> now, so reset it
+                    // to the placeholder option instead of assigning "".
+                    document.getElementById('req-role-input').selectedIndex = 0;
                     document.getElementById('req-vacancies-input').value = '1';
                     document.getElementById('req-skills-input').value = '';
                     
@@ -3280,7 +3549,7 @@
                         author: "AXIS Core Agent",
                         role: "AI Core Coordinator · Synergy Engine",
                         avatar: "AX",
-                        avatarBg: "bg-blue-650",
+                        avatarBg: "bg-blue-600",
                         timestamp: "Just now",
                         message: `Successfully executed autonomous matchmaking logic. Recalculated cosine similarity vectors forready candidates, projecting dynamic onboarding paths. 🤖🎯`,
                         likes: 0,
@@ -3344,7 +3613,7 @@
                             <span class="text-[9px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full uppercase tracking-wider">Evaluation Completed</span>
                             <h4 class="font-outfit font-extrabold text-base text-slate-800 tracking-tight">AI Multi-Agent Placement Findings</h4>
                         </div>
-                        <div class="flex items-center space-x-1.5 bg-indigo-50 border border-indigo-100/50 rounded-xl px-3 py-1 text-indigo-650">
+                        <div class="flex items-center space-x-1.5 bg-indigo-50 border border-indigo-100/50 rounded-xl px-3 py-1 text-indigo-600">
                             <span class="text-xs font-extrabold font-outfit uppercase">Match Confidence:</span>
                             <span class="text-sm font-extrabold font-outfit">${matchPct}%</span>
                         </div>
@@ -3359,7 +3628,7 @@
                                     <span class="text-xs font-extrabold text-slate-800">${readinessPct}%</span>
                                 </div>
                                 <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-650 h-full rounded-full" style="width: ${readinessPct}%"></div>
+                                    <div class="bg-indigo-600 h-full rounded-full" style="width: ${readinessPct}%"></div>
                                 </div>
                             </div>
                             
@@ -3370,7 +3639,7 @@
                                         ${gaps.map(gap => `<span class="text-[9px] font-bold bg-rose-50 text-rose-600 border border-rose-100 rounded px-2 py-0.5">${gap}</span>`).join('')}
                                     </div>
                                 ` : `
-                                    <span class="text-xs text-slate-550 font-medium">No critical gaps identified.</span>
+                                    <span class="text-xs text-slate-500 font-medium">No critical gaps identified.</span>
                                 `}
                             </div>
                         </div>
@@ -3378,7 +3647,7 @@
                         <div class="space-y-3 bg-slate-50/50 p-4 border border-slate-100 rounded-xl">
                             <div>
                                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Placement Recommendation</span>
-                                <p class="text-xs font-bold text-slate-705 leading-normal mt-1">${agentJustification}</p>
+                                <p class="text-xs font-bold text-slate-700 leading-normal mt-1">${agentJustification}</p>
                             </div>
                             <div class="border-t border-slate-100 pt-2">
                                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Taxonomy Mapping</span>
@@ -3389,7 +3658,7 @@
                     
                     <div class="bg-indigo-50/30 border border-indigo-100/30 rounded-xl p-4 space-y-2">
                         <div class="flex justify-between items-center">
-                            <span class="text-[10px] font-bold text-indigo-650 uppercase tracking-wider">Generated Upskilling Pathway</span>
+                            <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">Generated Upskilling Pathway</span>
                             <span class="text-[9px] text-slate-400 font-medium">4-Week Agile Sprint</span>
                         </div>
                         <p class="text-[11px] text-slate-600 italic leading-relaxed">"${routingRationale}"</p>
@@ -3397,7 +3666,7 @@
                         ${pathwayWeeks.length > 0 ? `
                             <div class="grid grid-cols-4 gap-2 pt-1.5">
                                 ${pathwayWeeks.map(w => `
-                                    <div class="p-2 rounded bg-white border border-slate-150 text-center space-y-0.5">
+                                    <div class="p-2 rounded bg-white border border-slate-100 text-center space-y-0.5">
                                         <span class="text-[9px] font-extrabold text-indigo-500 uppercase block">W${w.week}</span>
                                         <span class="text-[9px] font-bold text-slate-700 truncate block">${w.topic}</span>
                                         <span class="text-[8px] font-medium ${w.status === 'Active' ? 'text-amber-500 bg-amber-50' : 'text-slate-400 bg-slate-100'} px-1 py-0.2 rounded">${w.status}</span>
@@ -3476,7 +3745,7 @@
             
             visualWorkspace.innerHTML = `
                 <div class="space-y-5 font-sans p-4">
-                    <div class="mx-auto w-12 h-12 rounded-full bg-rose-50 border border-rose-250 flex items-center justify-center text-rose-500">
+                    <div class="mx-auto w-12 h-12 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-500">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                         </svg>
@@ -3484,20 +3753,20 @@
                     
                     <div class="space-y-1.5">
                         <h4 class="font-outfit font-extrabold text-base text-rose-800 tracking-tight">Model Pipeline Execution Failed</h4>
-                        <p class="text-xs text-slate-555 max-w-md mx-auto leading-relaxed">${errorMessage}</p>
+                        <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">${errorMessage}</p>
                     </div>
                     
                     <div class="bg-rose-50/50 border border-rose-100 rounded-xl p-3 text-left space-y-1">
                         <span class="text-[9px] font-extrabold text-rose-600 uppercase tracking-wider block">Recommended Actions:</span>
                         <ul class="text-[10px] text-slate-600 list-disc list-inside space-y-0.5">
-                            <li>Check if your local Ollama instance is active and running.</li>
-                            <li>Run <code>python src/axis_talent_intelligence/utils/setup_model.py</code> to verify model files.</li>
-                            <li>Confirm local model connection details in backend settings.</li>
+                            <li>Check that <code>OPENROUTER_API_KEY</code> is set in your <code>.env</code> file.</li>
+                            <li>Confirm your OpenRouter account has remaining credit at <code>openrouter.ai/credits</code>.</li>
+                            <li>Verify <code>OPENROUTER_MODEL</code> names a model your key can access.</li>
                         </ul>
                     </div>
                     
                     <div class="flex justify-center pt-2 space-x-3">
-                        <button onclick="runMatchmakingAction(event)" class="text-xs bg-indigo-650 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl transition-colors">
+                        <button onclick="runMatchmakingAction(event)" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl transition-colors">
                             Retry Evaluation
                         </button>
                         <button onclick="closeAgentLifecycleModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl transition-colors border border-slate-200">
@@ -3633,7 +3902,7 @@
                         author: "AXIS Ingestion Bot",
                         role: "Data Pipeline · Scraping Service",
                         avatar: "IB",
-                        avatarBg: "bg-teal-650",
+                        avatarBg: "bg-teal-600",
                         timestamp: "Just now",
                         message: `Successfully executed public career portal scraper. Ingested ${data.data.length} active vacancies into AXIS persistent store. Standardized skills mapped to database. 🕷️💻`,
                         likes: 0,
@@ -3665,12 +3934,12 @@
                 .replace(/# (.*)/g, '<h2 class="text-lg font-bold text-slate-900 mt-6 mb-4">$1</h2>')
                 .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-slate-900">$1</strong>')
                 .replace(/\*(.*?)\*/g, '<em class="italic text-slate-700">$1</em>')
-                .replace(/`([^`]+)`/g, '<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono text-indigo-650">$1</code>')
-                .replace(/^- (.*)/gm, '<li class="list-disc ml-5 text-slate-655 text-xs my-1">$1</li>');
+                .replace(/`([^`]+)`/g, '<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono text-indigo-600">$1</code>')
+                .replace(/^- (.*)/gm, '<li class="list-disc ml-5 text-slate-600 text-xs my-1">$1</li>');
             html = html.replace(/(<li class="list-disc ml-5.*<\/li>)+/g, '<ul class="my-2 space-y-1">$1</ul>');
             html = html.split('\n\n').map(p => {
                 if (p.trim().startsWith('<h') || p.trim().startsWith('<ul') || p.trim().startsWith('<li')) return p;
-                return `<p class="text-xs md:text-sm text-slate-655 leading-relaxed mb-3">${p.replace(/\n/g, '<br>')}</p>`;
+                return `<p class="text-xs md:text-sm text-slate-600 leading-relaxed mb-3">${p.replace(/\n/g, '<br>')}</p>`;
             }).join('');
             return html;
         }
@@ -3743,8 +4012,8 @@
                     const curL = row.current_level  != null ? row.current_level  : Math.round((row.current  || 0) / 4 * 6);
                     const isMet = curL >= reqL;
                     const statusBadge = isMet
-                        ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-250 px-2.5 py-0.5 rounded-full font-bold">Met</span>`
-                        : `<span class="bg-rose-50 text-rose-700 border border-rose-250 px-2.5 py-0.5 rounded-full font-bold">Needs development</span>`;
+                        ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">Met</span>`
+                        : `<span class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full font-bold">Needs development</span>`;
 
                     const tr = document.createElement('tr');
                     tr.className = "hover:bg-indigo-50/40 transition-colors border-b border-slate-200/60 cursor-pointer";
@@ -3753,8 +4022,8 @@
                     tr.innerHTML = `
                         <td class="p-3 font-semibold text-slate-700">${row.name}
                             <span class="ml-1 text-slate-300 group-hover:text-indigo-400">&#9432;</span></td>
-                        <td class="p-3 text-center text-slate-505 font-bold">${levelWord(reqL)}</td>
-                        <td class="p-3 text-center text-slate-850 font-bold">${levelWord(curL)}</td>
+                        <td class="p-3 text-center text-slate-500 font-bold">${levelWord(reqL)}</td>
+                        <td class="p-3 text-center text-slate-800 font-bold">${levelWord(curL)}</td>
                         <td class="p-3 text-right">${statusBadge}</td>
                     `;
                     gapsTable.appendChild(tr);
@@ -3770,7 +4039,7 @@
                             Verified competencies: <span class="font-bold text-slate-800">${skillsText}</span>.
                         </p>
                         <p class="text-slate-600 leading-relaxed mt-1">
-                            The candidate's score matches <span class="font-bold text-indigo-650">${Math.round(passport.readiness_score * 100)}%</span> of the benchmark required for the <span class="font-bold text-slate-800">${passport.role}</span> role at <span class="font-bold text-slate-800">${passport.target_bu}</span>.
+                            The candidate's score matches <span class="font-bold text-indigo-600">${Math.round(passport.readiness_score * 100)}%</span> of the benchmark required for the <span class="font-bold text-slate-800">${passport.role}</span> role at <span class="font-bold text-slate-800">${passport.target_bu}</span>.
                         </p>
                     `;
 
@@ -3798,7 +4067,7 @@
 
                 pathway.forEach(week => {
                     let statusStyle = "";
-                    let cardBg = "bg-white border-slate-250";
+                    let cardBg = "bg-white border-slate-200";
                     let notesStyle = "text-slate-500";
                     // "Done" and "Bypassed" both mean every competency in the
                     // module is met; only then is there credit to withdraw.
@@ -3978,7 +4247,7 @@
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Placement Match</span>
                     ${staleBadge}
-                    <span class="text-xs text-slate-700 font-semibold truncate">${role} @ ${bu}${conf !== null ? ` · <span class="text-indigo-650 font-bold">${conf}%</span>` : ''}</span>
+                    <span class="text-xs text-slate-700 font-semibold truncate">${role} @ ${bu}${conf !== null ? ` · <span class="text-indigo-600 font-bold">${conf}%</span>` : ''}</span>
                 </div>
                 <button id="detail-rematch-btn" onclick="rematchTalent('${id}', '${(name||'').replace(/'/g,"\\'")}')"
                     title="Re-ranks placement: refreshes Top Best-Fit Roles and Top 3 Alternatives. Does not change readiness or the learning pathway."
@@ -4039,7 +4308,7 @@
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Placement Match</span>
                     ${staleBadge}
-                    <span class="text-xs text-slate-700 font-semibold truncate">${role} @ ${bu}${conf !== null ? ` · <span class="text-indigo-650 font-bold">${conf}%</span>` : ''}</span>
+                    <span class="text-xs text-slate-700 font-semibold truncate">${role} @ ${bu}${conf !== null ? ` · <span class="text-indigo-600 font-bold">${conf}%</span>` : ''}</span>
                 </div>
                 <button id="detail-rematch-btn" onclick="rematchTalent('${id}', '${(name||'').replace(/'/g,"\\'")}')"
                     title="Re-ranks placement: refreshes Top Best-Fit Roles and Top 3 Alternatives. Does not change readiness or the learning pathway."
@@ -4374,7 +4643,7 @@
                     if (el) {
                         // Make active
                         el.className = "bg-indigo-50/70 border-indigo-500 rounded-xl p-4 flex flex-col items-center text-center space-y-2 transition-all duration-300 scale-105 shadow-md";
-                        el.querySelector('.node-icon').className = "w-8 h-8 rounded-full bg-indigo-650 text-white font-bold flex items-center justify-center text-[10px] node-icon animate-pulse";
+                        el.querySelector('.node-icon').className = "w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-[10px] node-icon animate-pulse";
                     }
                     
                     // Revert previous node if not last
@@ -4578,7 +4847,7 @@
             resultBox.innerHTML = `
                 <div class="w-full space-y-3 font-sans text-xs">
                     <div class="flex justify-between items-center text-[10px]">
-                        <span class="font-extrabold text-slate-550 uppercase">Current fit for ${m.role}:</span>
+                        <span class="font-extrabold text-slate-500 uppercase">Current fit for ${m.role}:</span>
                         <span class="px-2 py-0.5 ${b[0]} border ${b[2]} ${b[1]} rounded-full font-bold uppercase">${m.fit_pct}% now</span>
                     </div>
                     <div class="relative flex justify-between items-center gap-2 pt-2 border-t border-slate-100">
@@ -4701,16 +4970,16 @@
                     const data = await res.json();
                     
                     // Backend status
-                    backendStatusEl.className = "flex items-center gap-1.5 font-semibold text-emerald-655";
+                    backendStatusEl.className = "flex items-center gap-1.5 font-semibold text-emerald-600";
                     backendStatusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Backend';
                     
                     // Helper to update elements based on status
                     const updateStatus = (el, name, status) => {
                         if (status === "online") {
-                            el.className = "flex items-center gap-1.5 font-semibold text-emerald-655";
+                            el.className = "flex items-center gap-1.5 font-semibold text-emerald-600";
                             el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${name}`;
                         } else if (status === "offline") {
-                            el.className = "flex items-center gap-1.5 font-semibold text-rose-655 animate-pulse";
+                            el.className = "flex items-center gap-1.5 font-semibold text-rose-600 animate-pulse";
                             el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> ${name} (Offline)`;
                         } else {
                             el.className = "flex items-center gap-1.5 font-semibold text-amber-600";
@@ -4727,7 +4996,7 @@
                 }
             } catch (err) {
                 // Set all to offline
-                backendStatusEl.className = "flex items-center gap-1.5 font-semibold text-rose-655 animate-pulse";
+                backendStatusEl.className = "flex items-center gap-1.5 font-semibold text-rose-600 animate-pulse";
                 backendStatusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Backend (Offline)';
                 
                 openrouterStatusEl.className = "flex items-center gap-1.5 font-semibold text-slate-400";
@@ -4741,13 +5010,14 @@
             await axisInitGate();
             switchPortalPersona('L&D');
             loadPsfRoles();
+            loadGanttBoard();
             checkApiStatuses();
             setInterval(checkApiStatuses, 30000);
         });
     </script>
 <!-- ---------- COMPETENCY EXPLANATION POPOVER ---------- -->
-<div id="competency-explain-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-150 max-h-[85vh] overflow-hidden flex flex-col">
+<div id="competency-explain-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-100 max-h-[85vh] overflow-hidden flex flex-col">
     <div class="flex justify-between items-start px-6 pt-5 pb-4 border-b border-slate-100">
       <div>
         <h3 id="ce-title" class="text-base font-bold text-slate-800">Competency</h3>
@@ -4813,8 +5083,8 @@ function showCompetencyExplain(row) {
 </script>
 
 <!-- ---------- COMPANY MATCHES POPUP ---------- -->
-<div id="company-matches-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-150 max-h-[88vh] overflow-hidden flex flex-col">
+<div id="company-matches-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-100 max-h-[88vh] overflow-hidden flex flex-col">
     <div class="flex justify-between items-start px-6 pt-5 pb-4 border-b border-slate-100">
       <div>
         <h3 id="cm-title" class="text-base font-bold text-slate-800">Best-fit roles</h3>
@@ -4843,10 +5113,41 @@ function _cmGapChips(gaps) {
 }
 function _cmCard(m, opts) {
   opts = opts || {};
+  // opts.talentId lets a card switch the candidate onto that role. Omitted on
+  // the primary card: they are already on it, so there is nothing to move to.
   const band = _cmBand(m.fit);
   const met = (m.met && m.met.length)
     ? `<span class="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">&#10003; ${m.met.length} met</span>` : '';
   const ring = opts.primary ? 'border-2 border-indigo-400' : 'border border-slate-200';
+  // Move action. Two different operations depending on the candidate:
+  //   occupiesSlot  -> they are DEPLOYED, so this is a real slot transfer:
+  //                    one opening returns to their current requisition and one
+  //                    is consumed here. Blocked when this requisition is full.
+  //   otherwise     -> they are still training, so this only re-targets them and
+  //                    consumes nothing. A fully-staffed role is still a valid
+  //                    thing to train toward, so it stays clickable.
+  const slots = m.slots || {};
+  const occupies = !!opts.occupiesSlot;
+  const blocked = occupies && (slots.full || !slots.has_req);
+  let switchBtn = '';
+  if (opts.talentId && !opts.primary) {
+    const cap = slots.has_req
+      ? (slots.full
+          ? `<span class="text-[11px] font-semibold text-rose-600">Full &middot; ${slots.total}/${slots.total} placed</span>`
+          : `<span class="text-[11px] font-semibold text-emerald-700">${slots.open} of ${slots.total} open</span>`)
+      : `<span class="text-[11px] font-semibold text-slate-400">No active requisition</span>`;
+    const label = occupies ? 'Move into this opening' : 'Move to this role &amp; re-evaluate';
+    const btn = blocked
+      ? `<button disabled title="${slots.has_req ? 'This requisition is fully staffed.' : 'No active requisition for this role.'}"
+                 class="text-[11px] font-bold bg-slate-100 text-slate-400 px-3 py-1.5 rounded-lg cursor-not-allowed border border-slate-200">
+           ${slots.has_req ? 'Full' : 'Unavailable'}
+         </button>`
+      : `<button onclick="switchCandidateRole('${opts.talentId}', ${JSON.stringify(m.role)}, ${JSON.stringify(m.bu || opts.bu || '')}, ${occupies})"
+                 class="text-[11px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg transition-colors">
+           ${label}
+         </button>`;
+    switchBtn = `<div class="mt-3 pt-2.5 border-t border-slate-100 flex justify-between items-center gap-2">${cap}${btn}</div>`;
+  }
   const tag = opts.primary
     ? `<span class="text-[10px] uppercase tracking-wide font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Your target · continue</span>`
     : '';
@@ -4859,6 +5160,7 @@ function _cmCard(m, opts) {
       <p class="text-xs text-slate-500 mb-2">${m.career_path}</p>
       <p class="text-[13px] text-slate-700 leading-relaxed mb-2.5">${m.summary}</p>
       <div class="flex flex-wrap gap-1.5">${_cmGapChips(m.gaps)}${met}</div>
+      ${switchBtn}
     </div>`;
 }
 async function showCompanyMatches(talentId) {
@@ -4878,7 +5180,7 @@ async function showCompanyMatches(talentId) {
     // 1) The declared role stays front and centre — "you want this, here's your standing".
     if (data.declared_fit) {
       html += `<p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-1">Selected role</p>`;
-      html += _cmCard(data.declared_fit, { primary: true });
+      html += _cmCard(data.declared_fit, { primary: true, talentId: talentId, occupiesSlot: data.occupies_slot });
       html += `<div class="flex items-center gap-2 my-3"><div class="flex-1 h-px bg-slate-200"></div>
                  <span class="text-[11px] text-slate-400 font-semibold">You may continue with this — or consider these alternatives</span>
                  <div class="flex-1 h-px bg-slate-200"></div></div>`;
@@ -4894,7 +5196,7 @@ async function showCompanyMatches(talentId) {
       if (data.mode === 'closest' && data.reason) {
         html += `<p class="text-[12px] text-amber-700 bg-amber-50 rounded-lg px-3 py-2 mb-2">${data.reason}</p>`;
       }
-      html += data.matches.map(m => _cmCard(m)).join('');
+      html += data.matches.map(m => _cmCard(m, { talentId: talentId, bu: data.company, occupiesSlot: data.occupies_slot })).join('');
     }
     body.innerHTML = html;
   } catch (err) {
@@ -4902,6 +5204,21 @@ async function showCompanyMatches(talentId) {
   }
 }
 </script>
+
+<!-- Toast Notification Area -->
+<!-- Deliberately a direct child of <body>, NOT inside <main>: modals are
+     position:fixed overlays at z-50, and the toast used to sit at the same z-50
+     earlier in the DOM, so any open modal painted straight over it. z-[100]
+     keeps confirmations visible while a profile is open. -->
+<div id="toast" class="hidden fixed bottom-5 right-5 z-[100] transform transition-all duration-300 translate-y-10 opacity-0 bg-white border border-slate-200 rounded-xl shadow-2xl p-4 flex items-center space-x-4 max-w-md">
+    <div id="toast-icon" class="p-2 rounded-lg bg-green-50 text-green-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </div>
+    <div>
+        <p id="toast-title" class="font-bold text-sm text-slate-800">Action Completed</p>
+        <p id="toast-msg" class="text-xs text-slate-500">Successfully updated pipeline status.</p>
+    </div>
+</div>
 
 </body>
 </html>

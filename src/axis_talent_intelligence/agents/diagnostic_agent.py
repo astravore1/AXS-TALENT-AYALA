@@ -193,9 +193,19 @@ class DiagnosticAgent:
             comps = set()
             canon = self.repo.match_functional(skill)
             if canon:
+                # The name IS a PSF competency (exact / containment / fuzzy). We
+                # already have the answer, so the ontology call is skipped: it
+                # cost a round-trip per certification and 134 of the 142 names on
+                # the seeded roster land here. It also stops the model widening
+                # a certificate named "Data Engineering" into two or three EXTRA
+                # competencies the certificate never actually evidenced.
                 comps.add(canon)
-            for c in self.ontology_agent.map_course_to_skills(skill):
-                comps.add(c)
+            else:
+                # Genuinely unknown to the framework -- vendor and tool names
+                # like "Python", "SQL", "Spark", "AWS Cloud Practitioner". This
+                # is what the ontology agent is for.
+                for c in self.ontology_agent.map_course_to_skills(skill):
+                    comps.add(c)
             if kind == "certification":
                 # Certificates are credentials, not rated proficiencies: they
                 # count as light evidence at a base level only.
@@ -307,7 +317,13 @@ class DiagnosticAgent:
             gaps = candidate_profile.get("gaps", gaps)
 
         current_status = candidate_profile.get("status", "TRAINING")
-        if current_status in ["TRAINING", "ASSESSING", "TARGETING"] and readiness_score >= min_ready and len(gaps) <= 1:
+        # ASSESSING / TARGETING are RETIRED statuses -- nothing assigns them any
+        # more and app.py migrates existing rows to TRAINING on startup. They
+        # stay listed here purely as a safety net: if a row somehow still holds
+        # one (an un-migrated database, an old import), it can still be promoted
+        # rather than being stranded forever by the `else` branch below.
+        PROMOTABLE = ["TRAINING", "ASSESSING", "TARGETING"]
+        if current_status in PROMOTABLE and readiness_score >= min_ready and len(gaps) <= 1:
             status = "DEPLOYMENT_READY"
         elif current_status == "DEPLOYMENT_READY" and readiness_score < min_ready:
             status = "TRAINING"

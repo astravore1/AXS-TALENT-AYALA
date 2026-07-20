@@ -30,6 +30,12 @@ class TalentRoster(Base):
     projects = Column(JSON, nullable=True)
     extracurriculars = Column(JSON, nullable=True)
     pathway_overrides = Column(JSON, nullable=True)
+    # ISO date (YYYY-MM-DD) the candidate STARTED their 4-week sprint. NULL means
+    # "assessed but not scheduled yet" -- the L&D Gantt shows a Start pathway
+    # button for those. Set explicitly rather than at registration, so a
+    # candidate assessed in January but starting in March gets real dates
+    # instead of a timeline that silently began without them.
+    sprint_started_at = Column(String, nullable=True)
     # Cached result of the agent pipeline: {"passport": {...}, "pathway": [...]}.
     # Computed on write (seed/add/reassess/reset) and read back on GET endpoints
     # so dashboard loads never re-run the AI.

@@ -224,3 +224,122 @@ class RoutingAgent:
                 "notes": note,
             })
         return weeks
+
+
+# =============================================================================
+# Day-by-day schedule (L&D Gantt)
+# =============================================================================
+# The 4-week pathway is the unit the Admin view works in. L&D needs the same
+# plan broken down to individual weekdays against real calendar dates.
+#
+# DESIGN NOTE -- there is deliberately NO separate day-completion store.
+# A day is complete when the competencies scheduled on it are met, and "met"
+# lives in the candidate's evidence (certifications), which is also what decides
+# week status in generate_4week_pathway above. One fact, two views. That is what
+# keeps Admin and L&D from ever disagreeing: an admin bypassing a week credits
+# its competencies, so every day in that week turns complete on its own, and
+# L&D ticking all of a week's days credits the same competencies, so the week
+# turns complete in Admin on its own. A second store would reintroduce exactly
+# the drift this avoids.
+
+WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+DAYS_PER_WEEK = 5
+
+
+def split_week_across_days(competencies: List[str]) -> List[List[str]]:
+    """
+    Spread ONE week's competencies over 5 weekdays as evenly as possible.
+
+        7 topics -> [2, 2, 1, 1, 1]      (remainder lands on the earliest days)
+        5 topics -> [1, 1, 1, 1, 1]
+        2 topics -> [1, 1, 0, 0, 0]      (Wed-Fri become buffer)
+        1 topic  -> [1, 0, 0, 0, 0]
+        0 topics -> [0, 0, 0, 0, 0]      (whole week is buffer)
+
+    No day is ever more than one topic heavier than any other, so a heavy week
+    can't dump six items on Monday. Days that come back empty are buffer /
+    review: they carry no competency, so they are never overdue and never count
+    toward progress.
+
+    Deterministic: same ordered input always yields the same layout. The order
+    itself is pinned by pathway_plan, so days don't reshuffle on recompute.
+    """
+    comps = [c for c in (competencies or []) if c]
+    base, rem = divmod(len(comps), DAYS_PER_WEEK)
+    out, pos = [], 0
+    for i in range(DAYS_PER_WEEK):
+        take = base + (1 if i < rem else 0)
+        out.append(comps[pos:pos + take])
+        pos += take
+    return out
+
+
+def build_day_schedule(pathway: List[Dict[str, Any]],
+                       start_iso: Optional[str],
+                       met: Optional[set] = None,
+                       override_sourced: Optional[set] = None,
+                       today_iso: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Turn the 4-week pathway into dated weekday entries for the L&D Gantt.
+
+    start_iso   -- YYYY-MM-DD the sprint began; None => not scheduled yet.
+    met         -- competencies the candidate already evidences.
+    override_sourced -- of those, the ones credited by an L&D/admin override,
+                        used to tell "Bypassed" apart from "Completed".
+    today_iso   -- injectable for testing; defaults to the real today.
+
+    Day status: buffer | done | bypassed | overdue | today | upcoming
+    """
+    from datetime import date, timedelta
+
+    met = met or set()
+    override_sourced = override_sourced or set()
+    today = date.fromisoformat(today_iso) if today_iso else date.today()
+
+    if not start_iso:
+        return {"scheduled": False, "start_date": None, "end_date": None, "weeks": []}
+
+    start = date.fromisoformat(start_iso)
+    start -= timedelta(days=start.weekday())      # anchor to that week's Monday
+
+    weeks_out, last_day = [], None
+    for w_idx, week in enumerate(pathway[:4]):
+        comps = [c for c in (week.get("competencies") or []) if c]
+        buckets = split_week_across_days(comps)
+        days_out = []
+        for d_idx, day_comps in enumerate(buckets):
+            d = start + timedelta(days=w_idx * 7 + d_idx)
+            last_day = d
+            if not day_comps:
+                status = "buffer"
+            elif all(c in met for c in day_comps):
+                status = "bypassed" if any(c in override_sourced for c in day_comps) else "done"
+            elif d < today:
+                status = "overdue"
+            elif d == today:
+                status = "today"
+            else:
+                status = "upcoming"
+            days_out.append({
+                "date": d.isoformat(),
+                "weekday": WEEKDAYS[d_idx],
+                "competencies": day_comps,
+                "label": " + ".join(day_comps) if day_comps else "Review & buffer",
+                "status": status,
+            })
+        weeks_out.append({
+            "week": week.get("week", w_idx + 1),
+            # Week status still comes from generate_4week_pathway -- L&D does not
+            # compute its own, so the two views cannot disagree.
+            "status": week.get("status", "Ready"),
+            "topic": week.get("topic"),
+            "days": days_out,
+        })
+
+    return {
+        "scheduled": True,
+        "start_date": start.isoformat(),
+        "end_date": last_day.isoformat() if last_day else None,
+        "today": today.isoformat(),
+        "weeks": weeks_out,
+    }

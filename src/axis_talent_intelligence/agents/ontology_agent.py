@@ -186,6 +186,30 @@ def _tokens(text: str) -> set:
     return set(re.findall(r"[a-z0-9+#]+", str(text).lower()))
 
 
+# --- Mapping memo cache -------------------------------------------------------
+# course/skill name (lowercased) -> [canonical PSF competencies]
+#
+# The same strings repeat constantly: every candidate has "database systems",
+# "python programming", "data visualization". Without this, each candidate paid a
+# fresh LLM round-trip for names already resolved for the previous candidate.
+#
+# Safe to cache because these calls run at TEMP_FACTUAL (0.0) against a FIXED
+# 78-competency vocabulary loaded from CSV -- same input, same output by design.
+# IF ANYONE RAISES THAT TEMPERATURE, this cache silently freezes one sample of a
+# now-varying result. Re-check this comment before changing it.
+#
+# Deliberately NOT cached: results produced after a provider FAILURE. Otherwise a
+# single outage would freeze deterministic-fallback mappings in for the life of
+# the process, exactly the way a failed match justification used to freeze into
+# the passport. A failure leaves the key absent so the next call retries.
+_MAPPING_CACHE: Dict[str, List[str]] = {}
+
+
+def clear_mapping_cache() -> None:
+    """Drop all memoised mappings (used by the admin reset)."""
+    _MAPPING_CACHE.clear()
+
+
 class OntologyAgent:
     """Maps academic courses onto the PSF functional-competency vocabulary."""
 
@@ -197,6 +221,11 @@ class OntologyAgent:
         """Return canonical PSF competency names for a course (possibly empty)."""
         if not course_name:
             return []
+
+        key = str(course_name).strip().lower()
+        cached = _MAPPING_CACHE.get(key)
+        if cached is not None:
+            return list(cached)          # copy: callers must not mutate the cache
 
         # --- LLM path: constrained to the closed vocabulary ---
         if detect_providers():
@@ -218,12 +247,22 @@ class OntologyAgent:
                     if canon and canon not in valid:
                         valid.append(canon)
                 if valid:
+                    _MAPPING_CACHE[key] = list(valid)
                     return valid
-                # fall through to deterministic mapping if the model returned nothing usable
+                # Model answered but nothing was usable -> deterministic mapping is
+                # the final answer for this input, so it's cacheable below.
             except Exception:
-                pass  # provider failure already logged by the chain
+                # Provider FAILED (already logged by the chain). Return the
+                # deterministic mapping WITHOUT caching, so this name is retried
+                # against the real model once the provider recovers.
+                return self._deterministic_map(course_name)
 
-        # --- Deterministic fallback: word-boundary keyword accumulation ---
+        found = self._deterministic_map(course_name)
+        _MAPPING_CACHE[key] = list(found)
+        return found
+
+    def _deterministic_map(self, course_name: str) -> List[str]:
+        """Word-boundary keyword accumulation. No network, always available."""
         toks = _tokens(course_name)
         low = str(course_name).lower()
         found: List[str] = []
@@ -246,17 +285,30 @@ class OntologyAgent:
         if not courses:
             return {}
         result: Dict[str, List[str]] = {}
-        if detect_providers():
+
+        # Serve anything already resolved for an earlier candidate, and send ONLY
+        # the genuinely new names to the model. On a warm process this usually
+        # empties `pending` completely and the batch call is skipped entirely.
+        pending = []
+        for c in courses:
+            cached = _MAPPING_CACHE.get(str(c).strip().lower())
+            if cached is not None:
+                if cached:
+                    result[c] = list(cached)
+            else:
+                pending.append(c)
+
+        if pending and detect_providers():
             try:
                 vocab = ", ".join(sorted(self.repo.functional.keys()))
-                listing = "\n".join(f"{i+1}. {c}" for i, c in enumerate(courses))
+                listing = "\n".join(f"{i+1}. {c}" for i, c in enumerate(pending))
                 prompt = (
                     "Map each university course to competencies from the Philippine "
                     "Skills Framework for Analytics & AI. Choose ONLY from this list "
                     "(exact names), 0-3 per course:\n" + vocab + "\n\nCourses:\n" + listing +
                     "\n\nReturn a mappings array; each item has course and competencies."
                 )
-                data = generate_structured(prompt, BatchCourseMapping, label=f"Ontology[{len(courses)} courses]")
+                data = generate_structured(prompt, BatchCourseMapping, label=f"Ontology[{len(pending)} courses]")
                 for m in data.mappings:
                     valid = []
                     for nm in m.competencies:
@@ -265,6 +317,7 @@ class OntologyAgent:
                             valid.append(canon)
                     if valid:
                         result[m.course] = valid
+                        _MAPPING_CACHE[str(m.course).strip().lower()] = list(valid)
             except Exception:
                 pass
         for c in courses:  # deterministic fill-in for anything the batch missed

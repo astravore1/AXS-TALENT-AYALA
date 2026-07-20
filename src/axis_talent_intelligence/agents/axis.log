@@ -105,3 +105,17 @@
 2026-07-19 20:33:09 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
 2026-07-19 21:00:26 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
 2026-07-19 21:00:46 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 22:15:06 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-19 22:15:25 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 00:12:31 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 00:12:49 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 01:00:38 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 01:00:56 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 12:06:18 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 12:06:36 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 14:19:48 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 14:20:03 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 15:06:34 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 15:06:53 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 15:13:56 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 15:14:09 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
