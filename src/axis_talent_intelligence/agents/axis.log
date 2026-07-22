@@ -105,3 +105,764 @@
 2026-07-19 20:33:09 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
 2026-07-19 21:00:26 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
 2026-07-19 21:00:46 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-21 23:58:00 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-21 23:58:01 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-21 23:58:04 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-21 23:58:04 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-21 23:58:09 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:09 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:09 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:09 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:09 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:09 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:10 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:10 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:10 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:10 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-21 23:58:10 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:32 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 02:04:33 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 02:04:36 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 02:04:36 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 02:04:49 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:49 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:04:52 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:28 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 02:10:44 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:49:00 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 13:49:02 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 13:49:05 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 13:49:06 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 13:52:19 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:19 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:24 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:24 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:24 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:24 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:24 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:25 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:25 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:25 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:25 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:25 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:52:25 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:24 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:54:30 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:55:14 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 13:55:25 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:39:11 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 14:45:12 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 16:04:47 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 16:04:49 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 16:04:51 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 16:04:51 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 16:46:54 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 16:46:54 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 16:46:56 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 16:46:56 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 16:58:31 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 16:58:32 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 16:58:33 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 16:58:34 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:03:12 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:03:12 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:03:14 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:03:15 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:04:28 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:04:28 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:04:56 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:04:56 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:04:58 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:04:59 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:05:33 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:05:34 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:05:36 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:05:36 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:07:13 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:07:13 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:07:16 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:07:16 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:11:18 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:11:19 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:11:22 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:11:22 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:14:35 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:14:35 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:14:38 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:14:38 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:15:45 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:15:46 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:16:10 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:16:11 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:16:13 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:16:13 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:17:11 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:17:11 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:18:36 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:18:36 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:18:38 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:18:38 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:21:19 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:21:19 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:21:21 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:21:22 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:28:16 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:28:16 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:28:19 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:28:19 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:29:53 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:29:54 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:30:03 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:30:03 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:32:41 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:32:42 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:32:55 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:32:56 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:33:56 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:33:56 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:00 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:01 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:01 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:01 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:01 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:02 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:03 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:34:04 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:35:49 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:36:29 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:36:29 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:36:42 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:36:43 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:38:54 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:39:40 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:39:40 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:40:55 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:40:55 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:40:57 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:40:58 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:41:23 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:23 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:25 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:26 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:33 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:55 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:41:59 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:00 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:29 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:34 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:35 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:35 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:42:46 | [AXIS][MATCH] Nethanel Venedict C. Galicia: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:46:14 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:46:15 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:46:17 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:46:17 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:49:34 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:49:34 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:49:47 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:49:48 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:50:14 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:50:15 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:58:29 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:29 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 17:58:30 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:05:59 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:08:02 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:08:02 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:09:30 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:30 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:09:40 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter not configured (set OPENROUTER_API_KEY) -> offline) -> deterministic gap analysis.
+2026-07-22 18:11:07 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:11:08 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:11:35 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:11:36 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:11:41 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:11:42 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:11:56 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:11:56 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:14:01 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:14:02 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:16:05 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:16:05 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:16:08 | [AXIS][CHAIN] Agent AI routing: OpenRouter (openai/gpt-4o-mini) -> Offline(deterministic)
+2026-07-22 18:16:08 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:16:10 | [AXIS][CHAIN] Ontology[6 courses]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:16:10 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:10 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:11 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:16:26 | [AXIS][CHAIN] Routing[Miguel Ong]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:16:26 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:05 | [AXIS][CHAIN] Routing[Sofia Dela Cruz]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:17:05 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:28 | [AXIS][CHAIN] Routing[Chloe Lim]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:17:28 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Miguel Ong: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:39 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:17:54 | [AXIS][CHAIN] Routing[Jericho Tan]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:17:54 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:18:01 | [AXIS][MATCH] Chloe Lim: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:21:00 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:21:01 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:21:04 | [AXIS][CHAIN] Agent AI routing: OpenRouter (openai/gpt-4o-mini) -> Offline(deterministic)
+2026-07-22 18:21:04 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:21:07 | [AXIS][CHAIN] Routing[Jericho Tan]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:21:07 | [AXIS][MATCH] Jericho Tan: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:21:12 | [AXIS][MATCH] Liam Santos: LLM justification failed (OpenRouter on cooldown (circuit breaker) -> offline) -> deterministic gap analysis.
+2026-07-22 18:21:48 | [AXIS][CHAIN] Ontology[8 courses]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:22:32 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 18:22:33 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:22:34 | [AXIS][CHAIN] Ontology[6 courses]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:22:40 | [AXIS][CHAIN] Ontology[8 courses]: OpenRouter FAILED (Error code: 401 - {'error': {'message': 'Missing Authentication header', 'code': 401}}) -> disabled 15s, using offline engine. To switch models, change OPENROUTER_MODEL.
+2026-07-22 18:22:58 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:23:02 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:23:02 | [AXIS][CHAIN] Ontology[8 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:23:12 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:23:15 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:23:15 | [AXIS][CHAIN] Ontology[8 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:24:02 | [AXIS][CHAIN] Routing[Sofia Dela Cruz]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:24:02 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:25:32 | [AXIS][CHAIN] Routing[Sofia Dela Cruz]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:25:32 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:25:58 | [AXIS][CHAIN] Routing[Marcus Valerius]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:25:58 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:08 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][CHAIN] Ontology[6 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:26:24 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:24 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:25 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:33 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:26:38 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][CHAIN] Ontology[6 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:27:01 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:01 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:04 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:27:10 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:14 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][CHAIN] Ontology[6 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:27:21 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:21 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:22 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:27:25 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:27:26 | [AXIS][CHAIN] Routing[Miguel Ong]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:27:26 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:28:19 | [AXIS][CHAIN] Routing[Jericho Tan]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:28:19 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:28:24 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:28:49 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:28:52 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:28:57 | [AXIS][CHAIN] Routing[Marcus Valerius]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:28:57 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:29:27 | [AXIS][CHAIN] Routing[Marcus Valerius]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:29:27 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:30:11 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:30:22 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:30:26 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:30:36 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:30:40 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:30:40 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:30:53 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:30:58 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:30:58 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:31:53 | [AXIS][CHAIN] Routing[Patricia Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:31:53 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:32:09 | [AXIS][CHAIN] Ontology[6 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:33:25 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:33:35 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:33:56 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:33:56 | [AXIS][CHAIN] Ontology[8 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:34:02 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:02 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:34:11 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:16 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:18 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:18 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:34:24 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:30 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:36 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:45 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:51 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:53 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:34:54 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:35:03 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:35:04 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:35:58 | [AXIS][CHAIN] Routing[Katrina Alcantara]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:35:58 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:36:13 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:36:45 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:37:18 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:37:23 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:37:27 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:37:27 | [AXIS][CHAIN] Ontology[5 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:38:10 | [AXIS][CHAIN] Routing[Patricia Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:38:10 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:39:16 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:39:16 | [AXIS][CHAIN] Routing[Patricia Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:39:16 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:39:19 | [AXIS][CHAIN] Routing[Gerard Cruz]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:39:19 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:39:23 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:39:27 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:17 | [AXIS][CHAIN] Routing[Bianca Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:40:17 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:20 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:21 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:21 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:40:21 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][CHAIN] Ontology[6 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:41:00 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:00 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:35 | [AXIS][CHAIN] Routing[Gerard Cruz]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:41:35 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:42 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:44 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:45 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:53 | [AXIS][CHAIN] Routing[Sofia Dela Cruz]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:41:53 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:53 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:54 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:41:55 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:44:35 | [AXIS][CHAIN] Routing[Marcus Valerius]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 18:44:35 | [AXIS][MATCH] Marcus Valerius: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 18:45:07 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 18:45:09 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 19:02:34 | [AXIS][CHAIN] Routing[Jericho Tan]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:02:34 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:36 | [AXIS][CHAIN] Routing[Jericho Tan]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:47:36 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:37 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:47:54 | [AXIS][CHAIN] Routing[Patricia Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:47:54 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:54:06 | [AXIS][CHAIN] Routing[Sofia Dela Cruz]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:54:06 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:54:08 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:55:00 | [AXIS][CHAIN] Routing[Bianca Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:55:00 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:58:04 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 19:58:06 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 19:58:32 | [AXIS][CHAIN] Routing[Jericho Tan]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:58:32 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:58:41 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:58:45 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:59:09 | [AXIS][CHAIN] Routing[Juan Dela Cruz]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:59:09 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:59:37 | [AXIS][CHAIN] Routing[Chloe Lim]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:59:37 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 19:59:57 | [AXIS][CHAIN] Routing[Liam Santos]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 19:59:57 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:07 | [AXIS][CHAIN] Routing[Jericho Tan]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 20:02:07 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:14 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:15 | [AXIS][MATCH] Jericho Tan: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:15 | [AXIS][MATCH] Bianca Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:15 | [AXIS][MATCH] Sofia Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:15 | [AXIS][MATCH] Liam Santos: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:15 | [AXIS][MATCH] Chloe Lim: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:15 | [AXIS][MATCH] Miguel Ong: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:15 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:16 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:16 | [AXIS][MATCH] Juan Dela Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:02:16 | [AXIS][MATCH] Gerard Cruz: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:13:25 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 20:13:28 | [AXIS][PROVIDER] CrewAI not installed -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 20:13:38 | [AXIS][CHAIN] Ontology[6 courses]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 20:16:42 | [AXIS][CHAIN] Routing[Patricia Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 20:16:42 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:16:45 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:18:55 | [AXIS][CHAIN] Routing[Patricia Reyes]: Gemini API call failed: HTTP Error 404: Not Found
+2026-07-22 20:18:55 | [AXIS][MATCH] Patricia Reyes: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.
+2026-07-22 20:18:56 | [AXIS][MATCH] Katrina Alcantara: LLM justification failed (LLM circuit breaker open -> offline engine) -> deterministic gap analysis.

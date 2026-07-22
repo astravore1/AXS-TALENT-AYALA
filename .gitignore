@@ -1,0 +1,12 @@
+# Ignore Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Ignore temporary Python files
+__pycache__/
+*.pyc
+
+# Ignore local environment variables (passwords/API keys)
+.env

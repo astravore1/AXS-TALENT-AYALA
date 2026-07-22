@@ -1,3 +1,9 @@
+# =============================================================================
+# AXIS Talent Intelligence — Python Backend Requirements
+# =============================================================================
+# Install with:  pip install -r requirements.txt
+# Tested on Python 3.11+
+
 # --- Web framework / server ---
 fastapi>=0.100.0
 uvicorn[standard]>=0.20.0
@@ -9,26 +15,33 @@ aiosqlite
 # NOTE: do NOT add "asyncio" here. It is part of the Python standard library;
 # the PyPI "asyncio" package is an obsolete backport that can break modern Python.
 
+# --- File / form uploads ---
+python-multipart          # enables FastAPI UploadFile (CV ingestion)
+pdfplumber                # extracts text from uploaded PDF CVs
+
+# --- Environment / config ---
+python-dotenv             # loads .env file (GEMINI_API_KEY, OPENROUTER_API_KEY, etc.)
+
 # --- Numerics / vector search ---
 numpy
-# sentence-transformers powers the semantic matchmaker. It is HEAVY (pulls in
-# PyTorch, ~1GB+). If you don't want that, delete the line below and the code
-# automatically falls back to the built-in deterministic embedder.
+# sentence-transformers powers the semantic matchmaker. It is HEAVY (~1 GB, pulls in
+# PyTorch). If you don't want that overhead, delete the line below and the code
+# automatically falls back to the built-in deterministic cosine embedder.
 sentence-transformers
 
-# --- Job "scraper" (parses mock HTML) ---
+# --- HTML parsing (mock job scraper) ---
 beautifulsoup4
 
-# --- LLM provider (optional; app runs offline without a key) ---
-# AXIS routes ALL agent traffic through OpenRouter, which speaks the OpenAI wire
-# format -- so the openai SDK is the only client needed. Set OPENROUTER_API_KEY
-# and pick the upstream model with OPENROUTER_MODEL.
-# google-genai is intentionally NOT listed: nothing imports it any more.
-openai
-# CrewAI orchestrator; reaches OpenRouter via LiteLLM's "openrouter/" prefix
-crewai
+# --- LLM providers (all optional — app runs 100% offline without any key) ---
+# AXIS supports four providers; set the matching env var for whichever you use:
+#   GEMINI_API_KEY       → Google Gemini (gemini-1.5-flash, REST)
+#   OPENROUTER_API_KEY   → OpenRouter relay (any upstream model)
+#   OPENAI_API_KEY       → OpenAI direct
+#   GROQ_API_KEY         → Groq (llama3-8b-8192 etc.)
+openai                    # handles OpenAI + OpenRouter (same wire format)
+requests                  # used by _gemini_json_call for direct Gemini REST calls
 
-#Configs and .env file
-python-dotenv
-python-multipart
-pdfplumber
+# --- Multi-agent orchestration (optional) ---
+# crewai reaches OpenRouter via LiteLLM's "openrouter/" prefix.
+# Comment this out if you don't need orchestrated multi-agent runs.
+crewai

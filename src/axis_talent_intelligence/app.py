@@ -19,6 +19,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import select
+from sqlalchemy.orm.attributes import flag_modified
 from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parent / ".env")
@@ -686,10 +687,10 @@ async def get_metrics():
     }
 
 @app.get("/api/v1/ld/talents")
-async def get_talents(status: Optional[str] = "DEPLOYMENT_READY"):
+async def get_talents(status: Optional[str] = None):
     """
-    Returns structured list of talents filtered by status.
-    By default, returns candidates who are DEPLOYMENT_READY (excluding Gerard Cruz T011 to keep list neat).
+    Returns structured list of talents, optionally filtered by status.
+    If status is None, returns all candidates in the talent roster.
     """
     async with AsyncSessionLocal() as session:
         if status:
@@ -700,12 +701,25 @@ async def get_talents(status: Optional[str] = "DEPLOYMENT_READY"):
 
         filtered_passports = []
         for t_db in talents:
-            if t_db.id == "T011":
-                continue
-            # Read the cached passport (computed on write); no AI call here.
             bundle = await ensure_passport(session, t_db)
-            filtered_passports.append(bundle["passport"])
+            p = dict(bundle["passport"])
+            p["pathway_plan"] = bundle.get("pathway", [])
+            filtered_passports.append(p)
     return filtered_passports
+
+@app.delete("/api/v1/ld/talents/{talent_id}")
+async def delete_talent(talent_id: str):
+    """
+    Deletes a talent record permanently from the database.
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+        await session.delete(t_db)
+        await session.commit()
+    return {"status": "success", "message": f"Talent {talent_id} deleted."}
 
 @app.get("/api/v1/ld/bus")
 async def get_bu_demand():
@@ -1034,11 +1048,19 @@ async def add_talent(req: AddTalentRequest):
         talents = result.scalars().all()
         new_id = f"T{len(talents) + 1:03d}"
         
-        # Process courses using ontology mapped outcomes
-        mapped_skills = []
+        # Process courses and certifications using ontology mapped outcomes
+        cert_list = [{"skill": c.skill, "score": c.score} for c in req.certifications] if req.certifications else []
         for record in req.academic_records:
-            mapped_skills.extend(ontology_agent.map_course_to_skills(record.course))
-            
+            for sk in ontology_agent.map_course_to_skills(record.course):
+                cert_list.append({"skill": sk, "score": 3.5})
+
+        if not cert_list:
+            cert_list = [
+                {"skill": "Data Analytics", "score": 3.2},
+                {"skill": "Software Development", "score": 3.5},
+                {"skill": "Stakeholder Management", "score": 3.0}
+            ]
+
         # Build candidate records
         new_candidate = {
             "id": new_id,
@@ -1046,10 +1068,7 @@ async def add_talent(req: AddTalentRequest):
             "role": req.role,
             "target_bu": req.target_bu,
             "academic_records": [{"course": r.course, "grade": r.grade} for r in req.academic_records],
-            "certifications": [{"skill": c.skill, "score": c.score} for c in req.certifications] if req.certifications else [],
-            # AddTalentRequest accepted these all along, but they were never
-            # threaded through -- so CV-extracted projects/orgs were parsed,
-            # posted, and then thrown away before scoring.
+            "certifications": cert_list,
             "projects": req.projects or [],
             "extracurriculars": req.extracurriculars or [],
         }
@@ -1366,32 +1385,35 @@ async def reassess_talent(talent_id: str):
         if not t_db:
             raise HTTPException(status_code=404, detail="Talent ID not found")
             
-        academic_records = list(t_db.academic_records)
-        certifications = list(t_db.certifications)
-        gaps = list(t_db.gaps) if t_db.gaps else []
-        old_score = t_db.readiness_score
-        
-        # Mutate scores up to simulate upskilling
-        for record in academic_records:
-            record["grade"] = min(1.0, round(record["grade"] + 0.15, 2))
-        for cert in certifications:
-            cert["score"] = min(1.0, round(cert["score"] + 0.15, 2))
-            
-        # Satisfy one skill gap with certification if gaps are present
-        removed_gap = ""
-        if gaps:
-            removed_gap = gaps.pop(0)
-            certifications.append({
-                "skill": removed_gap,
-                "score": 0.88
-            })
-            
+        old_bundle = t_db.passport_json or {}
+        old_pathway = old_bundle.get("pathway", [])
+        old_pathway = apply_pathway_overrides(t_db.id, old_pathway)
+
+        base_readiness = float(old_bundle.get("base_readiness_score") or old_bundle.get("passport", {}).get("readiness_score") or t_db.readiness_score or 0.55)
+        if base_readiness > 1.0:
+            base_readiness = round(base_readiness / 100.0, 2)
+
+        done_weeks = [w for w in old_pathway if str(w.get("status", "")).upper() in ["DONE", "ACCOMPLISHED"]]
+        done_week_nums = {str(w.get("week")) for w in done_weeks}
+        done_count = len(done_week_nums)
+        total_weeks = max(4, len(old_pathway))
+
+        # Dynamically compute readiness score:
+        # 0 done weeks -> base_readiness (spamming button DOES NOT change score!)
+        # N done weeks -> base_readiness + (1.0 - base_readiness) * (done_count / total_weeks)
+        # Reverting a week reduces done_count -> score REDUCES back proportionally!
+        new_readiness = min(1.0, round(base_readiness + (1.0 - base_readiness) * (done_count / total_weeks), 2))
+
+        academic_records = list(t_db.academic_records or [])
+        certifications = list(t_db.certifications or [])
+        gaps = list(t_db.gaps or [])
+
         candidate_dict = {
             "id": t_db.id,
             "name": t_db.name,
             "role": t_db.role,
             "target_bu": t_db.target_bu,
-            "readiness_score": old_score,
+            "readiness_score": new_readiness,
             "status": t_db.status,
             "academic_records": academic_records,
             "certifications": certifications,
@@ -1399,59 +1421,41 @@ async def reassess_talent(talent_id: str):
             "extracurriculars": t_db.extracurriculars or [],
             "gaps": gaps
         }
-        
-        # Trigger Diagnostic + Routing Agents to recalculate, then refresh cache.
+
         passport = diagnostic_agent.generate_skill_passport(candidate_dict)
-        
-        old_bundle = t_db.passport_json
-        if old_bundle and "pathway" in old_bundle and len(old_bundle["pathway"]) > 0:
-            import copy
-            pathway = copy.deepcopy(old_bundle["pathway"])
-            
-            # Apply any manual overrides so we advance from the true visual state
-            pathway = apply_pathway_overrides(t_db.id, pathway)
-            
-            found_active = False
-            for w in pathway:
-                if w.get("status") == "Active":
-                    w["status"] = "Done"
-                    w["notes"] = "Completed via upskilling sprint."
-                    found_active = True
-                    break
-            if found_active:
-                for w in pathway:
-                    if w.get("status") == "Ready":
-                        w["status"] = "Active"
-                        w["notes"] = "Currently tracking."
-                        break
-                        
-            # Clear overrides because we have structurally advanced the pathway timeline
-            t_db.pathway_overrides = []
-            if t_db.id in db_pathway_overrides:
-                db_pathway_overrides[t_db.id] = []
-        else:
-            pathway = routing_agent.generate_4week_pathway(passport)
-        
+        passport["readiness_score"] = new_readiness
+
+        if new_readiness >= 0.85:
+            passport["status"] = "DEPLOYMENT_READY"
+            t_db.status = "DEPLOYMENT_READY"
+
+        pathway = routing_agent.generate_4week_pathway(passport, existing_plan=old_bundle.get("pathway_plan"))
+
+        # Preserve DONE status for accomplished weeks
+        for w in pathway:
+            if str(w.get("week")) in done_week_nums:
+                w["status"] = "Done"
+                w["notes"] = "Accomplished by candidate"
+
         # Save recalculations back to DB
-        t_db.readiness_score = passport["readiness_score"]
+        t_db.readiness_score = new_readiness
         t_db.gaps = passport["gaps"]
-        t_db.status = passport["status"]
-        t_db.academic_records = academic_records
-        t_db.certifications = certifications
-        # Overwrite the cached bundle so reads reflect the upskilling immediately.
-        # Reassess CHANGES the passport (new grades/certs), so it gets a fresh
-        # passport_rev. We carry the old match forward with its old stamp so it now
-        # reads as STALE — the name view will prompt "Re-run Matchmaking" rather than
-        # silently re-billing an LLM call here.
-        new_bundle = {"passport": passport, "pathway": pathway, "passport_rev": _rev()}
-        if old_bundle and old_bundle.get("match"):
+
+        new_bundle = {
+            "passport": passport,
+            "pathway": pathway,
+            "base_readiness_score": base_readiness,
+            "passport_rev": _rev()
+        }
+        if old_bundle.get("match"):
             new_bundle["match"] = old_bundle["match"]
             new_bundle["match_rev"] = old_bundle.get("match_rev")
+
         t_db.passport_json = new_bundle
-        
+        flag_modified(t_db, "passport_json")
         session.add(t_db)
         await session.commit()
-        
+
         # Update vector engine registration
         vector_engine.register_candidate_vector({
             "id": t_db.id,
@@ -1470,10 +1474,11 @@ async def reassess_talent(talent_id: str):
         candidate_name = t_db.name
         candidate_status = passport["status"]
         
+    removed_gap = ", ".join([w.get("topic", "") for w in done_weeks]) if done_weeks else "None"
     agent_traces = [
         f"DIAGNOSTIC_AGENT | REASSESSMENT: Triggered competency reassessment for {candidate_name}.",
-        f"DIAGNOSTIC_AGENT | UPSKILLED: Recalculated index for {candidate_name}. Improved readiness from {int(old_score*100)}% to {int(new_score*100)}%.",
-        f"ONTOLOGY_AGENT | TAXONOMY: Verified competency upskilling certification for {removed_gap or 'N/A'}.",
+        f"DIAGNOSTIC_AGENT | UPSKILLED: Recalculated index for {candidate_name}. Readiness score: {int(new_score*100)}%.",
+        f"ONTOLOGY_AGENT | TAXONOMY: Verified competency upskilling certification for {removed_gap}.",
         f"ROUTING_AGENT | RE-ROUTED: Re-routing dynamic training path. Gaps remaining: {gaps_str}.",
         f"PREDICTIVE_MATCHMAKER | PIPELINE: Re-scoring matchmaking vector. Candidate is now {candidate_status}."
     ]
@@ -1481,9 +1486,42 @@ async def reassess_talent(talent_id: str):
     return {
         "status": "success",
         "message": f"Successfully reassessed and upskilled {candidate_name}.",
+        "readiness_score": new_score,
+        "candidate_status": candidate_status,
         "passport": passport,
         "agent_traces": agent_traces
     }
+
+class MarkWeekRequest(BaseModel):
+    week: int
+    status: str
+
+@app.post("/api/v1/ld/talents/{talent_id}/mark_week")
+async def mark_week_endpoint(talent_id: str, req: MarkWeekRequest):
+    """
+    Persists a candidate's weekly upskilling completion status to SQLite.
+    """
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
+        t_db = result.scalar_one_or_none()
+        if not t_db:
+            raise HTTPException(status_code=404, detail="Talent ID not found")
+
+        bundle = dict(t_db.passport_json or {})
+        pathway = list(bundle.get("pathway") or [])
+        
+        for w in pathway:
+            if str(w.get("week")) == str(req.week):
+                w["status"] = req.status
+                w["notes"] = "Accomplished by candidate" if str(req.status).upper() == "DONE" else "Queued module"
+
+        bundle["pathway"] = pathway
+        t_db.passport_json = bundle
+        flag_modified(t_db, "passport_json")
+        session.add(t_db)
+        await session.commit()
+        
+    return {"status": "success", "message": f"Week {req.week} status updated to {req.status}."}
 
 @app.post("/api/v1/ld/talents/{talent_id}/override_pathway")
 async def override_pathway(talent_id: str, req: OverridePathwayRequest):
@@ -2415,13 +2453,23 @@ async def serve_score_explainer(talent_id: str):
     return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
 
 
-# Serve HTML Dashboard
-@app.get("/", response_class=HTMLResponse)
-async def serve_dashboard():
-    html_path = Path(__file__).parent / "frontend" / "dashboard.html"
-    if not html_path.exists():
-        return HTMLResponse(content="<h1>Dashboard file not found</h1>", status_code=404)
-    return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
+from fastapi.staticfiles import StaticFiles
+
+# Serve optimized production Next.js frontend directly (eliminates HMR WebSocket 403 errors)
+next_out_dir = Path(__file__).resolve().parent.parent.parent / "frontend" / "out"
+if next_out_dir.exists():
+    app.mount("/", StaticFiles(directory=str(next_out_dir), html=True), name="static_frontend")
+else:
+    @app.get("/", response_class=HTMLResponse)
+    async def serve_dashboard():
+        html_path = Path(__file__).parent / "frontend" / "dashboard.html"
+        if not html_path.exists():
+            return HTMLResponse(content="<h1>Dashboard file not found</h1>", status_code=404)
+        return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
+
+
+
+
 
 if __name__ == "__main__":
     import uvicorn

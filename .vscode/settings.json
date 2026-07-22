@@ -1,0 +1,7 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\Venedict\\Documents\\Ayala_project\\src\\axis_talent_intelligence\\.venv\\Scripts\\python.exe",
+    "python.locator": "js",
+    "python.analysis.extraPaths": [
+        "./src/axis_talent_intelligence"
+    ]
+}

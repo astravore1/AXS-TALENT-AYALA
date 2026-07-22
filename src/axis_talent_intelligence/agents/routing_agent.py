@@ -175,8 +175,12 @@ class RoutingAgent:
         known = {c for b in buckets for c in b}
         missing = [g for g in gaps if g not in known]
         if not known:
-            # Fresh plan: spread ALL outstanding competencies over the 4 weeks.
+            # Fresh plan: spread ALL competencies over the 4 weeks.
             pool = gaps or [r for r in all_required if r not in met_set]
+            if not pool:
+                pool = all_required if all_required else [
+                    "Data Analytics", "Software Engineering", "Business Needs Analysis", "Stakeholder Management"
+                ]
             for n, comp in enumerate(pool):
                 buckets[n % 4].append(comp)
         elif missing:
