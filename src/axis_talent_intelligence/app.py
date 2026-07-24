@@ -17,7 +17,7 @@ except ImportError:
 install_error_capture()
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm.attributes import flag_modified
 from pathlib import Path
@@ -68,14 +68,14 @@ except Exception as e:
 # Import agents
 try:
     from agents.ontology_agent import OntologyAgent
-    from agents.diagnostic_agent import DiagnosticAgent
+    from agents.diagnostic_agent import DiagnosticAgent, ASSERTED_SOURCES
     from agents.routing_agent import RoutingAgent
     from agents.predictive_matchmaker import PredictiveMatchmaker
     from agents.orchestrator import LiveAgentOrchestrator
     from agents.vector_service import vector_engine
 except ImportError:
     from .agents.ontology_agent import OntologyAgent
-    from .agents.diagnostic_agent import DiagnosticAgent
+    from .agents.diagnostic_agent import DiagnosticAgent, ASSERTED_SOURCES
     from .agents.routing_agent import RoutingAgent
     from .agents.predictive_matchmaker import PredictiveMatchmaker
     from .agents.orchestrator import LiveAgentOrchestrator
@@ -302,12 +302,20 @@ class ProposalRequest(BaseModel):
 
 class AcademicRecord(BaseModel):
     course: str
-    grade: float
+    # Normalised 0.0-1.0 (1.0 = best), matching what cv_extractor emits and what
+    # diagnostic_agent._grade_to_level expects. Bounded so an out-of-scale value
+    # (e.g. a raw 1.50 PH-scale grade, or a 4.0 GPA) fails loudly at the edge
+    # instead of being silently graded as top marks.
+    grade: float = Field(..., ge=0.0, le=1.0)
 
 class Certification(BaseModel):
     skill: str
-    score: float = 0.0
+    # Also 0.0-1.0. A score >= 0.999 combined with source="pathway_override" is
+    # the asserted-mastery signal, so unbounded input here was granting
+    # unverified L4 credit to ordinary skills.
+    score: float = Field(default=0.0, ge=0.0, le=1.0)
     kind: str = "skill"
+    source: Optional[str] = None
 
 class AddTalentRequest(BaseModel):
     name: str
@@ -431,11 +439,36 @@ def compute_passport_bundle(candidate: Dict[str, Any],
         "passport_rev": _rev(),
     }
 
-def _fill_match(bundle: Dict[str, Any], candidate: Dict[str, Any]) -> Dict[str, Any]:
+async def _live_slots(session) -> List[Dict[str, Any]]:
+    """Open requisitions, straight from the DB.
+
+    PredictiveMatchmaker used to score against three slots hardcoded in its
+    constructor, so anything added via /ld/bus/add_requisition was invisible to
+    matchmaking while /company_matches could see it -- the two surfaces
+    disagreed. Both now read the same rows.
+    """
+    rows = (await session.execute(select(BUDemand))).scalars().all()
+    return [{
+        "bu_name": r.bu_name,
+        "role": r.role,
+        "target_position": r.role,
+        "essential_skills": list(r.skills or []),
+        "vacancies": int(r.vacancies or 0),
+        "filled": int(r.filled or 0),
+    } for r in rows]
+
+
+def _fill_match(bundle: Dict[str, Any], candidate: Dict[str, Any],
+                slots: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """Compute the vector match ONCE and stamp it in-sync with the current passport.
     Mutates and returns the bundle. Used for the lazy first-time fill AND the
     name view's explicit 'Re-run Matchmaking'."""
-    bundle["match"] = _compute_match(candidate)
+    # match_talent_to_bus() now scores on PSF competency LEVELS, which live on
+    # the passport's skill_matrix -- not on the raw candidate record. Passing
+    # the bare candidate made every fit 0.0 and every candidate match whichever
+    # requisition happened to sort first.
+    scored_profile = {**candidate, **(bundle.get("passport") or {})}
+    bundle["match"] = _compute_match(scored_profile, slots)
     bundle["match_rev"] = bundle.get("passport_rev")
     return bundle
 
@@ -445,7 +478,8 @@ def _match_stale(bundle: Dict[str, Any]) -> bool:
     a first-time fill)."""
     return bool(bundle.get("match")) and bundle.get("match_rev") != bundle.get("passport_rev")
 
-def _compute_match(candidate: Dict[str, Any]) -> Dict[str, Any]:
+def _compute_match(candidate: Dict[str, Any],
+                   slots: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """
     Runs the predictive matchmaker ONCE for a candidate and returns a plain dict.
 
@@ -459,7 +493,7 @@ def _compute_match(candidate: Dict[str, Any]) -> Dict[str, Any]:
     costs a match call.
     """
     try:
-        return matchmaker.match_talent_to_bus(candidate)
+        return matchmaker.match_talent_to_bus(candidate, live_slots=slots)
     except Exception as e:
         return {"match_confidence": 0.0,
                 "agent_justification": f"Matchmaking unavailable: {str(e)[:120]}",
@@ -703,6 +737,12 @@ async def get_talents(status: Optional[str] = None):
         for t_db in talents:
             bundle = await ensure_passport(session, t_db)
             p = dict(bundle["passport"])
+            # The DB column is AUTHORITATIVE for lifecycle status. The cached
+            # passport can lag behind it (deploy_talent used to update only the
+            # column), and the ?status= filter above queries the column -- so
+            # serving the bundle's copy made the list disagree with its own
+            # filter and showed redeployed candidates as still available.
+            p["status"] = t_db.status or p.get("status")
             p["pathway_plan"] = bundle.get("pathway", [])
             filtered_passports.append(p)
     return filtered_passports
@@ -838,7 +878,7 @@ async def run_matchmaking(req: Optional[MatchmakingRequest] = None, talent_ids: 
                                f"[{idx}/{total}] {name}: upskilling pathway regenerated.")
 
                     # 3: matchmaking, stamped in sync with the new passport.
-                    await asyncio.to_thread(_fill_match, bundle, candidate)
+                    await asyncio.to_thread(_fill_match, bundle, candidate, await _live_slots(session))
                     match = bundle.get("match", {}) or {}
 
                     # 4: persist everything.
@@ -1001,6 +1041,19 @@ async def deploy_talent(talent_id: str):
             raise HTTPException(status_code=400, detail="Talent is not in DEPLOYMENT_READY state")
             
         candidate.status = "REDEPLOYED"
+
+        # The DB column was updated but passport_json was not, and
+        # GET /ld/talents/{id} serves the CACHED bundle -- so a deployed
+        # candidate disappeared from the roster (filtered on the column) while
+        # their profile drawer still read DEPLOYMENT_READY. Keep both in sync.
+        bundle = dict(candidate.passport_json or {})
+        if bundle.get("passport"):
+            passport = dict(bundle["passport"])
+            passport["status"] = "REDEPLOYED"
+            bundle["passport"] = passport
+            candidate.passport_json = bundle
+            flag_modified(candidate, "passport_json")
+
         name = candidate.name
         role = candidate.role
         bu = candidate.target_bu
@@ -1174,7 +1227,7 @@ async def get_diagnostic_view(talent_id: str, refresh: bool = False):
         if not t_db.passport_json:
             # First evaluation ever: compute passport (+ lazy match once).
             bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
-            await asyncio.to_thread(_fill_match, bundle, candidate)
+            await asyncio.to_thread(_fill_match, bundle, candidate, await _live_slots(session))
             changed = True
         elif refresh:
             # The View "Re-run" is PASSPORT-ONLY. Recompute passport + pathway
@@ -1194,7 +1247,7 @@ async def get_diagnostic_view(talent_id: str, refresh: bool = False):
                 # No match yet, OR the cached one is offline-engine text and a
                 # provider is live again — either way, compute a real one rather
                 # than carrying the degraded prose into the new passport.
-                await asyncio.to_thread(_fill_match, bundle, candidate)
+                await asyncio.to_thread(_fill_match, bundle, candidate, await _live_slots(session))
             changed = True
         else:
             # Normal open: serve from cache. Fill the match once if it's never been
@@ -1206,7 +1259,7 @@ async def get_diagnostic_view(talent_id: str, refresh: bool = False):
             # computed. Refill it as soon as a provider is live again --
             # otherwise the offline text stays cached forever.
             if not bundle.get("match") or _should_retry_match(bundle):
-                await asyncio.to_thread(_fill_match, bundle, candidate)
+                await asyncio.to_thread(_fill_match, bundle, candidate, await _live_slots(session))
                 changed = True
 
         if changed:
@@ -1271,7 +1324,7 @@ async def get_talent_detail(talent_id: str):
         if not t_db.passport_json:
             # Legacy/first access: build passport once, fill match once, cache.
             bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
-            await asyncio.to_thread(_fill_match, bundle, candidate)
+            await asyncio.to_thread(_fill_match, bundle, candidate, await _live_slots(session))
             t_db.passport_json = bundle
             t_db.readiness_score = bundle["passport"].get("readiness_score", t_db.readiness_score)
             t_db.gaps = bundle["passport"].get("gaps", t_db.gaps)
@@ -1284,11 +1337,13 @@ async def get_talent_detail(talent_id: str):
             # a real AI justification. A STALE match is NOT recomputed here — the
             # user does that via rematch.
             if not bundle.get("match") or _should_retry_match(bundle):
-                await asyncio.to_thread(_fill_match, bundle, candidate)
+                await asyncio.to_thread(_fill_match, bundle, candidate, await _live_slots(session))
                 t_db.passport_json = bundle
                 await session.commit()
 
-        passport = bundle["passport"]
+        passport = dict(bundle["passport"])
+        # Same authority rule as the roster list: trust the column.
+        passport["status"] = t_db.status or passport.get("status")
         pathway = apply_pathway_overrides(talent_id, list(bundle["pathway"]))
         match = bundle["match"]
         match_stale = _match_stale(bundle)
@@ -1335,7 +1390,7 @@ async def rematch_talent(talent_id: str):
             bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
 
         # Recompute the placement ranking and stamp it in sync with the passport.
-        await asyncio.to_thread(_fill_match, bundle, candidate)
+        await asyncio.to_thread(_fill_match, bundle, candidate, await _live_slots(session))
 
         t_db.passport_json = bundle
         session.add(t_db)
@@ -1374,120 +1429,182 @@ async def rematch_talent(talent_id: str):
 
 @app.post("/api/v1/ld/talents/{talent_id}/reassess")
 async def reassess_talent(talent_id: str):
-    """
-    Simulates candidate upskilling by incrementing academic performance/grades, 
-    satisfying the first gaps block using the Diagnostic Agent, and recalculating the Skill Passport.
+    """Advance the candidate's CURRENT training module, then re-evaluate.
+
+    ROUND 2.1 -- this endpoint used to fabricate the score. It built a real
+    passport and then threw the result away:
+
+        passport = diagnostic_agent.generate_skill_passport(candidate_dict)
+        passport["readiness_score"] = new_readiness   # <-- overwritten
+
+    `new_readiness` was base + (1-base) x (done_weeks / 4) -- a count of
+    pathway cards. It never touched a grade, a certification or any other
+    evidence, so readiness moved while the gap list and the skill matrix stayed
+    exactly where they were. The headline number and the competency data were
+    computed by two different mechanisms that disagreed.
+
+    What it does now:
+
+      1. Find the ACTIVE module (the first week not yet complete).
+      2. Raise every competency that module trains by ONE PSF level, capped at
+         what the role actually requires. Training is incremental: one press is
+         one step, not instant mastery.
+      3. Credit it as `upskill_training` (see ASSERTED_SOURCES) so the ledger
+         books it as ASSERTED, not evidenced -- nobody verified a transcript.
+         Otherwise pressing a button would inflate the platform's own ROI.
+      4. Mark the module complete once its competencies all meet the bar.
+      5. RECOMPUTE the passport from that evidence and let the Diagnostic Agent
+         set the score.
+
+    The readiness score is never written directly. It is whatever the agent
+    derives once the evidence changes -- which is what keeps the number and the
+    competency matrix in agreement.
     """
     async with AsyncSessionLocal() as session:
         result = await session.execute(select(TalentRoster).filter(TalentRoster.id == talent_id))
         t_db = result.scalar_one_or_none()
-        
+
         if not t_db:
             raise HTTPException(status_code=404, detail="Talent ID not found")
-            
-        old_bundle = t_db.passport_json or {}
-        old_pathway = old_bundle.get("pathway", [])
-        old_pathway = apply_pathway_overrides(t_db.id, old_pathway)
 
-        base_readiness = float(old_bundle.get("base_readiness_score") or old_bundle.get("passport", {}).get("readiness_score") or t_db.readiness_score or 0.55)
-        if base_readiness > 1.0:
-            base_readiness = round(base_readiness / 100.0, 2)
+        bundle = t_db.passport_json or {}
+        if not bundle.get("passport"):
+            candidate = _candidate_dict(t_db)
+            bundle = await asyncio.to_thread(compute_passport_bundle, candidate)
+            t_db.passport_json = bundle
 
-        done_weeks = [w for w in old_pathway if str(w.get("status", "")).upper() in ["DONE", "ACCOMPLISHED"]]
-        done_week_nums = {str(w.get("week")) for w in done_weeks}
-        done_count = len(done_week_nums)
-        total_weeks = max(4, len(old_pathway))
+        pathway = apply_pathway_overrides(t_db.id, list(bundle.get("pathway") or []))
+        matrix = {row.get("name"): row for row in bundle["passport"].get("skill_matrix", [])}
 
-        # Dynamically compute readiness score:
-        # 0 done weeks -> base_readiness (spamming button DOES NOT change score!)
-        # N done weeks -> base_readiness + (1.0 - base_readiness) * (done_count / total_weeks)
-        # Reverting a week reduces done_count -> score REDUCES back proportionally!
-        new_readiness = min(1.0, round(base_readiness + (1.0 - base_readiness) * (done_count / total_weeks), 2))
+        # 1) The active module: first week not already complete.
+        DONE_STATES = {"DONE", "ACCOMPLISHED", "BYPASSED", "COMPLETE", "COMPLETED"}
+        active = next((w for w in pathway
+                       if str(w.get("status", "")).upper() not in DONE_STATES), None)
 
-        academic_records = list(t_db.academic_records or [])
-        certifications = list(t_db.certifications or [])
-        gaps = list(t_db.gaps or [])
+        if active is None:
+            return {
+                "status": "success",
+                "message": (f"{t_db.name} has completed every module in the current "
+                            f"pathway. Nothing left to upskill -- readiness is "
+                            f"{round((t_db.readiness_score or 0) * 100)}%."),
+                "readiness_score": t_db.readiness_score,
+                "candidate_status": t_db.status,
+                "competencies": [],
+                "module_completed": False,
+                "agent_traces": [
+                    f"ROUTING_AGENT | NO-OP: No active module remains for {t_db.name}."
+                ],
+            }
 
-        candidate_dict = {
-            "id": t_db.id,
-            "name": t_db.name,
-            "role": t_db.role,
-            "target_bu": t_db.target_bu,
-            "readiness_score": new_readiness,
-            "status": t_db.status,
-            "academic_records": academic_records,
-            "certifications": certifications,
-            "projects": t_db.projects or [],
-            "extracurriculars": t_db.extracurriculars or [],
-            "gaps": gaps
-        }
+        comps = [c for c in (active.get("competencies") or []) if c]
+        if not comps and active.get("competency"):
+            comps = [active["competency"]]
 
-        passport = diagnostic_agent.generate_skill_passport(candidate_dict)
-        passport["readiness_score"] = new_readiness
+        # 2) Raise each competency by one level toward the requirement.
+        certs = list(t_db.certifications or [])
+        steps: List[Dict[str, Any]] = []
+        for comp in comps:
+            row = matrix.get(comp) or {}
+            have = int(row.get("current_level") or 0)
+            need = int(row.get("required_level") or 0)
+            if need and have >= need:
+                continue
+            target = min(have + 1, need) if need else have + 1
+            # Replace any previous upskilling credit for this competency so the
+            # level advances rather than accumulating duplicate rows.
+            certs = [c for c in certs
+                     if not (isinstance(c, dict) and c.get("skill") == comp
+                             and c.get("source") == "upskill_training")]
+            certs.append({"skill": comp, "score": 1.0, "kind": "skill",
+                          "source": "upskill_training", "level": target})
+            steps.append({"competency": comp, "from_level": have,
+                          "to_level": target, "required_level": need})
 
-        if new_readiness >= 0.85:
-            passport["status"] = "DEPLOYMENT_READY"
-            t_db.status = "DEPLOYMENT_READY"
+        if not steps:
+            module_done = True
+        else:
+            t_db.certifications = certs
+            flag_modified(t_db, "certifications")
+            module_done = all(s["to_level"] >= s["required_level"]
+                              for s in steps if s["required_level"])
 
-        pathway = routing_agent.generate_4week_pathway(passport, existing_plan=old_bundle.get("pathway_plan"))
+        # 5) Recompute from the changed evidence. Pin the week->competency map
+        #    so the grid does not reshuffle under the user mid-training.
+        candidate = _candidate_dict(t_db)
+        candidate["certifications"] = certs
+        prior_plan = ["||".join(w.get("competencies")
+                                or ([w["competency"]] if w.get("competency") else []))
+                      for w in pathway] or bundle.get("pathway_plan") or None
+        new_bundle = await asyncio.to_thread(compute_passport_bundle, candidate, prior_plan)
+        if bundle.get("match"):
+            new_bundle["match"] = bundle["match"]
+            new_bundle["match_rev"] = bundle.get("match_rev")
 
-        # Preserve DONE status for accomplished weeks
-        for w in pathway:
-            if str(w.get("week")) in done_week_nums:
+        # 4) Carry module completion forward onto the regenerated grid.
+        done_nums = {str(w.get("week")) for w in pathway
+                     if str(w.get("status", "")).upper() in DONE_STATES}
+        if module_done:
+            done_nums.add(str(active.get("week")))
+        for w in new_bundle.get("pathway") or []:
+            if str(w.get("week")) in done_nums:
                 w["status"] = "Done"
                 w["notes"] = "Accomplished by candidate"
-
-        # Save recalculations back to DB
-        t_db.readiness_score = new_readiness
-        t_db.gaps = passport["gaps"]
-
-        new_bundle = {
-            "passport": passport,
-            "pathway": pathway,
-            "base_readiness_score": base_readiness,
-            "passport_rev": _rev()
-        }
-        if old_bundle.get("match"):
-            new_bundle["match"] = old_bundle["match"]
-            new_bundle["match_rev"] = old_bundle.get("match_rev")
+            elif str(w.get("week")) == str(active.get("week")):
+                w["status"] = "Active"
+                w["notes"] = "In training - competencies partially advanced."
 
         t_db.passport_json = new_bundle
         flag_modified(t_db, "passport_json")
+        passport = new_bundle["passport"]
+        t_db.readiness_score = passport.get("readiness_score", t_db.readiness_score)
+        t_db.gaps = passport.get("gaps", t_db.gaps)
+        t_db.status = passport.get("status", t_db.status)
+
         session.add(t_db)
         await session.commit()
 
-        # Update vector engine registration
         vector_engine.register_candidate_vector({
-            "id": t_db.id,
-            "name": t_db.name,
-            "role": t_db.role,
+            "id": t_db.id, "name": t_db.name, "role": t_db.role,
             "target_bu": t_db.target_bu,
-            "readiness_score": passport["readiness_score"],
-            "status": passport["status"],
-            "academic_records": academic_records,
-            "certifications": certifications,
-            "gaps": passport["gaps"]
+            "readiness_score": passport.get("readiness_score"),
+            "status": passport.get("status"),
+            "academic_records": t_db.academic_records or [],
+            "certifications": certs,
+            "gaps": passport.get("gaps", []),
         })
-        
+
         new_score = passport["readiness_score"]
         gaps_str = ", ".join(passport["gaps"]) if passport["gaps"] else "None"
         candidate_name = t_db.name
         candidate_status = passport["status"]
-        
-    removed_gap = ", ".join([w.get("topic", "") for w in done_weeks]) if done_weeks else "None"
+        week_no = active.get("week")
+        topic = active.get("topic") or ", ".join(comps) or f"week {week_no}"
+
+    detail = "; ".join(
+        f"{s['competency']} L{s['from_level']}->L{s['to_level']}"
+        + (f" (needs L{s['required_level']})" if s["required_level"] else "")
+        for s in steps
+    ) or "no competency was below its required level"
+
     agent_traces = [
-        f"DIAGNOSTIC_AGENT | REASSESSMENT: Triggered competency reassessment for {candidate_name}.",
-        f"DIAGNOSTIC_AGENT | UPSKILLED: Recalculated index for {candidate_name}. Readiness score: {int(new_score*100)}%.",
-        f"ONTOLOGY_AGENT | TAXONOMY: Verified competency upskilling certification for {removed_gap}.",
-        f"ROUTING_AGENT | RE-ROUTED: Re-routing dynamic training path. Gaps remaining: {gaps_str}.",
-        f"PREDICTIVE_MATCHMAKER | PIPELINE: Re-scoring matchmaking vector. Candidate is now {candidate_status}."
+        f"ROUTING_AGENT | MODULE: Week {week_no} ('{topic}') selected as the active training module.",
+        f"DIAGNOSTIC_AGENT | UPSKILLED: {detail}.",
+        (f"ROUTING_AGENT | COMPLETED: Week {week_no} met its competency bar."
+         if module_done else
+         f"ROUTING_AGENT | IN PROGRESS: Week {week_no} advanced but not yet at the bar."),
+        f"DIAGNOSTIC_AGENT | RE-EVALUATED: Readiness recomputed from evidence -> {int(new_score*100)}%.",
+        f"ROUTING_AGENT | RE-ROUTED: Gaps remaining: {gaps_str}.",
     ]
-    
+
     return {
         "status": "success",
-        "message": f"Successfully reassessed and upskilled {candidate_name}.",
+        "message": (f"Week {week_no} training applied for {candidate_name} - {detail}. "
+                    f"Readiness recomputed to {int(new_score*100)}% ({candidate_status})."),
         "readiness_score": new_score,
         "candidate_status": candidate_status,
+        "competencies": comps,
+        "steps": steps,
+        "module_completed": module_done,
         "passport": passport,
         "agent_traces": agent_traces
     }
@@ -1507,21 +1624,56 @@ async def mark_week_endpoint(talent_id: str, req: MarkWeekRequest):
         if not t_db:
             raise HTTPException(status_code=404, detail="Talent ID not found")
 
+        # ------------------------------------------------------------------
+        # This endpoint used to be COSMETIC: it wrote a label into the cached
+        # pathway and nothing else. It credited no competencies and recomputed
+        # no readiness, so ticking a week moved neither the score nor the gap
+        # list, and any later recompute regenerated the status from evidence
+        # and wiped it. It also wrote the caller's raw string ("DONE"), while
+        # the ledger matches {"Done", "Bypassed"} -- so a ticked week never
+        # counted toward savings either.
+        #
+        # Marking a week complete now credits that week's competencies with
+        # source="module_completion" and recomputes the passport, exactly as a
+        # bypass does. Un-ticking withdraws the credit again.
+        # ------------------------------------------------------------------
+        want_done = str(req.status).upper() in ("DONE", "ACCOMPLISHED", "COMPLETE", "COMPLETED")
+        changed, comps = await _credit_week_competencies(
+            t_db, req.week, source="module_completion", credit=want_done)
+
+        # Canonical casing so build_ledger's COMPLETED_MODULE_STATES matches.
         bundle = dict(t_db.passport_json or {})
         pathway = list(bundle.get("pathway") or [])
-        
         for w in pathway:
             if str(w.get("week")) == str(req.week):
-                w["status"] = req.status
-                w["notes"] = "Accomplished by candidate" if str(req.status).upper() == "DONE" else "Queued module"
-
+                w["status"] = "Done" if want_done else "Ready"
+                w["notes"] = ("Accomplished by candidate" if want_done
+                              else "Queued module")
         bundle["pathway"] = pathway
         t_db.passport_json = bundle
         flag_modified(t_db, "passport_json")
         session.add(t_db)
         await session.commit()
+
+        readiness_after = t_db.readiness_score
+        status_after = t_db.status
         
-    return {"status": "success", "message": f"Week {req.week} status updated to {req.status}."}
+    label = ", ".join(comps) if comps else f"week {req.week}"
+    if changed:
+        msg = (f"Week {req.week} marked {'complete' if want_done else 'incomplete'} - "
+               f"{label} {'credited' if want_done else 'withdrawn'}; readiness now "
+               f"{round((readiness_after or 0) * 100)}% ({status_after}).")
+    else:
+        msg = (f"Week {req.week} marked {'complete' if want_done else 'incomplete'}. "
+               f"No competency change (already in that state).")
+    return {
+        "status": "success",
+        "message": msg,
+        "competencies": comps,
+        "credit_changed": changed,
+        "readiness_score": readiness_after,
+        "candidate_status": status_after,
+    }
 
 @app.post("/api/v1/ld/talents/{talent_id}/override_pathway")
 async def override_pathway(talent_id: str, req: OverridePathwayRequest):
@@ -1812,7 +1964,12 @@ async def get_ledger_rates(session) -> Dict[str, float]:
 
 
 def _asserted_competencies(certifications) -> set:
-    """Competencies credited by an L&D bypass rather than earned by evidence.
+    """Competencies credited by the system rather than earned by evidence.
+
+    Covers every source in ASSERTED_SOURCES -- an admin bypass, a module marked
+    complete, or simulated upskilling. All three are unverified: nobody checked
+    a transcript. Keeping them out of the "evidenced" bucket is what stops the
+    platform inflating its own ROI when someone clicks a button.
 
     This is the DURABLE trace of a bypass. The old analytics code counted
     pathway weeks labelled "Bypassed", but override_pathway deletes that
@@ -1827,9 +1984,85 @@ def _asserted_competencies(certifications) -> set:
             score = float(c.get("score") or 0)
         except (TypeError, ValueError):
             continue
-        if score >= 0.999 and c.get("source") == "pathway_override" and c.get("skill"):
+        if score >= 0.999 and c.get("source") in ASSERTED_SOURCES and c.get("skill"):
             out.add(c["skill"])
     return out
+
+
+async def _credit_week_competencies(t_db, week: int, source: str, credit: bool):
+    """Credit (or withdraw) every competency a pathway week trains.
+
+    A week is a MODULE bundling several competencies, so completing it must
+    credit ALL of them -- crediting one meant finishing every week still left
+    gaps and 100% was unreachable.
+
+    Writes certifications with score 1.0 and the given `source` (see
+    ASSERTED_SOURCES), then RECOMPUTES the passport from that evidence. The
+    readiness score is never written directly: it is whatever the Diagnostic
+    Agent derives once the evidence changes. That is the invariant that keeps
+    the headline number and the competency matrix in agreement.
+
+    Returns (changed: bool, competencies: List[str]).
+    """
+    bundle_now = t_db.passport_json or {}
+    base_pathway = list(bundle_now.get("pathway") or [])
+
+    comps: List[str] = []
+    for wk in base_pathway:
+        if str(wk.get("week")) == str(week):
+            comps = [c for c in (wk.get("competencies") or []) if c]
+            if not comps and wk.get("competency"):
+                comps = [wk["competency"]]
+            break
+    if not comps:
+        return False, []
+
+    certs = list(t_db.certifications or [])
+    changed = False
+
+    if credit:
+        have = {c.get("skill") for c in certs
+                if isinstance(c, dict) and float(c.get("score") or 0) >= 0.999}
+        for comp in comps:
+            if comp not in have:
+                certs.append({"skill": comp, "score": 1.0,
+                              "kind": "skill", "source": source})
+                changed = True
+    else:
+        keep = []
+        for c in certs:
+            if (isinstance(c, dict) and c.get("skill") in comps
+                    and float(c.get("score") or 0) >= 0.999
+                    and c.get("source") in ASSERTED_SOURCES):
+                changed = True
+                continue
+            keep.append(c)
+        certs = keep
+
+    if not changed:
+        return False, comps
+
+    t_db.certifications = certs
+    candidate = _candidate_dict(t_db)
+    candidate["certifications"] = certs
+
+    # Pin the week->competency mapping to the grid the user is looking at, so
+    # the affected card updates in place instead of the whole plan reshuffling.
+    prior_plan = ["||".join(w.get("competencies")
+                            or ([w["competency"]] if w.get("competency") else []))
+                  for w in base_pathway] or bundle_now.get("pathway_plan") or None
+
+    new_bundle = await asyncio.to_thread(compute_passport_bundle, candidate, prior_plan)
+    if bundle_now.get("match"):
+        new_bundle["match"] = bundle_now["match"]
+        new_bundle["match_rev"] = bundle_now.get("match_rev")
+
+    t_db.passport_json = new_bundle
+    flag_modified(t_db, "passport_json")
+    t_db.readiness_score = new_bundle["passport"].get("readiness_score", t_db.readiness_score)
+    t_db.gaps = new_bundle["passport"].get("gaps", t_db.gaps)
+    t_db.status = new_bundle["passport"].get("status", t_db.status)
+    return True, comps
 
 
 def build_ledger(rows: List[Any], rates: Dict[str, float]) -> Dict[str, Any]:
@@ -2434,7 +2667,16 @@ async def explain_talent_score(talent_id: str):
     passport["projects"] = candidate.get("projects", [])
     passport["extracurriculars"] = candidate.get("extracurriculars", [])
 
-    explanation = await asyncio.to_thread(matchmaker.explain_match, passport)
+    # PredictiveMatchmaker has no explain_match() -- this route raised
+    # AttributeError on every call. Rather than add the method to the legacy
+    # embedding matcher, explain from PSFMatchmaker, which is what
+    # /company_matches already uses: deterministic level-by-level comparison
+    # against the PSF catalogue, with the exact competencies met and short.
+    explanation = await asyncio.to_thread(
+        psf_matchmaker.company_role_matches, passport, 5, 0.0)
+    explanation["talent_id"] = talent_id
+    explanation["readiness_score"] = bundle["passport"].get("readiness_score")
+    explanation["skill_matrix"] = bundle["passport"].get("skill_matrix", [])
     explanation["inputs"] = {
         "academic_records": candidate.get("academic_records", []),
         "certifications": candidate.get("certifications", []),
@@ -2444,13 +2686,10 @@ async def explain_talent_score(talent_id: str):
     return explanation
 
 
-@app.get("/explain/{talent_id}", response_class=HTMLResponse)
-async def serve_score_explainer(talent_id: str):
-    """Human-readable score breakdown page for a candidate."""
-    html_path = Path(__file__).parent / "frontend" / "explain.html"
-    if not html_path.exists():
-        return HTMLResponse(content="<h1>explain.html not found</h1>", status_code=404)
-    return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
+# REMOVED: GET /explain/{talent_id} served frontend/explain.html, a file that
+# was never created, so the route only ever returned a 404 page. The score
+# breakdown now lives in the Next.js talent drawer, backed by the JSON endpoint
+# above. Nothing linked to it.
 
 
 from fastapi.staticfiles import StaticFiles

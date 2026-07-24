@@ -49,6 +49,12 @@ def reset_breakers() -> None:
     _BREAKER.clear()
 
 def providers_available() -> bool:
+    """True when at least one CONFIGURED provider is out of cooldown.
+
+    Correct now that _trip() keys the breaker by provider name. Previously the
+    breaker was written as "LLM" while this read provider names, so it returned
+    True even with the breaker open.
+    """
     return any(not _breaker_open(p) for p in detect_providers())
 
 _PLACEHOLDERS = {
@@ -68,15 +74,21 @@ except ImportError:
     HAS_OPENAI_SDK = False
 
 def detect_providers() -> List[str]:
+    """Providers that are BOTH configured AND actually implemented below.
+
+    This used to also report Gemini, Groq and OpenAI. Only OpenRouter and
+    Gemini were ever implemented in generate_structured(), so a Groq- or
+    OpenAI-only key made every agent take the "AI is available" branch and then
+    fail without a network call -- a silent, permanent offline mode while the
+    UI claimed AI was on.
+
+    AXIS now standardises on OpenRouter (which fronts any upstream model), so
+    detection reports exactly the one provider that can actually be called.
+    Anything listed here MUST have a branch in generate_structured().
+    """
     providers = []
-    if _valid(os.getenv("OPENROUTER_API_KEY")):
+    if _valid(os.getenv("OPENROUTER_API_KEY")) and HAS_OPENAI_SDK:
         providers.append("OpenRouter")
-    if _valid(os.getenv("GEMINI_API_KEY")):
-        providers.append("Gemini")
-    if _valid(os.getenv("GROQ_API_KEY")):
-        providers.append("Groq")
-    if _valid(os.getenv("OPENAI_API_KEY")):
-        providers.append("OpenAI")
     return providers
 
 TEMP_FACTUAL = 0.0
@@ -101,10 +113,15 @@ def _openai_compatible_json(
     base_url: str = None,
     model: str = "gpt-4o-mini",
     temperature: float = TEMP_FACTUAL,
+    timeout: int = None,
 ) -> BaseModel:
     if not HAS_OPENAI_SDK:
         raise RuntimeError("openai SDK not installed")
-    client = OpenAI(api_key=api_key, base_url=base_url)
+    # AXIS_LLM_TIMEOUT was dead config: _REQUEST_TIMEOUT was defined and never
+    # referenced, so the client had NO timeout and a hung provider could block
+    # a request indefinitely.
+    client = OpenAI(api_key=api_key, base_url=base_url,
+                    timeout=timeout or _REQUEST_TIMEOUT)
     sys_msg = (
         "You are an expert HR analytics engine for Ayala Corporation. "
         "Return ONLY a valid JSON object matching the requested schema."
@@ -140,10 +157,15 @@ def generate_structured(prompt: str, schema: Type[BaseModel], *, label: str = ""
     if not providers:
         raise RuntimeError("No LLM provider configured -> offline engine")
 
-    if _breaker_open("LLM"):
+    # ROUND 3.4 -- breaker is keyed PER PROVIDER. It used to be a single global
+    # "LLM" key, while providers_available() and /api/v1/system/status both
+    # checked provider NAMES that were never written -- so the breaker could be
+    # open while both reported healthy.
+    open_now = [p for p in providers if _breaker_open(p)]
+    if len(open_now) == len(providers):
         raise RuntimeError("LLM circuit breaker open -> offline engine")
 
-    if "OpenRouter" in providers and HAS_OPENAI_SDK:
+    if "OpenRouter" in providers and HAS_OPENAI_SDK and not _breaker_open("OpenRouter"):
         try:
             out = _openai_compatible_json(
                 prompt, schema,
@@ -151,19 +173,25 @@ def generate_structured(prompt: str, schema: Type[BaseModel], *, label: str = ""
                 base_url="https://openrouter.ai/api/v1",
                 model=os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
                 temperature=temperature,
+                timeout=_REQUEST_TIMEOUT,
             )
             axis_log(f"[AXIS][CHAIN] {label}: OpenRouter SUCCEEDED.")
+            _BREAKER.pop("OpenRouter", None)   # recovered
             return out
         except Exception as e:
-            axis_log(f"[AXIS][CHAIN] {label}: OpenRouter call failed: {e}")
+            # Pass the REAL exception so _cooldown_seconds() can classify it.
+            # _trip() used to be called with a hardcoded literal, which meant
+            # the string match never saw "quota" or "429" and the 900 s / 60 s
+            # cooldowns were unreachable -- everything got 15 s.
+            cd = _trip("OpenRouter", e)
+            axis_log(f"[AXIS][CHAIN] {label}: OpenRouter call failed ({e}); "
+                     f"breaker open {cd}s.")
 
-    if "Gemini" in providers:
-        try:
-            out = _gemini_json_call(prompt, schema, os.getenv("GEMINI_API_KEY"))
-            axis_log(f"[AXIS][CHAIN] {label}: Gemini SUCCEEDED.")
-            return out
-        except Exception as e:
-            axis_log(f"[AXIS][CHAIN] {label}: Gemini API call failed: {e}")
+    # NOTE: the Gemini branch that used to sit here has been removed along with
+    # Gemini detection. It ignored the `temperature` argument entirely, so an
+    # OpenRouter failure silently falling over to Gemini reintroduced
+    # non-deterministic grading (the readiness drift documented in README S18).
+    # _gemini_json_call() is retained below, unused, if you ever re-enable it --
+    # give it a temperature parameter first.
 
-    _trip("LLM", RuntimeError("API provider call failed"))
     raise RuntimeError("LLM call failed -> falling back to offline engine")

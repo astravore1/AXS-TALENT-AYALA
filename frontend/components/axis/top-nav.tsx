@@ -26,7 +26,7 @@ export function TopNav({
   activeView: ViewKey
   onViewChange: (v: ViewKey) => void
   candidates: Candidate[]
-  selectedCandidateId: string
+  selectedCandidateId: string | null
   onSelectCandidate: (id: string) => void
   onRegister: () => void
   onOpenRoi: () => void
@@ -83,7 +83,7 @@ export function TopNav({
 
             <div className="relative">
               <select
-                value={selectedCandidateId}
+                value={selectedCandidateId ?? ""}
                 onChange={(e) => onSelectCandidate(e.target.value)}
                 className="appearance-none rounded-lg border border-slate-700 bg-slate-800 py-2 pl-3 pr-8 text-xs font-medium text-slate-200 outline-none transition-colors hover:border-slate-600 focus:border-indigo-500 max-w-[160px] xl:max-w-[220px]"
                 aria-label="Select candidate"

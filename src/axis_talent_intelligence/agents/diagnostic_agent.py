@@ -142,6 +142,20 @@ class BatchAssessment(BaseModel):
     assessments: List[_OneAssessment] = Field(default_factory=list)
 
 
+# System-generated credit markers. A certification carrying score >= 0.999 AND
+# one of these sources is treated as ASSERTED mastery (credited at the level the
+# role requires) rather than as ordinary rated evidence.
+#
+#   pathway_override  - an L&D admin pressed Bypass ("they already know this")
+#   module_completion - the candidate was marked complete on a pathway week
+#   upskill_training  - simulated training progress (Upskill / Reassess)
+#
+# Crucially this does NOT include user-supplied certifications (source=None).
+# Keying on the score alone meant the registration form, which sent 4.0, handed
+# out unverified L4 credit for every skill typed into it.
+ASSERTED_SOURCES = {"pathway_override", "module_completion", "upskill_training"}
+
+
 class DiagnosticAgent:
     """Grounds candidate evaluation in the PSF-AAI rubric."""
 
@@ -162,15 +176,41 @@ class DiagnosticAgent:
         # Competencies credited by an L&D bypass override. Tracked explicitly so
         # the LLM refine pass cannot silently re-grade them (see step 3).
         asserted: set = set()
+        # comp -> explicitly asserted PSF level (upskilling); absent = full bypass
+        asserted_levels: Dict[str, int] = {}
 
         def add(comp: str, level: int, label: str):
             if comp:
                 evidence.setdefault(comp, []).append((level, label))
 
+        # ROUND 3.3 -- ONE batched ontology call for ALL free text.
+        #
+        # Courses were batched, but certifications and projects each made their
+        # own LLM round-trip. Measured cost per passport:
+        #     T005 (6 courses,  4 certs) -> 12 sequential calls, ~10.6K tokens
+        #     T010 (7 courses, 36 certs) -> 46 sequential calls, ~41.6K tokens
+        #     one POST /ld/reset         -> ~244 sequential calls
+        # Certification names repeat heavily across candidates, so batching also
+        # lets the ontology agent's cache do real work.
         academic = candidate_profile.get("academic_records", [])
-        course_map = self.ontology_agent.map_courses_batch(
-            [c.get("course", "") for c in academic]
-        )
+        certs_in = candidate_profile.get("certifications", []) or []
+        projects_in = candidate_profile.get("projects", []) or []
+
+        course_names = [c.get("course", "") for c in academic]
+        # Asserted credits are already canonical PSF names and are resolved by
+        # match_functional(), so they never need an ontology lookup.
+        cert_names = [c.get("skill", "") for c in certs_in
+                      if isinstance(c, dict) and c.get("skill")
+                      and not (float(c.get("score", 0) or 0) >= 0.999
+                               and c.get("source") in ASSERTED_SOURCES)]
+        project_texts = [p if isinstance(p, str) else json.dumps(p) for p in projects_in]
+
+        all_text = [t for t in (course_names + cert_names + project_texts) if t]
+        combined = self.ontology_agent.map_courses_batch(all_text) if all_text else {}
+
+        course_map = {n: combined.get(n, []) for n in course_names}
+        cert_map = {n: combined.get(n, []) for n in cert_names}
+        project_map = {t: combined.get(t, []) for t in project_texts}
         for course in academic:
             cname = course.get("course", "")
             grade = float(course.get("grade", 0.70) or 0.70)
@@ -183,18 +223,42 @@ class DiagnosticAgent:
                 continue
             kind = cert.get("kind", "skill")
             score = float(cert.get("score", 0.0) or 0.0)
-            # A score of exactly 1.0 is an L&D "bypass" override (asserted mastery).
-            if score >= 0.999:
+            # An L&D "bypass" override (asserted mastery) is identified by BOTH a
+            # score of 1.0 AND source="pathway_override" -- the marker that
+            # override_pathway() writes and that _asserted_competencies() in
+            # app.py already requires.
+            #
+            # Previously this branch keyed on the score alone. Any caller that
+            # sent a score >= 0.999 for an ordinary rated skill (the registration
+            # form sent 4.0) silently received unverified L4 credit. Requiring
+            # the source flag means only a real bypass can assert mastery.
+            if score >= 0.999 and cert.get("source") in ASSERTED_SOURCES:
                 canon = self.repo.match_functional(skill)
                 comp_asserted = canon or skill
                 asserted.add(comp_asserted)
-                add(comp_asserted, BYPASS_ASSERTED_LEVEL, "L&D override (asserted)")
+                # An asserted credit may name an EXPLICIT level. Upskilling
+                # ("Upskill / Reassess") advances a competency one PSF level at
+                # a time, so it must be able to assert L2 without jumping the
+                # candidate straight to full mastery the way a bypass does.
+                # Without a level, the old all-or-nothing bypass behaviour
+                # applies.
+                explicit = cert.get("level")
+                if explicit is not None:
+                    try:
+                        lv = int(explicit)
+                    except (TypeError, ValueError):
+                        lv = BYPASS_ASSERTED_LEVEL
+                    asserted_levels[comp_asserted] = max(
+                        asserted_levels.get(comp_asserted, 0), lv)
+                    add(comp_asserted, lv, "L&D upskilling (asserted)")
+                else:
+                    add(comp_asserted, BYPASS_ASSERTED_LEVEL, "L&D override (asserted)")
                 continue
             comps = set()
             canon = self.repo.match_functional(skill)
             if canon:
                 comps.add(canon)
-            for c in self.ontology_agent.map_course_to_skills(skill):
+            for c in cert_map.get(skill, []):
                 comps.add(c)
             if kind == "certification":
                 # Certificates are credentials, not rated proficiencies: they
@@ -209,7 +273,7 @@ class DiagnosticAgent:
 
         for proj in candidate_profile.get("projects", []):
             text = proj if isinstance(proj, str) else json.dumps(proj)
-            for comp in self.ontology_agent.map_course_to_skills(text):
+            for comp in project_map.get(text, []):
                 add(comp, PROJECT_MAX_LEVEL - 1, "project experience")
 
         # collapse evidence -> a single attained level per competency
@@ -245,10 +309,26 @@ class DiagnosticAgent:
         #     provider key was configured. Hide asserted competencies from it.
         for comp in asserted:
             if comp in required:
-                attained[comp] = max(attained.get(comp, 0),
-                                     max(BYPASS_ASSERTED_LEVEL, required[comp]))
-                attained_reason[comp] = ("L&D override (asserted) - credited at the "
-                                         "level this role requires.")
+                if comp in asserted_levels:
+                    # Explicit level: credit exactly that, never above the bar.
+                    # Partial progress must remain a gap so readiness climbs
+                    # gradually instead of jumping to 100% on the first press.
+                    lv = min(asserted_levels[comp], required[comp])
+                    prior = attained.get(comp, 0)
+                    attained[comp] = max(prior, lv)
+                    # Only claim credit for the level if the training is what
+                    # actually set it. Stacked evidence can already sit higher,
+                    # and overwriting the rationale there would misattribute an
+                    # evidenced level to an unverified assertion.
+                    if lv > prior:
+                        attained_reason[comp] = (
+                            f"L&D upskilling (asserted) - trained to L{lv} of "
+                            f"L{required[comp]} required.")
+                else:
+                    attained[comp] = max(attained.get(comp, 0),
+                                         max(BYPASS_ASSERTED_LEVEL, required[comp]))
+                    attained_reason[comp] = ("L&D override (asserted) - credited at the "
+                                             "level this role requires.")
 
         if used_psf and detect_providers():
             self._llm_refine(name, evidence, required, attained, attained_reason,

@@ -27,6 +27,7 @@ import {
 import { cn } from "@/lib/utils"
 import type { Candidate, Requisition, KpiCard } from "@/lib/types"
 import { SectionCard, SectionHeader, StageBadge, ProgressBar, Avatar } from "./ui"
+import { ingestRequisitions } from "@/lib/data"
 import { SkillPill } from "./tier-badge"
 
 const KPI_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -70,7 +71,7 @@ export function PipelineView({
   onRunMatchmaking: () => void
 }) {
   const readyRoster = (candidates || []).filter(
-    (c) => c.stage === "READY" || c.stage === "DEPLOYMENT_READY",
+    (c) => c.stage === "DEPLOYMENT_READY",
   )
 
   return (
@@ -104,7 +105,7 @@ function HeroBanner({
   onRunMatchmaking: () => void
 }) {
   const readyCount = candidates.filter(
-    (c) => c.stage === "READY" || c.stage === "DEPLOYMENT_READY",
+    (c) => c.stage === "DEPLOYMENT_READY",
   ).length
 
   return (
@@ -141,11 +142,11 @@ function HeroBanner({
 function KpiGrid({ candidates = [] }: { candidates: Candidate[] }) {
   const total = candidates.length
   const inAssessment = candidates.filter(
-    (c) => c.stage === "ASSESSING" || c.stage === "DIAGNOSTIC" || c.stage === "TARGETING",
+    (c) => c.stage === "ASSESSING" || c.stage === "TARGETING",
   ).length
   const inTraining = candidates.filter((c) => c.stage === "TRAINING").length
   const deploymentReady = candidates.filter(
-    (c) => c.stage === "READY" || c.stage === "DEPLOYMENT_READY",
+    (c) => c.stage === "DEPLOYMENT_READY",
   ).length
   const redeployed = candidates.filter((c) => c.stage === "REDEPLOYED").length
 
@@ -554,23 +555,31 @@ function RequisitionsTable({ requisitions = [] }: { requisitions: Requisition[] 
   )
 }
 
-function ScraperTool() {
+function ScraperTool({ onIngested }: { onIngested?: () => void }) {
   const [url, setUrl] = useState("https://careers.enterprise.com/openings")
-  const [tags, setTags] = useState<string[]>(["Data Scientist", "Cloud", "Remote"])
+  const [bu, setBu] = useState("Globe")
+  // Keywords are the ROLES to open. Free-text keywords like "Remote" are not
+  // roles, so the defaults are now real PSF role names the backend recognises.
+  const [tags, setTags] = useState<string[]>(["Data Scientist", "Data Engineer"])
   const [running, setRunning] = useState(false)
+
+  const [result, setResult] = useState<string | null>(null)
 
   const runScraper = async () => {
     setRunning(true)
-    try {
-      await fetch("/api/v1/ld/jobs/ingest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, keywords: tags }),
-      })
-    } catch (e) {
-      console.warn("Scraper error:", e)
-    }
+    setResult(null)
+    // POST /ld/jobs/ingest takes a LIST of requisitions, not { url, keywords }.
+    // Each keyword is treated as a role to open against the selected BU.
+    const items = tags.map((role) => ({
+      bu_name: bu,
+      role: role.trim(),
+      essential_skills: [] as string[],
+      active_vacancies: 1,
+    }))
+    const res = await ingestRequisitions(items)
+    setResult(res.ok ? `Ingested ${items.length} requisition(s).` : `Failed — ${res.detail}`)
     setRunning(false)
+    if (res.ok) onIngested?.()
   }
 
   return (

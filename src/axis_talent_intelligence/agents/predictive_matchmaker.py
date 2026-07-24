@@ -40,6 +40,13 @@ class PredictiveMatchmaker:
     """
     def __init__(self, routing_agent: RoutingAgent = None):
         self.routing_agent = routing_agent or RoutingAgent()
+        # Deterministic PSF level comparison -- the same engine behind
+        # /company_matches. Replaces the embedding similarity search.
+        try:
+            from .psf_matchmaker import PSFMatchmaker
+        except ImportError:
+            from agents.psf_matchmaker import PSFMatchmaker
+        self.psf = PSFMatchmaker()
         
         # Corporate Business Unit (BU) Active Requirements
         self.bu_slots: List[Dict[str, Any]] = [
@@ -63,43 +70,84 @@ class PredictiveMatchmaker:
             }
         ]
 
-    def match_talent_to_bus(self, skill_passport: Dict[str, Any]) -> Dict[str, Any]:
+    def match_talent_to_bus(self, skill_passport: Dict[str, Any],
+                            live_slots: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+        """Rank a candidate against open requisitions by PSF competency fit.
+
+        ROUND 3.1 / 3.2 -- this used to do two things wrong.
+
+        1. It scored candidates with `vector_engine`, whose FallbackEmbedder
+           (active whenever sentence-transformers is absent) is MD5-seeded
+           random vectors summed per word. That is exact word overlap plus
+           noise, not meaning. Measured against a Data Engineer requisition,
+           "ETL pipelines Spark Python databases" scored 0.010 while
+           "poetry medieval history flower arranging" scored 0.085 -- a
+           qualified candidate ranked eight times worse than nonsense.
+
+        2. `self.bu_slots` was a hardcoded list of three slots, so every
+           requisition added through /ld/bus/add_requisition was invisible here
+           while /company_matches (which reads the DB) could see it. The two
+           matching surfaces disagreed with each other.
+
+        Both are now fixed by scoring the way PSFMatchmaker already does:
+        compare the candidate's ATTAINED level against the role's REQUIRED
+        level, competency by competency. Competencies are a closed vocabulary
+        with explicit level bars, so this is not an approximation of the right
+        answer -- it is the right answer, and it costs nothing per call.
+        Embeddings are for guessing at meaning in open-ended text; there is no
+        open-ended text here.
+
+        The LLM budget is spent where it actually adds something: the
+        justification prose and the sprint pathway, below.
         """
-        Evaluates a single candidate skill passport against all active BU slots.
-        Returns the best match using dense vector semantic search.
-        """
-        best_match = None
-        highest_similarity = -1.0
-        
-        # Aggregate candidate text representation and encode it
-        candidate_text = vector_engine.aggregate_candidate_text(skill_passport)
-        cand_emb = vector_engine.model.encode(candidate_text)
-        cand_norm = np.linalg.norm(cand_emb)
-        if cand_norm > 0:
-            cand_emb = cand_emb / cand_norm
-            
-        slot_similarities = {}
-        for slot in self.bu_slots:
-            # Construct a rich IT-centric profile match vector query string from target BU requirements
-            essential_skills = ", ".join(slot.get('essential_skills', [])) if slot.get('essential_skills') else "Entry-Level General IT Support"
-            matched_role = slot.get('target_position', slot.get('role', ''))
-            matched_bu = slot.get('bu_name', '')
-            
-            slot_text = f"Seeking an Information Technology professional proficient in {essential_skills} for the technical position of {matched_role} at {matched_bu}."
-            
-            slot_emb = vector_engine.model.encode(slot_text)
-            slot_norm = np.linalg.norm(slot_emb)
-            if slot_norm > 0:
-                slot_emb = slot_emb / slot_norm
-                
-            similarity = float(np.dot(cand_emb, slot_emb))
-            slot_similarities[slot["bu_name"]] = similarity
-            
-            # Match by highest semantic similarity
-            if similarity > highest_similarity:
-                highest_similarity = similarity
-                best_match = slot
-                    
+        slots = live_slots if live_slots is not None else self.bu_slots
+        levels = {r.get("name"): int(r.get("current_level") or 0)
+                  for r in skill_passport.get("skill_matrix", [])}
+
+        scored: List[Dict[str, Any]] = []
+        for slot in slots:
+            role = slot.get("target_position") or slot.get("role") or ""
+            required = {}
+            try:
+                req = self.psf.repo.role_requirements(self.psf.repo.resolve_role(role) or role)
+                required = (req or {}).get("functional_required", {}) or {}
+            except Exception:
+                required = {}
+
+            if not required:
+                # Requisition role is outside the PSF catalogue: fall back to
+                # the requisition's own declared skills, treated as L2 bars.
+                required = {sk: 2 for sk in (slot.get("essential_skills") or []) if sk}
+
+            if not required:
+                continue
+
+            ratios, met, gaps = [], [], []
+            for comp, need in required.items():
+                have = int(levels.get(comp, 0))
+                ratios.append(min(1.0, have / need) if need else 1.0)
+                (met if have >= need else gaps).append(
+                    {"competency": comp, "have_level": have, "need_level": need})
+
+            fit = round(sum(ratios) / len(ratios), 4) if ratios else 0.0
+            open_slots = int(slot.get("vacancies", 0) or 0)
+            scored.append({
+                "slot": slot, "fit": fit, "met": met, "gaps": gaps,
+                "open": open_slots,
+                "bu_name": slot.get("bu_name", ""),
+                "role": role,
+                "essential_skills": list(required.keys()),
+            })
+
+        # Best fit wins; an open vacancy breaks a tie, because placing someone
+        # in a role with no seat is not a placement.
+        scored.sort(key=lambda x: (round(x["fit"], 3), x["open"] > 0, x["open"]), reverse=True)
+
+        best = scored[0] if scored else None
+        highest_similarity = best["fit"] if best else 0.0
+        best_match = best["slot"] if best else None
+        slot_similarities = {f'{x["bu_name"]} / {x["role"]}': x["fit"] for x in scored}
+
         # Generate the personalized learning pathway to tackle the gaps
         sprint_info = self.routing_agent.generate_sprint_pathway(skill_passport)
         pathways = sprint_info.get("pathways", [])

@@ -4,7 +4,8 @@ import { useState, useEffect } from "react"
 import { Settings2, ChevronDown, Loader2, ShieldCheck } from "lucide-react"
 import type { Candidate } from "@/lib/types"
 import { Modal } from "./modal"
-import { handleBypassOverride } from "@/lib/data"
+import { handleBypassOverride, toOverrideAction, fetchCandidateDetail } from "@/lib/data"
+import type { LearningWeek } from "@/lib/types"
 
 export function OverrideModal({
   open,
@@ -18,21 +19,63 @@ export function OverrideModal({
   presetCandidateId?: string
 }) {
   const [candidateId, setCandidateId] = useState(presetCandidateId ?? candidates[0]?.id ?? "")
-  const [module, setModule] = useState("")
+  // The module is now identified by WEEK NUMBER, not by title. The backend
+  // matches on the week number, and titles are not unique or stable.
+  const [week, setWeek] = useState<number | "">("")
   const [action, setAction] = useState("Bypass Module & Mark Mastered")
   const [notes, setNotes] = useState("")
   const [applying, setApplying] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [pathway, setPathway] = useState<LearningWeek[]>([])
+  const [loadingPathway, setLoadingPathway] = useState(false)
 
   useEffect(() => {
     if (presetCandidateId) setCandidateId(presetCandidateId)
   }, [presetCandidateId, open])
 
+  // GET /ld/talents does not include the week-by-week pathway (it returns
+  // pathway_plan, a flat string array), so the roster candidate cannot
+  // populate this dropdown. Pull the real modules from the detail endpoint.
+  useEffect(() => {
+    if (!open || !candidateId) return
+    let cancelled = false
+    setLoadingPathway(true)
+    setError(null)
+    fetchCandidateDetail(candidateId)
+      .then((detail) => {
+        if (cancelled) return
+        const weeks = detail?.pathway ?? []
+        setPathway(weeks)
+        setWeek(weeks.length > 0 ? weeks[0].week : "")
+      })
+      .finally(() => !cancelled && setLoadingPathway(false))
+    return () => {
+      cancelled = true
+    }
+  }, [candidateId, open])
+
   const selected = candidates.find((c) => c.id === candidateId)
 
   const apply = async () => {
+    if (week === "") {
+      setError("Select a module first.")
+      return
+    }
     setApplying(true)
-    await handleBypassOverride({ candidateId, module, action, notes })
+    setError(null)
+    const res = await handleBypassOverride({
+      candidateId,
+      week: Number(week),
+      action: toOverrideAction(action),
+      notes,
+    })
     setApplying(false)
+    if (!res.ok) {
+      // Previously this failed with a 422 and still closed the modal with a
+      // success toast. Keep it open and say what went wrong.
+      setError(res.detail)
+      return
+    }
     setNotes("")
     onClose()
   }
@@ -73,19 +116,28 @@ export function OverrideModal({
           ))}
         </SelectField>
 
-        <SelectField label="Target Module" value={module} onChange={setModule}>
-          <option value="">Select a module…</option>
-          {selected?.pathway.map((w) => (
-            <option key={w.week} value={w.title}>
-              Week {w.week} · {w.title}
+        <SelectField
+          label="Target Module"
+          value={week === "" ? "" : String(week)}
+          onChange={(v) => setWeek(v === "" ? "" : Number(v))}
+        >
+          <option value="">
+            {loadingPathway ? "Loading modules…" : "Select a module…"}
+          </option>
+          {pathway.map((w) => (
+            <option key={w.week} value={String(w.week)}>
+              Week {w.week} · {w.title} ({w.status})
             </option>
           ))}
         </SelectField>
 
         <SelectField label="Action" value={action} onChange={setAction}>
-          <option>Bypass Module & Mark Mastered</option>
+          {/* These two map to the backend literals BYPASS and ADD.
+              "Force Re-assessment" was removed: override_pathway has no such
+              action, so it silently behaved as a bypass. Use the profile's
+              Upskill / Reassess button for that instead. */}
+          <option>Bypass Module &amp; Mark Mastered</option>
           <option>Reset Module Progress</option>
-          <option>Force Re-assessment</option>
         </SelectField>
 
         <div>
@@ -98,6 +150,12 @@ export function OverrideModal({
             className="w-full resize-none rounded-lg border border-border bg-card px-3 py-2 text-sm outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
           />
         </div>
+
+        {error && (
+          <p className="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+            Override failed — {error}
+          </p>
+        )}
       </div>
     </Modal>
   )

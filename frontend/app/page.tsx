@@ -10,6 +10,7 @@ import {
   handleRunMatchmaking,
   handleUpskillReassess,
   handleMarkWeek,
+  apiRequest,
 } from "@/lib/data"
 import { TopNav } from "@/components/axis/top-nav"
 import { PipelineView } from "@/components/axis/pipeline-view"
@@ -86,16 +87,20 @@ export default function Page() {
   }
 
   const deploy = async (c: Candidate) => {
-    await handleDeployCandidate(c.id)
+    const res = await handleDeployCandidate(c.id)
+    if (!res.ok) {
+      notify(`⚠️ Could not deploy ${c.name} — ${res.detail}`)
+      return
+    }
     notify(`${c.name} deployed to ${c.businessUnit}.`)
     await reloadData()
   }
 
   const removeCandidate = async (c: Candidate) => {
-    try {
-      await fetch(`/api/v1/ld/talents/${c.id}`, { method: "DELETE" })
-    } catch (e) {
-      console.warn("Delete candidate API error:", e)
+    const res = await apiRequest(`/api/v1/ld/talents/${c.id}`, { method: "DELETE" })
+    if (!res.ok) {
+      notify(`⚠️ Could not delete ${c.name} — ${res.detail}`)
+      return
     }
     setCandidates((prev) => prev.filter((x) => x.id !== c.id))
     notify(`${c.name} deleted from pipeline.`)
@@ -104,18 +109,21 @@ export default function Page() {
 
   const runMatchmaking = async () => {
     notify("Running AI matchmaking across the talent pool…")
-    await handleRunMatchmaking()
+    const res = await handleRunMatchmaking()
+    if (!res.ok) {
+      notify(`⚠️ Matchmaking failed — ${res.detail}`)
+      return
+    }
     notify("Matchmaking complete — talent fits updated.")
     await reloadData()
   }
 
   const resetSimulation = async () => {
     notify("⏳ Resetting simulation — restoring all candidates to original state…")
-    try {
-      const res = await fetch("/api/v1/ld/reset", { method: "POST" })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    } catch (e) {
-      console.warn("Reset API error:", e)
+    const reset = await apiRequest("/api/v1/ld/reset", { method: "POST" })
+    if (!reset.ok) {
+      notify(`⚠️ Reset failed — ${reset.detail}`)
+      return
     }
     // Clear local state immediately so the UI feels instant
     setDetailsCandidate(null)
@@ -162,7 +170,12 @@ export default function Page() {
       }),
     )
 
-    await handleMarkWeek(candidateId, week, targetStatus)
+    const res = await handleMarkWeek(candidateId, week, targetStatus)
+    if (!res.ok) {
+      notify(`⚠️ Could not update week ${week} — ${res.detail}`)
+      await reloadData()
+      return
+    }
 
     const targetIsDone = targetStatus === "DONE"
     notify(
@@ -241,7 +254,7 @@ export default function Page() {
       <OverrideModal
         open={showOverride}
         candidates={candidates}
-        defaultCandidateId={overrideCandidateId}
+        presetCandidateId={overrideCandidateId}
         onClose={() => {
           setShowOverride(false)
           setOverrideCandidateId(undefined)

@@ -1,6 +1,15 @@
 export type CompetencyTier = "Expert" | "Intermediate" | "Beginner" | "No Evidence"
 
-export type PipelineStage = "DIAGNOSTIC" | "TRAINING" | "READY" | "REDEPLOYED"
+/* Mirrors the backend's TalentRoster.status vocabulary exactly. The previous
+ * set ("DIAGNOSTIC" | "READY") did not match anything the API emits, so stage
+ * comparisons in pipeline-view.tsx were unreachable and candidates were sorted
+ * into the wrong columns. Use normalizeStage() in lib/data.ts to coerce. */
+export type PipelineStage =
+  | "ASSESSING"
+  | "TARGETING"
+  | "TRAINING"
+  | "DEPLOYMENT_READY"
+  | "REDEPLOYED"
 
 export type WeekStatus = "DONE" | "ACTIVE" | "READY" | "LOCKED"
 
@@ -47,6 +56,8 @@ export interface Candidate {
   openings: number
   evaluationStatus: "Current" | "Outdated - Needs Re-run"
   domainSummary: Record<Competency["domain"], CompetencyTier>
+  /** Raw 0-4 per-domain scores from the backend's `categories` block. */
+  domainScores?: Record<string, number>
   competencies: Competency[]
   pathway: LearningWeek[]
   verifiedStrengths: string[]

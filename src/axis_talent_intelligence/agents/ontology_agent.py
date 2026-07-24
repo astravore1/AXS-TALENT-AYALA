@@ -257,6 +257,13 @@ class OntologyAgent:
                     "\n\nReturn a mappings array; each item has course and competencies."
                 )
                 data = generate_structured(prompt, BatchCourseMapping, label=f"Ontology[{len(courses)} courses]")
+                # Match the model's echoed name back to the REQUESTED name
+                # case/whitespace-insensitively. Keying on the raw echo meant
+                # any capitalisation drift ("Database Systems" for "database
+                # systems") missed, and every drifted item fell through to its
+                # own extra LLM call below -- the N+1 this batch exists to
+                # avoid.
+                by_norm = {c.strip().lower(): c for c in courses}
                 for m in data.mappings:
                     valid = []
                     for nm in m.competencies:
@@ -264,7 +271,8 @@ class OntologyAgent:
                         if canon and canon not in valid:
                             valid.append(canon)
                     if valid:
-                        result[m.course] = valid
+                        key = by_norm.get(str(m.course).strip().lower(), m.course)
+                        result[key] = valid
             except Exception:
                 pass
         for c in courses:  # deterministic fill-in for anything the batch missed

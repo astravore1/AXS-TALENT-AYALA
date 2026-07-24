@@ -49,17 +49,23 @@ export function SectionHeader({
   )
 }
 
+/* Keys now match the backend status vocabulary. The old DIAGNOSTIC/READY keys
+ * never matched a real status, so STAGE_STYLES[stage] and STAGE_LABELS[stage]
+ * returned undefined for ASSESSING, TARGETING and DEPLOYMENT_READY — the badge
+ * rendered unstyled with no text. */
 const STAGE_STYLES: Record<PipelineStage, string> = {
-  DIAGNOSTIC: "bg-sky-50 text-sky-700 border-sky-200",
+  ASSESSING: "bg-sky-50 text-sky-700 border-sky-200",
+  TARGETING: "bg-indigo-50 text-indigo-700 border-indigo-200",
   TRAINING: "bg-amber-50 text-amber-700 border-amber-200",
-  READY: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  DEPLOYMENT_READY: "bg-emerald-50 text-emerald-700 border-emerald-200",
   REDEPLOYED: "bg-violet-50 text-violet-700 border-violet-200",
 }
 
 const STAGE_LABELS: Record<PipelineStage, string> = {
-  DIAGNOSTIC: "Diagnostic",
+  ASSESSING: "Assessing",
+  TARGETING: "Targeting",
   TRAINING: "Training",
-  READY: "Ready",
+  DEPLOYMENT_READY: "Ready",
   REDEPLOYED: "Redeployed",
 }
 

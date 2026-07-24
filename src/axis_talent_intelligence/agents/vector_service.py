@@ -10,6 +10,22 @@ except ImportError:
     HAS_SENTENCE_TRANSFORMERS = False
 
 class FallbackEmbedder:
+    """WARNING: this is NOT a semantic embedder.
+
+    It sums MD5-seeded random vectors per word, so it measures exact word
+    overlap plus noise. Measured against a Data Engineer requisition:
+
+        "ETL pipelines Spark Python databases"        -> 0.010
+        "poetry medieval history flower arranging"    -> 0.085
+
+    A qualified candidate scored eight times WORSE than nonsense. Any ranking
+    built on this is meaningless.
+
+    Role matching no longer uses it -- PredictiveMatchmaker and PSFMatchmaker
+    both compare PSF competency levels directly. It survives only for the
+    legacy `vector_engine` registry. If you reintroduce it for ranking, install
+    sentence-transformers first and check HAS_SENTENCE_TRANSFORMERS.
+    """
     """
     Deterministic numpy-based fallback embedder that generates dense sentence embeddings 
     by mapping text tokens to normal distribution vectors and normalizing their sum.

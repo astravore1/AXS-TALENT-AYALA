@@ -97,8 +97,16 @@ export function RegisterTalentModal({ open, onClose }: { open: boolean; onClose:
 
   const submit = async () => {
     setSubmitting(true)
-    await handleRegisterCandidate(form)
+    setError(null)
+    const res = await handleRegisterCandidate(form)
     setSubmitting(false)
+    if (!res.ok) {
+      // The modal used to close on failure and report nothing. It now stays
+      // open with the backend's validation message (e.g. an out-of-range
+      // grade or score) so the input can be corrected.
+      setError(res.detail)
+      return
+    }
     reset()
     onClose()
   }

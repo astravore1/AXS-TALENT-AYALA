@@ -16,6 +16,7 @@ AXIS evaluates student/candidate competency against the **PSF-AAI** (Philippine 
 6. [Core concepts & data model](#6-core-concepts--data-model)
 7. [The scoring engine (how readiness is computed)](#7-the-scoring-engine)
 8. [The learning pathway (4-week syllabus)](#8-the-learning-pathway)
+8a. [Upskill / Reassess](#8a-upskill--reassess)
 9. [The matchmaking engine](#9-the-matchmaking-engine)
 10. [LLM usage: temperatures, call sites, triggers](#10-llm-usage)
 11. [Resilience: circuit breakers & offline fallback](#11-resilience)
@@ -26,6 +27,7 @@ AXIS evaluates student/candidate competency against the **PSF-AAI** (Philippine 
 16. [Common workflows](#16-common-workflows)
 17. [Where AI is used](#17-so-where-does-the-llm-actually-work)
 18. [Troubleshooting](#18-troubleshooting)
+19. [Change log](#19-change-log)
 
 ---
 
@@ -46,7 +48,7 @@ AXIS closes that gap by:
 
 **Two portals** share one dashboard:
 - **L&D Portal** — metrics, candidate roster, analytics, matchmaking.
-- **Admin Portal** — candidate database inspector, requisitions manager, demand simulator, text-to-SQL sandbox.
+- **Admin Portal** — candidate database inspector and requisitions manager.
 
 ---
 
@@ -75,7 +77,7 @@ AXIS closes that gap by:
 ┌───────▼─────────────────────────┐   ┌────────────────────────┐
 │  llm_chain.py                   │   │  data/psf/*.csv        │
 │  provider fallback + breakers   │   │  PSF-AAI framework     │
-│  Gemini │ OpenRouter │ Groq │ OAI│   │  31 roles, competencies│
+│         OpenRouter                │   │  31 roles, competencies│
 └─────────────────────────────────┘   └────────────────────────┘
         │
 ┌───────▼──────────────────────────────────────────────────────┐
@@ -103,10 +105,10 @@ src/axis_talent_intelligence/
 │   ├── ontology_agent.py        # course text  -> PSF competency
 │   ├── diagnostic_agent.py      # evidence     -> levels, gaps, readiness
 │   ├── routing_agent.py         # gaps         -> 4-week syllabus
-│   ├── predictive_matchmaker.py # candidate    -> best BU slot
-│   ├── vector_service.py        # embeddings + cosine similarity
+│   ├── predictive_matchmaker.py # candidate -> best BU slot (PSF levels)
+│   ├── vector_service.py        # legacy candidate registry (NOT used for scoring)
 │   ├── psf_repository.py        # loads/queries the PSF CSV framework
-│   ├── psf_matchmaker.py        # PSF role fit ranking
+│   ├── psf_matchmaker.py        # PSF role fit ranking (shared scoring core)
 │   ├── orchestrator.py          # CrewAI live-telemetry stream (demo view)
 │   └── axis_log.py              # structured logging
 │
@@ -149,7 +151,7 @@ pip install -r src/axis_talent_intelligence/requirements.txt
 
 # 2. configure keys (optional — the app runs fully offline without them)
 cp .env.example src/axis_talent_intelligence/.env
-#   then edit and add your GEMINI_API_KEY
+#   then edit and add your OPENROUTER_API_KEY
 
 # 3. run
 python src/axis_talent_intelligence/app.py
@@ -173,20 +175,16 @@ All optional — with none set, AXIS runs in fully deterministic **offline mode*
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | – | Google Gemini key |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model id |
-| `OPENROUTER_API_KEY` | – | OpenRouter key |
-| `OPENROUTER_MODEL` | `openai/gpt-4o-mini` | OpenRouter model |
-| `GROQ_API_KEY` | – | Groq key |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Groq model |
-| `OPENAI_API_KEY` | – | OpenAI key |
-| `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model |
+| `OPENROUTER_API_KEY` | – | OpenRouter key. **The only provider key AXIS reads.** |
+| `OPENROUTER_MODEL` | `openai/gpt-4o-mini` | OpenRouter model. OpenRouter fronts any upstream model, so switch models here rather than adding providers. |
 | `AXIS_LLM_TIMEOUT` | `30` | Seconds per LLM attempt |
 | `AXIS_COOLDOWN_QUOTA` | `900` | Breaker cooldown after quota error (s) |
 | `AXIS_COOLDOWN_RATE` | `60` | Breaker cooldown after rate limit (s) |
 | `AXIS_COOLDOWN_TRANSIENT` | `15` | Breaker cooldown after transient error (s) |
 | `AXIS_LOG_FILE` / `AXIS_LOG_CONSOLE` | – | Logging destinations |
 | `AXIS_ERROR_FILE` / `AXIS_ERRORS_CONSOLE` | – | Error logging |
+
+`GEMINI_API_KEY`, `GROQ_API_KEY` and `OPENAI_API_KEY` are **ignored**. See §10.
 
 > ⚠️ **Never commit `.env`.** Add it to `.gitignore`. If a key has ever been committed, rotate it.
 
@@ -328,11 +326,79 @@ When a module is bypassed, **every competency in it** is written to `certificati
 { "skill": "Data Design", "score": 1.0, "kind": "skill", "source": "pathway_override" }
 ```
 
-A score `≥ 0.999` is the Diagnostic Agent's **asserted-mastery** signal, graded at `BYPASS_ASSERTED_LEVEL` (L4). The passport is then recomputed, so readiness, gaps, skill matrix, and status all update together.
+A score `≥ 0.999` **combined with a recognised `source`** is the Diagnostic Agent's **asserted-mastery** signal, graded at `BYPASS_ASSERTED_LEVEL` (L4) or the role's requirement, whichever is higher. The passport is then recomputed, so readiness, gaps, skill matrix, and status all update together.
 
 `ADD` (re-activate) removes those credits, returning the competencies to the gap list and the card to `Active`.
 
+### The three system credit sources
+
+`diagnostic_agent.ASSERTED_SOURCES` — a credit is only asserted mastery if its `source` is one of these:
+
+| Source | Written by | Meaning |
+|---|---|---|
+| `pathway_override` | Bypass / Edit Path | "They already know this — skip the module." Credits at full mastery. |
+| `module_completion` | ✓ on a week card | "They completed this module." Credits at full mastery. |
+| `upskill_training` | Upskill / Reassess | "They trained one level." Carries an explicit `level`, capped at the role's requirement. |
+
+> **Why the source matters.** This check used to key on the **score alone**, so
+> *any* caller sending `≥ 0.999` received unverified L4 credit. The registration
+> form sent `score: 4.0`, which meant every skill typed into it was silently
+> credited as an admin bypass at L4. Registration payloads are now bounded to
+> `0.0–1.0` and carry no source, so they can never assert mastery.
+
+All three are booked as **asserted** in the ledger — none of them is verified evidence.
+
 > **Note:** bypass asserts *unverified* mastery. Bypassing every module will drive any candidate to 100% / `DEPLOYMENT_READY`. That is the intended admin power, not a bug.
+
+---
+
+## 8a. Upskill / Reassess
+
+`POST /api/v1/ld/talents/{id}/reassess`
+
+Pressing **Upskill / Reassess** trains the candidate's **current module** by one
+PSF level, then re-evaluates:
+
+1. Find the **active module** — the first week not already complete.
+2. For each competency that module trains, raise the attained level by **one**,
+   capped at what the role requires. Training is incremental: one press is one
+   step, not instant mastery.
+3. Write it as `upskill_training` with an explicit `level`, so the ledger books
+   it as **asserted** — nobody verified a transcript.
+4. Mark the module complete once every competency in it meets the bar.
+5. **Recompute the passport from that evidence.**
+
+The readiness score is never written directly. It is whatever the Diagnostic
+Agent derives once the evidence changes — which is the invariant that keeps the
+headline number and the competency matrix in agreement.
+
+A typical run (T005, seeded):
+
+| Press | Readiness | Gaps | Module finished? |
+|---|---|---|---|
+| 1 | 0.76 | 5 | no — one level short |
+| 2 | 0.85 | 3 | yes |
+| 3 | 0.88 | 2 | yes |
+| 4 | 0.91 | 1 | yes |
+| 5 | 0.95 | 1 | no |
+| 6 | 1.00 | 0 | yes |
+| 7 | — | — | *"has completed every module — nothing left to upskill"* |
+
+> **What it used to do.** It built a real passport and then threw the result
+> away:
+>
+> ```python
+> passport = diagnostic_agent.generate_skill_passport(candidate_dict)
+> passport["readiness_score"] = new_readiness   # <-- overwritten
+> ```
+>
+> `new_readiness` was `base + (1 - base) × (done_weeks / 4)` — a count of
+> pathway cards. It never touched a grade, a certification, or any other
+> evidence. Readiness moved while the gap list and skill matrix stayed exactly
+> where they were, so the headline number and the competency data were computed
+> by two different mechanisms that disagreed. On T007 that showed as readiness
+> rising 0.69 → 0.77 with **gaps unchanged at 5** and not one competency level
+> altered.
 
 ---
 
@@ -340,15 +406,36 @@ A score `≥ 0.999` is the Diagnostic Agent's **asserted-mastery** signal, grade
 
 Two independent things are often confused:
 
-### Match % — pure math, no LLM
-`agents/vector_service.py` + `predictive_matchmaker.py`
+### Match % — pure math, no LLM, no embeddings
+`agents/predictive_matchmaker.py` + `agents/psf_matchmaker.py`
 
-1. Build a text blob for the candidate (role, courses, skills, gaps).
-2. Build a text blob per open slot: *"Seeking an IT professional proficient in {skills} for {role} at {BU}."*
-3. Encode both. If `sentence-transformers` is installed → **MiniLM embeddings**; otherwise a deterministic **hash-based fallback** (MD5-seeded word vectors, summed and normalised ≈ bag-of-words overlap).
-4. `match_confidence = cosine(candidate, slot)`, clamped to `[0, 1]`, highest slot wins.
+1. Read the candidate's **attained PSF level** per competency from the cached passport's `skill_matrix`.
+2. Read each open requisition's **required level** per competency from the PSF catalogue. Requisitions whose role is outside the catalogue fall back to their own declared `skills`, treated as L2 bars.
+3. `fit = mean(min(1, attained / required))` across the role's required competencies.
+4. Highest fit wins; an **open vacancy breaks a tie**, because placing someone in a role with no seat is not a placement.
+
+Requisitions are read **live from `bu_demand`**, so anything added through `/ld/bus/add_requisition` is immediately visible here and to `/company_matches`.
 
 **Temperature has no effect on this number.**
+
+> **Why not embeddings?** Earlier builds scored with cosine similarity over
+> `vector_service`. Whenever `sentence-transformers` was absent — which is easy,
+> it is a ~1 GB PyTorch dependency — the fallback embedder summed MD5-seeded
+> random vectors per word. That measures exact word overlap plus noise, not
+> meaning. Measured against a Data Engineer requisition:
+>
+> | text | score |
+> |---|---|
+> | `ETL pipelines Spark Python databases` | **0.010** |
+> | `poetry medieval history flower arranging` | **0.085** |
+>
+> A qualified candidate ranked eight times worse than nonsense.
+>
+> Embeddings exist to guess at meaning in open-ended text. AXIS has no
+> open-ended text: competencies are a **closed 78-item vocabulary with explicit
+> level bars per role**. Comparing those directly is not an approximation of the
+> right answer — it *is* the right answer, and it costs nothing per call.
+> `vector_service` survives only for the legacy candidate registry.
 
 ### Justification prose — LLM
 The Eligibility / Readiness narrative is generated by one LLM call at `TEMP_CREATIVE` (see §10).
@@ -361,11 +448,23 @@ The Eligibility / Readiness narrative is generated by one LLM call at `TEMP_CREA
 ## 10. LLM usage
 
 ### Provider fallback order
-`agents/llm_chain.py` → `detect_providers()` returns providers that have **both** a valid key and an installed SDK, tried in this order:
+`agents/llm_chain.py` → `detect_providers()` returns providers that have **both** a valid key and an installed SDK:
 
 ```
-OpenRouter → Gemini → Groq → OpenAI → (offline deterministic fallback)
+OpenRouter → (offline deterministic fallback)
 ```
+
+> **AXIS is OpenRouter-only.** Earlier builds advertised a four-provider chain,
+> but `generate_structured()` only ever implemented OpenRouter and Gemini.
+> A Groq- or OpenAI-only key made every agent take the "AI is available"
+> branch and then fail *without a network call* — a silent, permanent offline
+> mode while the UI reported AI as active.
+>
+> The Gemini branch has also been removed: it ignored the `temperature`
+> argument entirely, so an OpenRouter failure falling over to Gemini
+> reintroduced non-deterministic grading. Do not set `GEMINI_API_KEY`,
+> `GROQ_API_KEY` or `OPENAI_API_KEY` — they are ignored. OpenRouter fronts
+> any upstream model, so pick the model with `OPENROUTER_MODEL` instead.
 
 ### Temperature policy
 
@@ -387,13 +486,29 @@ TEMP_CREATIVE = 0.4   # human-facing prose
 | # | Call site | What it does | When it fires |
 |---|---|---|---|
 | 1 | `diagnostic_agent.py:_llm_refine` | Re-grades attained competency levels against the PSF rubric, in **one batched call** | Every passport computation, **only if** a provider exists **and** the role is a PSF role |
-| 2 | `ontology_agent.py` (single) | Maps one course title → competencies | When a course is not resolved by the keyword table |
-| 3 | `ontology_agent.py` (batch) | Maps many course titles at once | Passport computation with multiple unmapped courses |
+| 2 | `ontology_agent.py` (single) | Maps one free-text item → competencies | Rare: only for items the batch call did not resolve |
+| 3 | `ontology_agent.py` (batch) | Maps **all** courses, certifications and projects in one call | Every passport computation with unmapped free text |
 | 4 | `cv_extractor.py:_llm_cv` | Extracts name/role/skills/projects from CV text | `POST /ld/talents/extract_cv` with AI mode |
 | 5 | `cv_extractor.py:_llm_transcript` | Extracts courses + grades from a transcript | Same endpoint, transcript upload |
-| 6 | `app.py:translate_text_to_sql` | Natural language → SQLite query | `POST /admin/sandbox/nlp` |
 
 > Call 6 previously passed **no** temperature and inherited the provider default (~1.0) — the highest-variance call in the app, on the feature least tolerant of it. Now pinned to `0.0`.
+
+#### Call volume
+
+Courses were batched but certifications and projects each made their own
+round-trip, and the batch keyed results on the model's echoed name, so any
+capitalisation drift fell through to a per-item call anyway. Measured per
+passport:
+
+| Candidate | Evidence | Before | After |
+|---|---|---|---|
+| T005 | 6 courses, 4 certs | 12 calls (~10.6K tokens) | **2** |
+| T010 | 7 courses, 36 certs, 1 project | 46 calls (~41.6K tokens) | **3** |
+| `POST /ld/reset` | all 11 candidates | ~244 calls | **33** |
+
+All free text now goes through one batched call, echoed names are matched
+case-insensitively, and asserted credits skip the ontology entirely (they are
+already canonical PSF names).
 
 #### Creative — `temperature = 0.4`
 
@@ -416,8 +531,8 @@ TEMP_CREATIVE = 0.4   # human-facing prose
 | Readiness formula (mean of ratios) | Competency level judgement vs. rubric |
 | Which competencies a week contains, and Done/Active/Ready status | Course-title → competency mapping |
 | Bypass crediting and level assertion | CV / transcript field extraction |
-| Match % (cosine similarity) | Match justification prose |
-| `DEPLOYMENT_READY` threshold logic | Text-to-SQL translation |
+| Match % (PSF level comparison) | Match justification prose |
+| `DEPLOYMENT_READY` threshold logic | — |
 | The entire financial ledger | — |
 | Requirement sets (read from PSF CSVs) | Learning-path prose |
 
@@ -425,19 +540,47 @@ In short: **the AI supplies judgement; local code does the arithmetic and bookke
 
 ---
 
+### Endpoints not reached by the Next.js UI
+
+After the Round 1 wiring pass, these routes work but nothing in the React app
+calls them. They are **kept, not deleted** — each is a valid API surface and
+some are one small component away from being useful. Deleting working
+endpoints to tidy a list is a worse trade than documenting them.
+
+| Endpoint | Status | Note |
+|---|---|---|
+| `POST /ld/talents/{id}/rematch` | keep | Drawer already receives `match_stale`; add a "Re-run" button. |
+| `GET /api/v1/system/status` | keep | Now safe to wire — the breaker fix means it reports `offline` honestly. |
+| `POST /ld/bus/add_requisition` | keep | A manual counterpart to the scraper form. |
+| `POST /ld/deploy_lms` | legacy | Dashboard-era; no UI planned. |
+| `POST /ld/remediate_drift` | legacy | Dashboard-era; no UI planned. |
+| `GET /api/v1/talent/profile` | legacy | Superseded by `/ld/talents/{id}`. |
+| `POST /ld/matchmake_stream` | legacy | SSE variant; the batch endpoint is used instead. |
+
+
 ## 11. Resilience
 
-`llm_chain.py` implements a **per-provider circuit breaker**:
+`llm_chain.py` implements a circuit breaker. When it is open, agents fall back to their **deterministic offline path** — the app never blocks on an AI failure.
 
 | Failure | Cooldown |
 |---|---|
-| Quota exceeded | 900 s (`AXIS_COOLDOWN_QUOTA`) |
-| Rate limited | 60 s (`AXIS_COOLDOWN_RATE`) |
+| Quota / billing / insufficient credit | 900 s (`AXIS_COOLDOWN_QUOTA`) |
+| Rate limited (429, resource exhausted) | 60 s (`AXIS_COOLDOWN_RATE`) |
 | Transient error | 15 s (`AXIS_COOLDOWN_TRANSIENT`) |
 
-Each attempt is bounded by `AXIS_LLM_TIMEOUT` (default 30 s). When a provider's breaker is open it is skipped; when **all** providers fail or none are configured, every agent falls back to its **deterministic offline path**. The app never blocks on an AI failure.
+The breaker is keyed **per provider**. A successful call clears that provider's
+breaker immediately. Each attempt is bounded by `AXIS_LLM_TIMEOUT` (default
+30 s), applied to the client. `providers_available()` reports whether any
+configured provider is out of cooldown, and `GET /api/v1/system/status` reads
+the same key the breaker writes.
 
-`GET /api/v1/system/status` reports each provider as `ready` / `unconfigured` / `offline`.
+> **Previously** the breaker was keyed globally as `"LLM"` while
+> `providers_available()` and `/system/status` both checked provider *names*
+> that were never written — so the breaker could be open while both reported
+> healthy. `_trip()` was also called with a hardcoded literal, discarding the
+> real exception, so `_cooldown_seconds()` never saw "quota" or "429" and every
+> failure got 15 s. `AXIS_LLM_TIMEOUT` was dead config: `_REQUEST_TIMEOUT` was
+> defined and never referenced, leaving the client with no timeout at all.
 
 ---
 
@@ -521,10 +664,18 @@ The page and the dashboard cards are computed by the **same function** (`build_l
 
 Each week card in the candidate profile carries two controls:
 
-| Control | Action sent | Effect |
+| Control | Endpoint | Effect |
 |---|---|---|
-| **✓ Accomplished** | `BYPASS` | Credits every competency in the module as asserted mastery |
-| **✗ Not yet** | `ADD` | Withdraws that credit; competencies return to the gap list |
+| **✓ Accomplished** | `POST .../mark_week` (`DONE`) | Credits every competency in the module (`module_completion`) and recomputes the passport |
+| **✗ Not yet** | `POST .../mark_week` (`READY`) | Withdraws that credit; competencies return to the gap list |
+| **Bypass / Edit Path** | `POST .../override_pathway` | Same crediting, sourced as `pathway_override`, chosen by week number |
+| **Upskill / Reassess** | `POST .../reassess` | Advances the *active* module by one PSF level per competency |
+
+> **Previously** `mark_week` was **cosmetic**: it wrote a label into the cached
+> pathway and nothing else — no competency credit, no recompute — and any later
+> recompute regenerated the status from evidence and wiped it. It also wrote the
+> caller's raw string (`"DONE"`) while the ledger matches `{"Done", "Bypassed"}`,
+> so a ticked week never counted toward savings either.
 
 Only one is ever enabled — ✓ on incomplete modules, ✗ on complete ones — so a module cannot be credited twice or un-credited when it was never credited.
 
@@ -562,15 +713,15 @@ Base path: `/api/v1`
 | `POST` | `/ld/talents/extract_cv` | Upload CV/TOR PDF → parsed fields |
 | `GET` | `/ld/diagnostic_view/{id}?refresh=` | Agent workspace view; `refresh=true` recomputes passport + pathway |
 | `GET` | `/ld/talents/{id}/explain` | Score explainability payload |
-| `GET` | `/explain/{id}` | HTML score explainer page |
 | `GET` | `/talent/profile` | Talent-portal profile (demo candidate) |
 
 ### Evaluation & pathway
 
 | Method | Path | Purpose |
 |---|---|---|
-| `POST` | `/ld/talents/{id}/rematch` | **Placement only.** Re-ranks the vector match, clears stale flag. Does *not* touch passport/pathway/readiness |
-| `POST` | `/ld/talents/{id}/reassess` | **Upskill simulation.** Raises all grades/certs by +0.15, grants the first gap as a cert, advances the pathway, recomputes |
+| `POST` | `/ld/talents/{id}/rematch` | **Placement only.** Re-ranks against live requisitions, clears stale flag. Does *not* touch passport/pathway/readiness |
+| `POST` | `/ld/talents/{id}/mark_week` | Marks one week complete/incomplete. Body: `{"week": 1, "status": "DONE"\|"READY"}`. Credits the module's competencies (`module_completion`) and recomputes |
+| `POST` | `/ld/talents/{id}/reassess` | **Upskill one module.** See §8a. Advances the active week by one PSF level per competency, then recomputes. Returns `steps[]`, `module_completed`, and the recomputed `readiness_score` |
 | `POST` | `/ld/talents/{id}/override_pathway` | Bypass / re-activate a module. Body: `{"module_id": "Week 1", "action": "BYPASS"\|"ADD", "notes": null}`. Credits every competency in the module and recomputes readiness |
 
 ### Matching
@@ -597,13 +748,10 @@ Base path: `/api/v1`
 |---|---|---|
 | `GET` | `/ld/metrics` | Headline KPIs |
 | `GET` | `/ld/analytics` | Charts data |
-| `POST` | `/ld/simulate_demand` | Predictive market demand simulator |
 | `POST` | `/ld/remediate_drift` | Curriculum drift remediation |
 | `GET` | `/ipeople/data` | Curriculum/institution data |
 | `POST` | `/ipeople/propose` | Propose a curriculum update |
 | `POST` | `/ld/deploy_lms` | Push pathway to enterprise LMS |
-| `POST` | `/admin/sandbox/nlp` | Natural language → SQL |
-| `POST` | `/admin/sandbox/query` | Execute a sandbox SQL query |
 | `POST` | `/ld/reset` | **Wipe and re-seed the database** |
 
 ### Financial ledger
@@ -632,7 +780,6 @@ Base path: `/api/v1`
 | `ensure_passport(t_db, session)` | Returns the cached bundle, computing it once if absent. |
 | `_candidate_dict(t_db)` | ORM row → plain dict for the agents. |
 | `apply_pathway_overrides(talent_id, pathway)` | Applies cosmetic week overrides. |
-| `translate_text_to_sql(nlp_query)` | Text-to-SQL (temperature `0.0`). |
 | `build_ledger(rows, rates)` | Per-candidate cost attribution. Backs BOTH the dashboard cards and the breakdown page, so they cannot disagree. |
 | `get_ledger_rates(session)` | Loads the cost assumptions, seeding the defaults row on first use. |
 | `_asserted_competencies(certifications)` | Competencies credited by an L&D bypass (`source="pathway_override"`) rather than earned by evidence. |
@@ -738,18 +885,123 @@ The LLM handles the parts needing **judgment or writing** — things with no fix
 | UI changes don't appear | Browser HTML cache. **Hard refresh** (Ctrl+Shift+R / Cmd+Shift+R). |
 | Readiness stuck at 0.00 | The role's required skills aren't competency names the ontology can emit. Use a **PSF role**, or align `bu_demand.skills` to real competency names. |
 | Readiness changes between identical runs | A prose/creative temperature leaked into a grading call. Grading must be `TEMP_FACTUAL = 0.0`. |
-| Candidate missing from the roster | `GET /ld/talents` defaults to `DEPLOYMENT_READY`. Pass an explicit `status`. |
+| Candidate missing from the roster | `GET /ld/talents` returns **all** statuses; pass `?status=` to filter. (The old note claiming it defaults to `DEPLOYMENT_READY` was wrong.) |
+| Deployed candidate still reads `DEPLOYMENT_READY` | Fixed. The DB column is now authoritative for status in both the roster list and the detail view, so the cached passport can no longer disagree with it — and already-stale rows self-heal on next read. |
+| "Upskill / Reassess" moves the score but the gaps don't change | Fixed. It used to compute a real passport and then overwrite the score with a count of completed week cards. It now advances real evidence and lets the agent recompute, so the score and the competency matrix always agree. |
+| Match % is identical or nonsensical across candidates | Fixed. Scoring is now PSF level comparison, not cosine similarity over a non-semantic fallback embedder. See §9. |
+| A new requisition doesn't appear in matchmaking | Fixed. `PredictiveMatchmaker` read three slots hardcoded in its constructor; it now reads `bu_demand` live, same as `/company_matches`. |
 | Requests hang for ~30 s | LLM provider unreachable. It will time out and fall back offline; clear the key to skip entirely. |
 | "Bypass did nothing" | Cached pathway predates the `competencies` field. Reset the DB so pathways regenerate. |
 | Pathway weeks shuffle after an action | `existing_plan` isn't being threaded through `compute_passport_bundle`. |
 | Micro-Learning Cost Mitigation reads PHP 0 | The old code counted pathway weeks labelled `Bypassed`, but `override_pathway` deletes that cosmetic label as soon as it credits the competency — so the counter could only ever be zero. It now counts `source="pathway_override"` certifications instead. If it still reads 0, no module has been completed yet. |
 | Ledger cards didn't change after a bypass | Browser HTML cache. **Hard refresh** (Ctrl+Shift+R / Cmd+Shift+R). `GET /api/v1/ld/analytics` shows the true server-side numbers. |
-| `/ledger` returns "ledger.html not found" | `ledger.html` is missing from `src/axis_talent_intelligence/frontend/`. |
+| `/ledger` returns "ledger.html not found" | `ledger.html` is missing from `src/axis_talent_intelligence/frontend/`. The Next.js ROI modal is the primary breakdown now. |
+| Frontend changes don't appear at all | `app.py` mounts the **compiled** `frontend/out` at `/`. Run `npm run build` in `frontend/` — editing `.tsx` alone changes nothing. |
+| Newly registered candidates score much lower than expected | Working as intended. Registration used to send `score: 4.0`, which tripped the asserted-mastery branch and credited every typed skill at L4. Scores are now bounded to `0.0–1.0` and carry no credit source. |
+| Ledger shows large "asserted" and PHP 0 "evidenced" | Working as intended. Bypass, ✓ Accomplished and Upskill all book as **asserted** — nobody verified a transcript. Evidenced value only appears when candidates' own records close a gap. |
 | ROI looks implausibly high | Check the asserted line on `/ledger`. Bypasses are unverified assertions and can dominate the total. |
-| `/ld/talents/{id}/explain` returns 500, `/explain/{id}` returns 404 | **Known broken, unrelated to the ledger.** `matchmaker.explain_match` was never implemented and `frontend/explain.html` was never created. Nothing in the UI links to either route. |
+| `/ld/talents/{id}/explain` returns 500, `/explain/{id}` returns 404 | **Fixed.** `/ld/talents/{id}/explain` now explains from `PSFMatchmaker` (deterministic level comparison, same source as `/company_matches`) instead of calling the non-existent `PredictiveMatchmaker.explain_match`. `/explain/{id}` has been **removed** — it served an HTML file that was never created; the breakdown now lives in the Next.js talent drawer. |
 
 ---
 
 ## License & credits
 
 Built on the **PSF-AAI** (Philippine Skills Framework for Analytics & AI) competency standard. Demo business units (Globe, BPI, Ayala Land) and all candidate records are fictional sample data.
+
+---
+
+## 19. Change log
+
+A remediation pass across the backend and the Next.js frontend. Grouped by what
+was actually wrong, since several symptoms shared one cause.
+
+### The two systemic causes
+
+Most reported failures were not backend logic. They were wiring.
+
+1. **`lib/data.ts` swallowed every error and returned `{ok: true}`.** A 422, a
+   500 and an unreachable backend were all indistinguishable from success. This
+   is why the pathway override looked like it "did nothing" instead of
+   returning a 422.
+2. **The React UI rendered `lib/data.ts` constants instead of live endpoints.**
+   The ledger, analytics and academic views contained **zero** `fetch` calls.
+   The older `dashboard.html` did call those endpoints, but `app.py` mounts
+   `frontend/out` at `/`, so the legacy dashboard became unreachable and its
+   wiring was never ported.
+
+### Frontend contract fixes
+
+| Area | Was | Now |
+|---|---|---|
+| Pathway override | Sent `module_name` (backend wants `module_id`), the module **title** (backend matches on week number), and UI labels like `"Bypass Module & Mark Mastered"` (backend compares to `"BYPASS"`/`"ADD"`) — four stacked bugs, any one fatal | Correct field, week number, and action literal |
+| Error handling | `{ok: true}` on every path | Real `{ok, status, detail}`, with FastAPI validation arrays flattened and surfaced in the toast |
+| Registration | `grade: "1.50"` (string, PH scale) and `score: 4.0` | Bounded `0.0–1.0`; accepts `"Python: 0.9"` inline |
+| Roster pathway | Mapped over `pathway_plan` **strings** as if they were week objects, producing four identical "Upskilling Sprint" week-1 cards for every candidate | Non-object entries filtered; override modal loads the real pathway |
+| Domain summary | Read `t.skills` (a flat **array**) as an object, so every candidate showed identical Intermediate/Intermediate/Intermediate/Intermediate | Reads `t.categories`; 13 distinct profiles across 15 candidates |
+| Pipeline stages | `PipelineStage` declared `DIAGNOSTIC`/`READY`, which the backend never emits — six comparisons were unreachable and the stage badge rendered blank for `ASSESSING`, `TARGETING`, `DEPLOYMENT_READY` | Backend vocabulary adopted; `normalizeStage()` coerces legacy aliases |
+| Requisition scraper | Posted `{url, keywords}`; endpoint expects a **list** of requisitions | Posts structured requisitions |
+| `OverrideModal` | `page.tsx` passed `defaultCandidateId`, component declared `presetCandidateId` — candidate never preselected | Fixed |
+
+`next.config.mjs` had `typescript.ignoreBuildErrors: true`, which is why several
+of these shipped. The frontend now compiles with **zero** TypeScript errors —
+turning that flag off is recommended.
+
+### Views wired to live data
+
+`roi-modal.tsx`, `analytics-view.tsx` and `academic-view.tsx` had no `fetch`
+calls at all. Gross savings was `savings || 150000` per candidate — a field the
+backend never returns, so the headline was always PHP 150,000 × headcount.
+
+Now backed by `/ld/ledger/explain`, `/ld/analytics`, `/ld/metrics`,
+`/ipeople/data`, `/company_matches` and `/psf/roles`. The Career Simulator
+builds its progression ladder from PSF roles sharing the candidate's career
+path. The hardcoded `SKILL_GAP_MATRIX` / `BU_READINESS` / `SPRINT_THROUGHPUT` /
+`ACADEMIC_*` / `CURRICULUM_GAPS` / `DEFAULT_ROI` datasets were **deleted** so
+they cannot creep back.
+
+The "Sprint Throughput" chart was dropped: there is no backend time series
+behind it, so any trend line was decorative. Replaced with the pipeline funnel.
+
+### Scoring & lifecycle
+
+- **Asserted mastery now requires a source.** The check keyed on `score ≥ 0.999`
+  alone, so the registration form's `4.0` credited every typed skill at L4. It
+  now also requires a member of `ASSERTED_SOURCES`. See §8.
+- **`mark_week` credits.** It was cosmetic and wrote `"DONE"` where the ledger
+  matches `{"Done", "Bypassed"}`, so ticked weeks never counted.
+- **`reassess` no longer fabricates the score.** See §8a.
+- **Status has one source of truth.** The roster served `status` from the cached
+  passport while `?status=` filtered on the DB column, so the list disagreed
+  with its own filter and deployed candidates still read `DEPLOYMENT_READY`. The
+  column is authoritative in both list and detail; stale rows self-heal.
+
+### Matchmaking
+
+Retired the embedding path (§9), scored on PSF levels, and read requisitions
+live so `/matchmake` and `/company_matches` finally agree.
+
+### LLM chain
+
+OpenRouter-only detection, the unreachable Gemini branch removed, per-provider
+breakers with real error classification, `AXIS_LLM_TIMEOUT` actually applied,
+and one batched ontology call — **86% fewer LLM calls** (§10).
+
+### Routes & docs
+
+`/ld/talents/{id}/explain` returned `AttributeError` (`PredictiveMatchmaker` has
+no `explain_match`); it now explains from `PSFMatchmaker`. `/explain/{id}` was
+**removed** — it served an HTML file that never existed. Four endpoints this
+README documented but which were never implemented (`translate_text_to_sql`,
+`/admin/sandbox/nlp`, `/admin/sandbox/query`, `/ld/simulate_demand`) have been
+cut from the docs.
+
+### Known limitations
+
+- **Evidenced savings will read PHP 0** until candidates' own records close a
+  gap. Bypass, ✓ Accomplished and Upskill all book as *asserted*. The ledger is
+  right to say so — see §12.
+- **Readiness scores dropped** relative to earlier builds. Registration no
+  longer hands out unverified L4 credit. Lower is correct.
+- The circuit-breaker and matchmaking changes were verified **offline**, with
+  every provider call mocked. The first live OpenRouter run is where anything
+  environment-specific will surface.

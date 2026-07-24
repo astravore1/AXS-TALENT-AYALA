@@ -9,9 +9,301 @@ import type {
   Competency,
   CompetencyTier,
   LearningWeek,
-  WeekStatus
+  WeekStatus,
+  PipelineStage
 } from "./types"
 
+/* ---------------------------------------------------------------------------
+ * ROUND 0.2 — honest API results.
+ *
+ * Every handler in this file used to be:
+ *
+ *     try { const res = await fetch(...); if (res.ok) return { ok: true } }
+ *     catch (e) { console.warn(e) }
+ *     return { ok: true }              // <-- unconditional success
+ *
+ * A 422, a 500 and a dead backend were all indistinguishable from success, so
+ * the UI toasted "applied" while nothing had happened. That is why the pathway
+ * override looked like it "did nothing" instead of returning a 422.
+ *
+ * apiRequest() below returns the real outcome, including the FastAPI `detail`
+ * string, so callers can surface it.
+ * ------------------------------------------------------------------------ */
+export type ApiResult<T = any> =
+  | { ok: true; data: T }
+  | { ok: false; status: number | null; detail: string }
+
+function describeError(status: number | null, body: any): string {
+  const d = body?.detail
+  if (typeof d === "string") return d
+  // FastAPI validation errors arrive as an array of {loc, msg, type}.
+  if (Array.isArray(d)) {
+    return d
+      .map((e: any) => `${(e.loc || []).slice(1).join(".") || "body"}: ${e.msg}`)
+      .join("; ")
+  }
+  return status ? `HTTP ${status}` : "Backend unreachable"
+}
+
+export async function apiRequest<T = any>(url: string, init?: RequestInit): Promise<ApiResult<T>> {
+  if (typeof window === "undefined") {
+    return { ok: false, status: null, detail: "Called during server render" }
+  }
+  let res: Response
+  try {
+    res = await fetch(url, init)
+  } catch (e: any) {
+    console.error(`[AXIS] network error on ${url}:`, e)
+    return { ok: false, status: null, detail: e?.message || "Backend unreachable" }
+  }
+
+  let body: any = null
+  try {
+    body = await res.json()
+  } catch {
+    /* endpoint returned no JSON body (or an SSE stream) */
+  }
+
+  if (!res.ok) {
+    const detail = describeError(res.status, body)
+    console.error(`[AXIS] ${init?.method || "GET"} ${url} failed: ${res.status} — ${detail}`)
+    return { ok: false, status: res.status, detail }
+  }
+  return { ok: true, data: body as T }
+}
+
+function postJson(url: string, payload: unknown): Promise<ApiResult> {
+  return apiRequest(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+}
+
+
+/* ===========================================================================
+ * ROUND 1 — live data fetchers.
+ *
+ * The ledger, analytics and academic views rendered hardcoded constants from
+ * this file and never called the API at all. Every endpoint below already
+ * worked and returned real data; it simply was not wired up.
+ * ======================================================================== */
+
+export interface LedgerRates {
+  recruitment_cost_php: number
+  module_hours: number
+  hourly_rate_php: number
+  platform_cost_php: number
+}
+
+export interface LedgerCompetencyRow {
+  competency: string
+  basis: "asserted" | "evidenced"
+  value_php: number
+}
+
+export interface LedgerModule {
+  week: number
+  topic: string
+  status: string
+  module_value_php: number
+  competency_count: number
+  value_per_competency_php: number
+  asserted_php: number
+  evidenced_php: number
+  competencies: LedgerCompetencyRow[]
+}
+
+export interface LedgerCandidate {
+  id: string
+  name: string
+  role: string
+  target_bu: string
+  status: string
+  redeployed: boolean
+  recruitment_php: number
+  modules_completed: number
+  asserted_competencies: number
+  evidenced_competencies: number
+  asserted_php: number
+  evidenced_php: number
+  training_php: number
+  total_php: number
+  modules: LedgerModule[]
+}
+
+export interface LedgerTotals {
+  redeployed_count: number
+  recruitment_php: number
+  modules_completed: number
+  asserted_competencies: number
+  evidenced_competencies: number
+  asserted_php: number
+  evidenced_php: number
+  training_php: number
+  gross_savings_php: number
+  platform_cost_php: number
+  net_savings_php: number
+  roi_percentage: number
+}
+
+export interface LedgerData {
+  rates: LedgerRates
+  module_value_php: number
+  totals: LedgerTotals
+  candidates: LedgerCandidate[]
+}
+
+/** Full per-candidate cost attribution. Backs the ROI modal. */
+export async function fetchLedger(): Promise<LedgerData | null> {
+  const res = await apiRequest<LedgerData>("/api/v1/ld/ledger/explain")
+  return res.ok ? res.data : null
+}
+
+export async function fetchLedgerSettings(): Promise<{ rates: LedgerRates; defaults: LedgerRates } | null> {
+  const res = await apiRequest<{ rates: LedgerRates; defaults: LedgerRates }>("/api/v1/ld/ledger/settings")
+  return res.ok ? res.data : null
+}
+
+/** Persists cost assumptions. Backend rejects negatives and a zero platform cost. */
+export function saveLedgerSettings(rates: Partial<LedgerRates>): Promise<ApiResult> {
+  return postJson("/api/v1/ld/ledger/settings", rates)
+}
+
+export function resetLedgerSettings(): Promise<ApiResult> {
+  return apiRequest("/api/v1/ld/ledger/settings/reset", { method: "POST" })
+}
+
+export interface AnalyticsData {
+  recruitment_savings_php: number
+  training_savings_php: number
+  total_savings_php: number
+  budget_spent_php: number
+  roi_percentage: number
+  ledger_summary: Record<string, number>
+  compliance_drift_logs: { timestamp: string; bu: string; alert_level: string; message: string }[]
+  projected_requirements: { bu: string; role: string; current: number; projected_q3: number; projected_q4: number }[]
+}
+
+export async function fetchAnalytics(): Promise<AnalyticsData | null> {
+  const res = await apiRequest<AnalyticsData>("/api/v1/ld/analytics")
+  return res.ok ? res.data : null
+}
+
+export interface MetricsData {
+  deployment_ready: number
+  in_training: number
+  redeployed: number
+  avg_sprint_days: number
+  funnel: Record<string, number>
+}
+
+export async function fetchMetrics(): Promise<MetricsData | null> {
+  const res = await apiRequest<MetricsData>("/api/v1/ld/metrics")
+  return res.ok ? res.data : null
+}
+
+export interface IPeopleGap {
+  id: string
+  course: string
+  coverage: number
+  bu_target: string
+  skills_missing: string
+  status: string
+  track: string
+}
+
+export interface IPeopleData {
+  metrics: { courses_tracked: number; avg_coverage: number; rising_demand: number; needs_realignment: number }
+  matrix: Record<string, string | number>[]
+  urgent_gaps: IPeopleGap[]
+  proposals: any[]
+}
+
+export async function fetchIPeopleData(): Promise<IPeopleData | null> {
+  const res = await apiRequest<IPeopleData>("/api/v1/ipeople/data")
+  return res.ok ? res.data : null
+}
+
+/** NOTE: the endpoint takes `gap_id` (e.g. "GAP001"), not a course name. */
+export function proposeCurriculumUpdate(gapId: string): Promise<ApiResult> {
+  return postJson("/api/v1/ipeople/propose", { gap_id: gapId })
+}
+
+export interface RoleFit {
+  role: string
+  career_path: string
+  fit: number
+  fit_pct: number
+  verdict: string
+  met: { competency: string; have_level: number; need_level: number }[]
+  gaps: {
+    competency: string
+    have_level: number
+    need_level: number
+    levels_short: number
+    target_expectation?: string
+    evidence?: string
+  }[]
+  summary?: string
+  bu?: string
+  vacancies?: number
+  filled?: number
+}
+
+export interface CompanyMatches {
+  talent_id: string
+  talent_name: string
+  company: string
+  declared_role: string
+  declared_fit: RoleFit | null
+  matches: RoleFit[]
+  min_fit_pct: number
+  mode: string
+  reason?: string
+  note?: string
+  declared_slots?: { has_req: boolean; open: number; total: number; full: boolean; tone: string; label: string }
+  recommended_opening?: RoleFit & { bu: string; vacancies: number; filled: number }
+}
+
+/** Ranked alternative roles + the declared-role fit. Powers the Career Simulator. */
+export async function fetchCompanyMatches(talentId: string, topN = 3): Promise<CompanyMatches | null> {
+  const res = await apiRequest<CompanyMatches>(`/api/v1/ld/talents/${talentId}/company_matches?top_n=${topN}`)
+  return res.ok ? res.data : null
+}
+
+export interface PsfRole {
+  role: string
+  career_path: string
+  required_competencies: number
+}
+
+/** All 31 PSF roles with their career path. Used to build the progression ladder. */
+export async function fetchPsfRoles(): Promise<PsfRole[]> {
+  const res = await apiRequest<{ count: number; roles: PsfRole[] }>("/api/v1/psf/roles")
+  return res.ok ? res.data.roles || [] : []
+}
+
+export interface RequisitionIngestItem {
+  bu_name: string
+  role: string
+  essential_skills: string[]
+  active_vacancies: number
+}
+
+/* The scraper posted { url, keywords }; POST /ld/jobs/ingest expects a LIST of
+ * requisition objects, so it returned 422 on every run and the error was
+ * swallowed. Until a URL-scraping endpoint exists (services/vacancy_scraper.py
+ * is written but unrouted), the UI submits structured requisitions. */
+export function ingestRequisitions(items: RequisitionIngestItem[]): Promise<ApiResult> {
+  return postJson("/api/v1/ld/jobs/ingest", items)
+}
+
+/* NOTE: the hardcoded SKILL_GAP_MATRIX / BU_READINESS / SPRINT_THROUGHPUT /
+ * ACADEMIC_* / CURRICULUM_GAPS / DEFAULT_ROI datasets were deleted in Round 1.
+ * The analytics, academic and ROI views now read live endpoints. Do not
+ * reintroduce placeholder datasets here — if an endpoint is missing, add the
+ * endpoint. PIPELINE_STEPS below is a static UI legend, not data. */
 export const PIPELINE_STEPS: PipelineStep[] = [
   { id: 1, label: "Course Standardizer", icon: "file-check-2", state: "done" },
   { id: 2, label: "Skill Diagnostic", icon: "activity", state: "done" },
@@ -19,54 +311,12 @@ export const PIPELINE_STEPS: PipelineStep[] = [
   { id: 4, label: "Job Matchmaker", icon: "target", state: "pending" },
 ]
 
-export const DEFAULT_ROI: ROIMetrics = {
-  costPerRedeployment: 200000,
-  hoursPerModule: 40,
-  hourlyRate: 2900,
-  platformCost: 150000,
-}
 
-export const SKILL_GAP_MATRIX = [
-  { domain: "Technical", Beginner: 3, Intermediate: 5, Expert: 3 },
-  { domain: "Data", Beginner: 2, Intermediate: 6, Expert: 3 },
-  { domain: "Business", Beginner: 1, Intermediate: 7, Expert: 3 },
-  { domain: "Soft Skills", Beginner: 2, Intermediate: 6, Expert: 3 },
-]
 
-export const BU_READINESS = [
-  { unit: "BPI", readiness: 88 },
-  { unit: "Ayala Land", readiness: 75 },
-  { unit: "Globe", readiness: 92 },
-]
 
-export const SPRINT_THROUGHPUT = [
-  { month: "Jan", days: 34 },
-  { month: "Feb", days: 31 },
-  { month: "Mar", days: 28 },
-  { month: "Apr", days: 26 },
-  { month: "May", days: 23 },
-  { month: "Jun", days: 21 },
-]
 
-export const ACADEMIC_KPIS = [
-  { label: "Courses Tracked", value: "42", icon: "library" },
-  { label: "Avg Industry Alignment", value: "81.4%", icon: "trending-up" },
-  { label: "Realignment Needed", value: "6 Courses", icon: "triangle-alert" },
-]
 
-export const ACADEMIC_BUS = ["BPI", "Ayala Land", "Globe"]
 
-export const ACADEMIC_COURSES: AcademicCourse[] = [
-  { degree: "BS Computer Science", units: { "BPI": 88, "Ayala Land": 82, "Globe": 94 } },
-  { degree: "BS Information Systems", units: { "BPI": 82, "Ayala Land": 78, "Globe": 86 } },
-  { degree: "BS Data Science", units: { "BPI": 90, "Ayala Land": 74, "Globe": 92 } },
-]
-
-export const CURRICULUM_GAPS: CurriculumGap[] = [
-  { course: "BS Business Analytics", alignment: 55, note: "Infrastructure track under-mapped to cloud demand." },
-  { course: "BS Cybersecurity", alignment: 58, note: "Consumer BU exposure below industry threshold." },
-  { course: "BS Data Science", alignment: 68, note: "Infrastructure modules need MLOps refresh." },
-]
 
 const LEVEL_TO_TIER: Record<number, CompetencyTier> = {
   4: "Expert",
@@ -95,7 +345,14 @@ function parseCompetencies(compInput: any): Competency[] {
 
 function parsePathway(pathwayInput: any): LearningWeek[] {
   if (!pathwayInput || !Array.isArray(pathwayInput)) return []
-  return pathwayInput.map((w: any) => {
+  // GET /ld/talents returns `pathway_plan` as ["a||b||c", "d||e", ...] — the
+  // stable week->competency mapping, NOT week objects. Mapping over those
+  // strings produced four identical "Upskilling Sprint" week-1 cards, which is
+  // what the override modal's module dropdown was showing. Only real week
+  // objects (from /ld/diagnostic_view) describe a module.
+  const weeks = pathwayInput.filter((w: any) => w && typeof w === "object" && !Array.isArray(w))
+  if (weeks.length === 0) return []
+  return weeks.map((w: any) => {
     const compList: string[] = w.competencies || (w.competency ? [w.competency] : [])
     const topic = w.topic || w.focus || w.title || (compList.length > 0 ? compList.join(", ") : "Upskilling Sprint")
     const statusUpper = (w.status ? w.status.toUpperCase() : "READY") as WeekStatus
@@ -115,16 +372,52 @@ function parsePathway(pathwayInput: any): LearningWeek[] {
   })
 }
 
+/* The backend emits ASSESSING | TARGETING | TRAINING | DEPLOYMENT_READY |
+ * REDEPLOYED. types.ts previously declared a different set (DIAGNOSTIC/READY),
+ * and pipeline-view.tsx compared against BOTH vocabularies — TypeScript flagged
+ * six of those comparisons as having no overlap, so those branches were dead
+ * and candidates landed in the wrong column. The backend vocabulary now wins;
+ * legacy aliases are mapped here at the boundary. */
+/** 0-4 domain score -> display tier. Mirrors diagnostic_agent._level_word. */
+export function scoreToTier(score: number): CompetencyTier {
+  if (score <= 0) return "No Evidence"
+  if (score < 1.6) return "Beginner"
+  if (score < 3.0) return "Intermediate"
+  return "Expert"
+}
+
+export function normalizeStage(raw: any): PipelineStage {
+  const v = String(raw || "").toUpperCase()
+  if (v === "DIAGNOSTIC") return "ASSESSING"
+  if (v === "READY") return "DEPLOYMENT_READY"
+  if (["ASSESSING", "TARGETING", "TRAINING", "DEPLOYMENT_READY", "REDEPLOYED"].includes(v)) {
+    return v as PipelineStage
+  }
+  return "TRAINING"
+}
+
 function transformBackendTalent(t: any): Candidate {
   const competencies = parseCompetencies(t.competency_results || t.competencies || t.skill_matrix)
-  const pathway = parsePathway(t.pathway_plan || t.learning_pathway || t.pathway)
+  const pathway = parsePathway(t.pathway || t.learning_pathway || t.pathway_plan)
 
-  const rawSkills = t.skills || {}
+  /* The backend sends per-domain scores on a 0-4 scale in `categories`
+   * (e.g. {Technical: 3.8, Data: 4.0, Business: 4.0, Soft: 4.0}).
+   * This used to read `t.skills`, which is a flat ARRAY of competency names —
+   * so `rawSkills.Technical` was always undefined and EVERY candidate rendered
+   * an identical "Intermediate / Intermediate / Intermediate / Intermediate"
+   * domain summary regardless of their actual evidence. */
+  const cats: Record<string, number> = t.categories || {}
+  const domainScores = {
+    Technical: cats.Technical ?? 0,
+    Data: cats.Data ?? 0,
+    Business: cats.Business ?? 0,
+    "Soft Skills": cats.Soft ?? cats["Soft Skills"] ?? 0
+  }
   const domainSummary = {
-    Technical: rawSkills.Technical || "Intermediate",
-    Data: rawSkills.Data || "Intermediate",
-    Business: rawSkills.Business || "Intermediate",
-    "Soft Skills": rawSkills["Soft Skills"] || "Intermediate"
+    Technical: scoreToTier(domainScores.Technical),
+    Data: scoreToTier(domainScores.Data),
+    Business: scoreToTier(domainScores.Business),
+    "Soft Skills": scoreToTier(domainScores["Soft Skills"])
   }
 
   const rawReadiness = t.readiness_score ?? t.readiness ?? 50
@@ -170,11 +463,12 @@ function transformBackendTalent(t: any): Candidate {
     initials: t.initials || (t.name ? t.name.split(" ").map((n: string) => n[0]).join("") : "TC"),
     targetRole: t.target_role || t.role || t.targetRole || "Data Analyst",
     businessUnit: t.target_bu || t.businessUnit || "BPI",
-    stage: t.pipeline_stage || t.status || t.stage || "TRAINING",
+    stage: normalizeStage(t.pipeline_stage || t.status || t.stage),
     readiness: numericReadiness,
     openings: t.openings || 3,
     evaluationStatus: (t.evaluation_status || "Current") as any,
     domainSummary: domainSummary as any,
+    domainScores,
     competencies: competencies,
     pathway: pathway,
     verifiedStrengths: verifiedStrengths,
@@ -286,114 +580,114 @@ export async function handleRegisterCandidate(payload: {
   role: string
   academicRecords?: string
   certifications?: string
-}): Promise<{ ok: boolean }> {
-  if (typeof window === "undefined") return { ok: true }
-  try {
-    const rawAcad = payload.academicRecords ? payload.academicRecords.split(",") : ["BS Computer Science"]
-    const academic_records = rawAcad.map((c) => ({
-      course: c.trim() || "BS Computer Science",
-      grade: "1.50"
-    }))
+}): Promise<ApiResult> {
+  /* ROUND 0.3 — grade and score are on a 0.0-1.0 scale (1.0 = best), matching
+   * AcademicRecord/Certification on the backend and what cv_extractor emits.
+   *
+   * This function previously sent grade: "1.50" (a string, PH scale) and
+   * score: 4.0. Both are out of range. Worse, diagnostic_agent treats a cert
+   * score >= 0.999 as the L&D asserted-mastery signal, so EVERY skill typed
+   * into this form was credited as an unverified admin bypass at L4.
+   * The backend now rejects out-of-range values instead of silently inflating.
+   *
+   * "0.85" is a deliberate neutral default: solid evidence (-> PSF L2), not
+   * assumed mastery. Replace with a real per-item input when the form grows
+   * proper grade/score fields.
+   */
+  const DEFAULT_GRADE = 0.85
+  const DEFAULT_SCORE = 0.85
 
-    const rawCerts = payload.certifications ? payload.certifications.split(",") : ["Python"]
-    const certifications = rawCerts.map((s) => ({
-      skill: s.trim() || "Python Programming",
-      score: 4.0
-    }))
-
-    const res = await fetch("/api/v1/ld/talents/add", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: payload.name || "New Candidate",
-        target_bu: payload.businessUnit || "Telecom BU",
-        role: payload.role || "Data Scientist",
-        academic_records,
-        certifications
-      })
-    })
-    if (res.ok) return { ok: true }
-  } catch (e) {
-    console.warn("Failed to reach backend API for candidate registration:", e)
-  }
-  return { ok: true }
-}
-
-export async function handleDeployCandidate(candidateId: string): Promise<{ ok: boolean }> {
-  if (typeof window === "undefined") return { ok: true }
-  try {
-    const res = await fetch(`/api/v1/ld/deploy/${candidateId}`, { method: "POST" })
-    if (res.ok) return { ok: true }
-  } catch (e) {
-    console.warn("Backend API error on deploy:", e)
-  }
-  return { ok: true }
-}
-
-export async function handleMarkWeek(candidateId: string, week: number, status: string): Promise<{ ok: boolean }> {
-  if (typeof window === "undefined") return { ok: true }
-  try {
-    const res = await fetch(`/api/v1/ld/talents/${candidateId}/mark_week`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ week, status })
-    })
-    if (res.ok) return { ok: true }
-  } catch (e) {
-    console.warn("Backend API error on mark_week:", e)
-  }
-  return { ok: true }
-}
-
-export async function handleUpskillReassess(candidateId: string): Promise<{ ok: boolean; readiness?: number; message?: string }> {
-  if (typeof window === "undefined") return { ok: true }
-  try {
-    const res = await fetch(`/api/v1/ld/talents/${candidateId}/reassess`, { method: "POST" })
-    if (!res.ok) {
-      const err = await res.json()
-      return { ok: false, message: err.detail || `HTTP ${res.status}` }
+  const parseEntry = (raw: string, fallbackValue: number): [string, number] => {
+    // Accepts "Python" or "Python: 0.9" / "Python 0.9".
+    const m = raw.match(/^(.*?)[\s:]+([01](?:\.\d+)?)\s*$/)
+    if (m) {
+      const value = Math.min(1, Math.max(0, parseFloat(m[2])))
+      return [m[1].trim(), value]
     }
-    const data = await res.json()
-    const rScore = data.readiness_score ?? (data.passport ? data.passport.readiness_score : undefined)
-    const readiness = rScore !== undefined ? Math.round(rScore <= 1.0 ? rScore * 100 : rScore) : undefined
-    return { ok: true, readiness }
-  } catch (e: any) {
-    console.warn("Backend API error on reassess:", e)
-    return { ok: false, message: e.message }
+    return [raw.trim(), fallbackValue]
   }
+
+  const rawAcad = payload.academicRecords ? payload.academicRecords.split(",") : ["BS Computer Science"]
+  const academic_records = rawAcad
+    .filter((c) => c.trim())
+    .map((c) => {
+      const [course, grade] = parseEntry(c, DEFAULT_GRADE)
+      return { course: course || "BS Computer Science", grade }
+    })
+
+  const rawCerts = payload.certifications ? payload.certifications.split(",") : ["Python"]
+  const certifications = rawCerts
+    .filter((s) => s.trim())
+    .map((s) => {
+      const [skill, score] = parseEntry(s, DEFAULT_SCORE)
+      return { skill: skill || "Python Programming", score }
+    })
+
+  return postJson("/api/v1/ld/talents/add", {
+    name: payload.name || "New Candidate",
+    target_bu: payload.businessUnit || "Telecom BU",
+    role: payload.role || "Data Scientist",
+    academic_records,
+    certifications,
+  })
+}
+
+export async function handleDeployCandidate(candidateId: string): Promise<ApiResult> {
+  return apiRequest(`/api/v1/ld/deploy/${candidateId}`, { method: "POST" })
+}
+
+export async function handleMarkWeek(candidateId: string, week: number, status: string): Promise<ApiResult> {
+  return postJson(`/api/v1/ld/talents/${candidateId}/mark_week`, { week, status })
+}
+
+export async function handleUpskillReassess(
+  candidateId: string,
+): Promise<{ ok: boolean; readiness?: number; message?: string }> {
+  const res = await apiRequest(`/api/v1/ld/talents/${candidateId}/reassess`, { method: "POST" })
+  if (!res.ok) return { ok: false, message: res.detail }
+  const data = res.data || {}
+  const rScore = data.readiness_score ?? data.passport?.readiness_score
+  const readiness = rScore !== undefined ? Math.round(rScore <= 1.0 ? rScore * 100 : rScore) : undefined
+  return { ok: true, readiness }
+}
+
+/* ROUND 0.1 — the pathway override had FOUR stacked contract bugs, any one of
+ * which was enough to make it do nothing:
+ *
+ *   1. sent `module_name`; OverridePathwayRequest requires `module_id`  -> 422
+ *   2. sent the module TITLE; the backend matches on the week number
+ *   3. sent UI labels ("Bypass Module & Mark Mastered"); the backend
+ *      compares against the literals "BYPASS" and "ADD"
+ *   4. the 422 was swallowed and reported as success (see apiRequest above)
+ *
+ * The backend endpoint itself is correct: with the right payload, bypassing
+ * all four modules moves readiness to 1.00 and status to DEPLOYMENT_READY.
+ */
+export type OverrideAction = "BYPASS" | "ADD"
+
+/** Maps the dropdown label to the literal the backend compares against. */
+export function toOverrideAction(label: string): OverrideAction {
+  return /reset|not yet|re-?activate|withdraw/i.test(label) ? "ADD" : "BYPASS"
 }
 
 export async function handleBypassOverride(payload: {
   candidateId: string
-  module: string
-  action: string
+  /** Week number of the module being overridden. */
+  week: number
+  action: OverrideAction
   notes: string
-}): Promise<{ ok: boolean }> {
-  if (typeof window === "undefined") return { ok: true }
-  try {
-    const res = await fetch(`/api/v1/ld/talents/${payload.candidateId}/override_pathway`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        module_name: payload.module,
-        action: payload.action,
-        notes: payload.notes
-      })
-    })
-    if (res.ok) return { ok: true }
-  } catch (e) {
-    console.warn("Backend API error on override:", e)
-  }
-  return { ok: true }
+}): Promise<ApiResult> {
+  return postJson(`/api/v1/ld/talents/${payload.candidateId}/override_pathway`, {
+    // The backend strips the word "week" and compares the remainder to the
+    // week number, so "Week 3" is the unambiguous form.
+    module_id: `Week ${payload.week}`,
+    action: payload.action,
+    notes: payload.notes || null,
+  })
 }
 
-export async function handleRunMatchmaking(): Promise<{ ok: boolean }> {
-  if (typeof window === "undefined") return { ok: true }
-  try {
-    const res = await fetch("/api/v1/ld/matchmake", { method: "POST" })
-    if (res.ok) return { ok: true }
-  } catch (e) {
-    console.warn("Backend API error on matchmaking:", e)
-  }
-  return { ok: true }
+export async function handleRunMatchmaking(): Promise<ApiResult> {
+  // NOTE: this endpoint returns a Server-Sent Events stream, not JSON, so
+  // apiRequest's body parse yields null. A 2xx still means it ran.
+  return apiRequest("/api/v1/ld/matchmake", { method: "POST" })
 }
