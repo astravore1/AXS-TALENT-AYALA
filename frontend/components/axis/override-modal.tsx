@@ -10,18 +10,18 @@ import type { LearningWeek } from "@/lib/types"
 export function OverrideModal({
   open,
   onClose,
+  onSuccess,
   candidates,
   presetCandidateId,
 }: {
   open: boolean
   onClose: () => void
+  onSuccess?: () => void
   candidates: Candidate[]
   presetCandidateId?: string
 }) {
   const [candidateId, setCandidateId] = useState(presetCandidateId ?? candidates[0]?.id ?? "")
-  // The module is now identified by WEEK NUMBER, not by title. The backend
-  // matches on the week number, and titles are not unique or stable.
-  const [week, setWeek] = useState<number | "">("")
+  const [week, setWeek] = useState<number | "">(1)
   const [action, setAction] = useState("Bypass Module & Mark Mastered")
   const [notes, setNotes] = useState("")
   const [applying, setApplying] = useState(false)
@@ -33,11 +33,18 @@ export function OverrideModal({
     if (presetCandidateId) setCandidateId(presetCandidateId)
   }, [presetCandidateId, open])
 
-  // GET /ld/talents does not include the week-by-week pathway (it returns
-  // pathway_plan, a flat string array), so the roster candidate cannot
-  // populate this dropdown. Pull the real modules from the detail endpoint.
+  const selected = candidates.find((c) => c.id === candidateId) ?? candidates[0]
+  const pathwayModules = (selected?.pathway && selected.pathway.length > 0) ? selected.pathway : pathway
+
   useEffect(() => {
-    if (!open || !candidateId) return
+    if (pathwayModules.length > 0) {
+      setWeek(pathwayModules[0].week)
+    }
+  }, [candidateId, open, pathwayModules.length])
+
+  // Fallback: If selected candidate pathway is empty, fetch from detail endpoint
+  useEffect(() => {
+    if (!open || !candidateId || (selected?.pathway && selected.pathway.length > 0)) return
     let cancelled = false
     setLoadingPathway(true)
     setError(null)
@@ -46,15 +53,13 @@ export function OverrideModal({
         if (cancelled) return
         const weeks = detail?.pathway ?? []
         setPathway(weeks)
-        setWeek(weeks.length > 0 ? weeks[0].week : "")
+        if (weeks.length > 0) setWeek(weeks[0].week)
       })
       .finally(() => !cancelled && setLoadingPathway(false))
     return () => {
       cancelled = true
     }
-  }, [candidateId, open])
-
-  const selected = candidates.find((c) => c.id === candidateId)
+  }, [candidateId, open, selected?.pathway])
 
   const apply = async () => {
     if (week === "") {
@@ -71,12 +76,11 @@ export function OverrideModal({
     })
     setApplying(false)
     if (!res.ok) {
-      // Previously this failed with a 422 and still closed the modal with a
-      // success toast. Keep it open and say what went wrong.
       setError(res.detail)
       return
     }
     setNotes("")
+    if (onSuccess) onSuccess()
     onClose()
   }
 
@@ -121,10 +125,12 @@ export function OverrideModal({
           value={week === "" ? "" : String(week)}
           onChange={(v) => setWeek(v === "" ? "" : Number(v))}
         >
-          <option value="">
-            {loadingPathway ? "Loading modules…" : "Select a module…"}
-          </option>
-          {pathway.map((w) => (
+          {pathwayModules.length === 0 && (
+            <option value="">
+              {loadingPathway ? "Loading modules…" : "Select a module…"}
+            </option>
+          )}
+          {pathwayModules.map((w) => (
             <option key={w.week} value={String(w.week)}>
               Week {w.week} · {w.title} ({w.status})
             </option>

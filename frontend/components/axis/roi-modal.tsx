@@ -145,70 +145,79 @@ export function RoiModal({ open, onClose }: { open: boolean; onClose: () => void
             {peso(t.training_php)}, split across each module's competencies.
           </p>
 
-          <div className="mt-4 rounded-xl border border-border">
+          <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card shadow-2xs">
             <button
               onClick={() => setShowAssumptions((s) => !s)}
-              className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-foreground"
+              className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/40"
             >
               <span className="flex items-center gap-2">
                 <Calculator className="size-4 text-indigo-600" />
                 Cost Assumptions
               </span>
-              <ChevronDown className={cn("size-4 transition-transform duration-200", showAssumptions && "rotate-180")} />
+              <ChevronDown className={cn("size-4 text-muted-foreground transition-transform duration-300", showAssumptions && "rotate-180")} />
             </button>
-            {showAssumptions && draft && (
-              <div className="animate-fade-in border-t border-border p-4">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <NumberField
-                    label="Cost per Redeployment"
-                    value={draft.recruitment_cost_php}
-                    onChange={(v) => setDraft({ ...draft, recruitment_cost_php: v })}
-                  />
-                  <NumberField
-                    label="Hours per Module"
-                    prefix=""
-                    value={draft.module_hours}
-                    onChange={(v) => setDraft({ ...draft, module_hours: v })}
-                  />
-                  <NumberField
-                    label="Hourly Rate"
-                    value={draft.hourly_rate_php}
-                    onChange={(v) => setDraft({ ...draft, hourly_rate_php: v })}
-                  />
-                  <NumberField
-                    label="Platform Cost (ROI denominator)"
-                    value={draft.platform_cost_php}
-                    onChange={(v) => setDraft({ ...draft, platform_cost_php: v })}
-                  />
-                </div>
-                <div className="mt-3 flex gap-2">
-                  <button
-                    onClick={save}
-                    disabled={saving}
-                    className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95 disabled:opacity-60"
-                  >
-                    <Save className="size-3.5" />
-                    {saving ? "Saving…" : "Save Assumptions"}
-                  </button>
-                  <button
-                    onClick={restore}
-                    disabled={saving}
-                    className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground transition-all duration-200 hover:bg-muted active:scale-95 disabled:opacity-60"
-                  >
-                    <RotateCcw className="size-3.5" />
-                    Restore Defaults
-                  </button>
-                </div>
+            <div
+              className={cn(
+                "grid transition-all duration-300 ease-in-out",
+                showAssumptions ? "grid-rows-[1fr] opacity-100 border-t border-border" : "grid-rows-[0fr] opacity-0 pointer-events-none",
+              )}
+            >
+              <div className="overflow-hidden p-4">
+                {draft && (
+                  <>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <NumberField
+                        label="Cost per Redeployment"
+                        value={draft.recruitment_cost_php}
+                        onChange={(v) => setDraft({ ...draft, recruitment_cost_php: v })}
+                      />
+                      <NumberField
+                        label="Hours per Module"
+                        prefix=""
+                        value={draft.module_hours}
+                        onChange={(v) => setDraft({ ...draft, module_hours: v })}
+                      />
+                      <NumberField
+                        label="Hourly Rate"
+                        value={draft.hourly_rate_php}
+                        onChange={(v) => setDraft({ ...draft, hourly_rate_php: v })}
+                      />
+                      <NumberField
+                        label="Platform Cost (ROI denominator)"
+                        value={draft.platform_cost_php}
+                        onChange={(v) => setDraft({ ...draft, platform_cost_php: v })}
+                      />
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                      <button
+                        onClick={save}
+                        disabled={saving}
+                        className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95 disabled:opacity-60"
+                      >
+                        <Save className="size-3.5" />
+                        {saving ? "Saving…" : "Save Assumptions"}
+                      </button>
+                      <button
+                        onClick={restore}
+                        disabled={saving}
+                        className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground transition-all duration-200 hover:bg-muted active:scale-95 disabled:opacity-60"
+                      >
+                        <RotateCcw className="size-3.5" />
+                        Restore Defaults
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
-            )}
+            </div>
           </div>
 
           <div className="mt-4">
             <p className="mb-2 text-sm font-semibold text-foreground">Candidate Financial Attribution</p>
-            <div className="overflow-hidden rounded-xl border border-border">
+            <div className="overflow-hidden rounded-xl border border-border shadow-2xs">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-muted/60 text-left text-[11px] uppercase tracking-wide text-muted-foreground">
+                  <tr className="bg-muted/60 text-left text-[11px] uppercase tracking-wide text-muted-foreground border-b border-border">
                     <th className="px-3 py-2 font-semibold">Candidate</th>
                     <th className="px-3 py-2 font-semibold">Role</th>
                     <th className="px-3 py-2 text-center font-semibold">Modules</th>
@@ -254,7 +263,7 @@ function CandidateRows({
       <tr className="cursor-pointer transition-colors hover:bg-muted/30" onClick={onToggle}>
         <td className="px-3 py-2.5 font-medium text-foreground">
           <span className="flex items-center gap-1.5">
-            <ChevronDown className={cn("size-3.5 text-muted-foreground transition-transform", expanded && "rotate-180")} />
+            <ChevronDown className={cn("size-3.5 text-muted-foreground transition-transform duration-300", expanded && "rotate-180")} />
             {c.name}
             {c.redeployed && (
               <span className="rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold text-violet-700">
@@ -267,46 +276,53 @@ function CandidateRows({
         <td className="px-3 py-2.5 text-center text-xs text-muted-foreground">{c.modules_completed}</td>
         <td className="px-3 py-2.5 text-right font-semibold text-emerald-600">{peso(c.total_php)}</td>
       </tr>
-      {expanded && (
-        <tr>
-          <td colSpan={4} className="bg-muted/20 px-3 py-2">
-            {c.recruitment_php > 0 && (
-              <p className="mb-1.5 text-xs text-muted-foreground">
-                Recruitment avoided: <span className="font-semibold text-foreground">{peso(c.recruitment_php)}</span>
-              </p>
+      <tr className="border-none">
+        <td colSpan={4} className="p-0 border-none">
+          <div
+            className={cn(
+              "grid transition-all duration-300 ease-in-out",
+              expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none",
             )}
-            {c.modules.length === 0 && <p className="text-xs text-muted-foreground">No completed modules.</p>}
-            {c.modules.map((m) => (
-              <div key={m.week} className="mb-2 rounded-lg border border-border bg-card p-2">
-                <p className="text-xs font-semibold text-foreground">
-                  Week {m.week} · {m.topic}{" "}
-                  <span className="font-normal text-muted-foreground">
-                    — {peso(m.module_value_php)} ÷ {m.competency_count}
-                  </span>
+          >
+            <div className="overflow-hidden bg-muted/20 px-4 py-3 border-t border-border/60">
+              {c.recruitment_php > 0 && (
+                <p className="mb-2 text-xs font-semibold text-emerald-700">
+                  Recruitment avoided: <span className="font-bold">{peso(c.recruitment_php)}</span>
                 </p>
-                <div className="mt-1 space-y-0.5">
-                  {m.competencies.map((r) => (
-                    <div key={r.competency} className="flex items-center justify-between text-[11px]">
-                      <span className="flex items-center gap-1.5 text-muted-foreground">
-                        <span
-                          className={cn(
-                            "rounded px-1 py-px font-bold uppercase",
-                            r.basis === "asserted" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800",
-                          )}
-                        >
-                          {r.basis}
+              )}
+              {c.modules.length === 0 && <p className="text-xs text-muted-foreground">No completed modules.</p>}
+              {c.modules.map((m) => (
+                <div key={m.week} className="mb-2 rounded-lg border border-border bg-card p-2.5 shadow-2xs">
+                  <p className="text-xs font-semibold text-foreground">
+                    Week {m.week} · {m.topic}{" "}
+                    <span className="font-normal text-muted-foreground">
+                      — {peso(m.module_value_php)} ÷ {m.competency_count}
+                    </span>
+                  </p>
+                  <div className="mt-1.5 space-y-1">
+                    {m.competencies.map((r) => (
+                      <div key={r.competency} className="flex items-center justify-between text-[11px]">
+                        <span className="flex items-center gap-1.5 text-muted-foreground">
+                          <span
+                            className={cn(
+                              "rounded px-1.5 py-0.5 font-bold uppercase text-[9px]",
+                              r.basis === "asserted" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800",
+                            )}
+                          >
+                            {r.basis}
+                          </span>
+                          {r.competency}
                         </span>
-                        {r.competency}
-                      </span>
-                      <span className="font-medium text-foreground">{peso(r.value_php)}</span>
-                    </div>
-                  ))}
+                        <span className="font-semibold text-foreground">{peso(r.value_php)}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </td>
-        </tr>
-      )}
+              ))}
+            </div>
+          </div>
+        </td>
+      </tr>
     </>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, Fragment } from "react"
 import {
   ClipboardList,
   Route,
@@ -13,12 +13,13 @@ import {
   ArrowRight,
   RefreshCw,
   Settings2,
+  ChevronDown,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { Candidate, Competency } from "@/lib/types"
 import { Modal } from "./modal"
 import { TierBadge } from "./tier-badge"
-import { fetchCompanyMatches, fetchPsfRoles, type CompanyMatches, type PsfRole } from "@/lib/data"
+import { fetchCompanyMatches, fetchPsfRoles, scoreToTier, type CompanyMatches, type PsfRole } from "@/lib/data"
 
 type TabKey = "audit" | "pathway" | "fit" | "simulator"
 
@@ -45,6 +46,18 @@ export function TalentDetailsDrawer({
   onMarkWeek: (candidateId: string, week: number, newStatus?: "DONE" | "READY") => void
 }) {
   const [tab, setTab] = useState<TabKey>("audit")
+  const [displayTab, setDisplayTab] = useState<TabKey>("audit")
+  const [transitioning, setTransitioning] = useState(false)
+
+  const handleTabChange = (next: TabKey) => {
+    if (next === tab || transitioning) return
+    setTab(next)
+    setTransitioning(true)
+    setTimeout(() => {
+      setDisplayTab(next)
+      setTransitioning(false)
+    }, 150)
+  }
 
   if (!candidate) return null
 
@@ -52,46 +65,45 @@ export function TalentDetailsDrawer({
     <Modal
       open={open}
       onClose={onClose}
-      variant="drawer"
-      title={candidate.name}
-      subtitle={`${candidate.targetRole} · ${candidate.businessUnit}`}
-      icon={<span className="text-sm font-bold">{candidate.initials}</span>}
+      variant="center"
+      size="xl"
+      showHeader={false}
       footer={
         <>
           <button
             onClick={() => onUpskill(candidate)}
-            className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
+            className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
           >
-            <RefreshCw className="size-4" />
+            <RefreshCw className="size-3.5" />
             Upskill / Reassess
           </button>
           <button
             onClick={() => onBypass(candidate)}
-            className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:bg-muted active:scale-95"
+            className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground transition-all duration-200 hover:bg-muted active:scale-95"
           >
-            <Settings2 className="size-4 text-amber-600" />
+            <Settings2 className="size-3.5 text-amber-600" />
             Bypass / Edit Path
           </button>
           <button
             onClick={onClose}
-            className="rounded-lg px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="rounded-lg px-3.5 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             Close Details
           </button>
         </>
       }
     >
-      <HeaderBanner candidate={candidate} />
+      <HeaderBanner candidate={candidate} onClose={onClose} />
 
       {/* Tabs */}
-      <div className="mt-5 flex gap-1 overflow-x-auto rounded-xl bg-muted p-1">
+      <div className="mt-4 flex gap-1 rounded-xl bg-muted/80 p-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         {TABS.map((t) => {
           const Icon = t.icon
           const active = tab === t.key
           return (
             <button
               key={t.key}
-              onClick={() => setTab(t.key)}
+              onClick={() => handleTabChange(t.key)}
               className={cn(
                 "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200",
                 active ? "bg-card text-indigo-700 shadow-sm" : "text-muted-foreground hover:text-foreground",
@@ -104,11 +116,16 @@ export function TalentDetailsDrawer({
         })}
       </div>
 
-      <div className="mt-5">
-        {tab === "audit" && <CompetencyAudit candidate={candidate} />}
-        {tab === "pathway" && <PathwayTab candidate={candidate} onMarkWeek={onMarkWeek} />}
-        {tab === "fit" && <FitTab candidate={candidate} />}
-        {tab === "simulator" && <SimulatorTab candidate={candidate} />}
+      {/* Tab Panel Frame Container - Clips scrolling content cleanly within card bounds */}
+      <div className="mt-3.5 overflow-hidden rounded-2xl border border-border/80 bg-slate-50/50 p-3 shadow-2xs">
+        <div className="h-[460px] overflow-y-auto pr-1 [scrollbar-gutter:stable]">
+          <div className={cn("transition-all duration-150 ease-out", transitioning ? "opacity-0 scale-[0.99]" : "opacity-100 scale-100")}>
+            {displayTab === "audit" && <CompetencyAudit candidate={candidate} />}
+            {displayTab === "pathway" && <PathwayTab candidate={candidate} onMarkWeek={onMarkWeek} />}
+            {displayTab === "fit" && <FitTab candidate={candidate} />}
+            {displayTab === "simulator" && <SimulatorTab candidate={candidate} />}
+          </div>
+        </div>
       </div>
     </Modal>
   )
@@ -141,16 +158,16 @@ function ReadinessDial({ value }: { value: number }) {
   )
 }
 
-function HeaderBanner({ candidate }: { candidate: Candidate }) {
+function HeaderBanner({ candidate, onClose }: { candidate: Candidate; onClose: () => void }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-gradient-to-r from-slate-50 to-indigo-50/50 p-4">
-      <div className="flex items-center gap-3">
-        <span className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-base font-bold text-white shadow">
+    <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-4 shadow-2xs">
+      <div className="flex items-center gap-3.5">
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 font-display text-base font-bold text-white shadow-md">
           {candidate.initials}
         </span>
         <div>
           <p className="font-display text-base font-bold text-foreground">{candidate.name}</p>
-          <p className="text-sm text-muted-foreground">{candidate.targetRole}</p>
+          <p className="text-sm text-muted-foreground">{candidate.targetRole} · {candidate.businessUnit}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
               {candidate.openings} Openings
@@ -168,62 +185,209 @@ function HeaderBanner({ candidate }: { candidate: Candidate }) {
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-center">
-        <ReadinessDial value={candidate.readiness} />
-        <span className="mt-1 text-[11px] font-medium text-muted-foreground">Readiness</span>
+      <div className="flex items-center gap-4">
+        <div className="flex flex-col items-center">
+          <ReadinessDial value={candidate.readiness} />
+          <span className="mt-1 text-[11px] font-medium text-muted-foreground">Readiness</span>
+        </div>
+        <button
+          onClick={onClose}
+          className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-95 ml-2"
+          aria-label="Close details"
+        >
+          <X className="size-4" />
+        </button>
       </div>
     </div>
   )
 }
 
-function CompetencyAudit({ candidate }: { candidate: Candidate }) {
-  const domains = Object.entries(candidate.domainSummary) as [Competency["domain"], Candidate["domainSummary"][Competency["domain"]]][];
-  return (
-    <div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {domains.map(([domain, tier]) => (
-          <div key={domain} className="rounded-xl border border-border bg-card p-3">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{domain}</p>
-            <div className="mt-1.5">
-              <TierBadge tier={tier} showDot />
-            </div>
-          </div>
-        ))}
-      </div>
+const DOMAIN_BADGE_STYLES: Record<Competency["domain"], string> = {
+  Technical: "bg-indigo-50 text-indigo-700 border-indigo-200/80",
+  Data: "bg-teal-50 text-teal-700 border-teal-200/80",
+  Business: "bg-purple-50 text-purple-700 border-purple-200/80",
+  "Soft Skills": "bg-amber-50 text-amber-700 border-amber-200/80",
+}
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-border">
-        <table className="w-full text-sm">
+function CompetencyAudit({ candidate }: { candidate: Candidate }) {
+  const domains: Competency["domain"][] = ["Technical", "Data", "Business", "Soft Skills"]
+
+  // Group competencies by domain
+  const domainGroup: Record<Competency["domain"], Competency[]> = {
+    Technical: [],
+    Data: [],
+    Business: [],
+    "Soft Skills": [],
+  }
+
+  candidate.competencies.forEach((comp) => {
+    const d = comp.domain && comp.domain in domainGroup ? comp.domain : "Technical"
+    domainGroup[d].push(comp)
+  })
+
+  // Calculate domain score averages accurately
+  const domainScores: Record<Competency["domain"], number> = {
+    Technical: 0,
+    Data: 0,
+    Business: 0,
+    "Soft Skills": 0,
+  }
+
+  domains.forEach((d) => {
+    const comps = domainGroup[d]
+    if (comps.length > 0) {
+      const sum = comps.reduce((acc, c) => acc + (c.score ?? 2.0), 0)
+      domainScores[d] = Math.round((sum / comps.length) * 10) / 10
+    } else {
+      domainScores[d] = candidate.domainScores?.[d] || 0.0
+    }
+  })
+
+  // Default all categories open for instant visibility
+  const [openDomains, setOpenDomains] = useState<Record<string, boolean>>({
+    Technical: true,
+    Data: true,
+    Business: true,
+    "Soft Skills": true,
+  })
+
+  const toggleDomain = (domain: string) => {
+    setOpenDomains((prev) => ({ ...prev, [domain]: !prev[domain] }))
+  }
+
+  const dotColors: Record<Competency["domain"], string> = {
+    Technical: "bg-indigo-500",
+    Data: "bg-teal-500",
+    Business: "bg-purple-500",
+    "Soft Skills": "bg-amber-500",
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* Top Overall Skill Domain Summary Cards (Clickable Toggles) */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {domains.map((domain) => {
+          const score = domainScores[domain]
+          const tier = scoreToTier(score)
+          const count = domainGroup[domain].length
+          const isOpen = Boolean(openDomains[domain])
+          return (
+            <button
+              key={domain}
+              onClick={() => toggleDomain(domain)}
+              className={cn(
+                "rounded-xl border p-3 text-left transition-all duration-200 hover:shadow-xs active:scale-[0.99]",
+                isOpen ? "border-indigo-300 bg-indigo-50/20 shadow-2xs ring-1 ring-indigo-200" : "border-border bg-card",
+              )}
+            >
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{domain}</p>
+                <span className="text-[10px] font-medium text-slate-400">{count} {count === 1 ? "skill" : "skills"}</span>
+              </div>
+              <div className="mt-2 flex items-center justify-between">
+                <TierBadge tier={tier} score={score > 0 ? score : undefined} showDot />
+                <ChevronDown className={cn("size-3.5 text-muted-foreground transition-transform duration-200", isOpen && "rotate-180")} />
+              </div>
+            </button>
+          )
+        })}
+      </div>
+      {/* SINGLE UNIFIED FIXED-COLUMN AUDIT TABLE */}
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xs">
+        <table className="w-full table-fixed text-sm">
           <thead>
-            <tr className="bg-muted/60 text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-              <th className="px-3 py-2 font-semibold">Competency</th>
-              <th className="px-3 py-2 font-semibold">Target</th>
-              <th className="px-3 py-2 font-semibold">Proficiency</th>
-              <th className="px-3 py-2 font-semibold">Status</th>
+            <tr className="border-b border-border bg-muted/60 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <th className="w-[45%] px-4 py-2.5">Competency Skill</th>
+              <th className="w-[15%] px-4 py-2.5">Target</th>
+              <th className="w-[22%] px-4 py-2.5">Proficiency &amp; Grade</th>
+              <th className="w-[18%] px-4 py-2.5">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
-            {candidate.competencies.map((comp, idx) => (
-              <tr key={idx} className="transition-colors hover:bg-muted/30">
-                <td className="px-3 py-2.5 font-medium text-foreground">{comp.name}</td>
-                <td className="px-3 py-2.5 text-xs text-muted-foreground">{comp.targetLevel}</td>
-                <td className="px-3 py-2.5">
-                  <TierBadge tier={comp.proficiency} score={comp.score} />
-                </td>
-                <td className="px-3 py-2.5">
-                  {comp.met ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
-                      <CircleCheck className="size-3.5" />
-                      Met
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-500">
-                      <CircleAlert className="size-3.5" />
-                      Needs development
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
+          <tbody className="divide-y divide-border/50">
+            {domains.map((domain) => {
+              const comps = domainGroup[domain]
+              if (comps.length === 0) return null
+              const isOpen = Boolean(openDomains[domain])
+
+              return (
+                <Fragment key={domain}>
+                  {/* Category Drop Box Toggle Row */}
+                  <tr
+                    onClick={() => toggleDomain(domain)}
+                    className="cursor-pointer border-b border-border/80 bg-muted/40 transition-colors hover:bg-muted/70"
+                  >
+                    <td colSpan={4} className="px-4 py-2.5">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <span className={cn("rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider", DOMAIN_BADGE_STYLES[domain])}>
+                            {domain}
+                          </span>
+                          <span className="text-xs font-semibold text-foreground">
+                            {domain} Category Audit
+                          </span>
+                          <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
+                            {comps.length} {comps.length === 1 ? "skill" : "skills"}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2.5 text-muted-foreground">
+                          <span className="text-[11px] font-medium">
+                            Avg Grade: <strong className="font-semibold text-foreground">{domainScores[domain].toFixed(1)}</strong>
+                          </span>
+                          <ChevronDown className={cn("size-4 text-muted-foreground transition-transform duration-300", isOpen && "rotate-180")} />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  {/* Competency Skill Rows with Smooth CSS Grid Height & Fade Expansion */}
+                  <tr className="border-none">
+                    <td colSpan={4} className="p-0 border-none">
+                      <div
+                        className={cn(
+                          "grid transition-all duration-300 ease-in-out",
+                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none",
+                        )}
+                      >
+                        <div className="overflow-hidden">
+                          <table className="w-full table-fixed text-sm">
+                            <tbody className="divide-y divide-border/40">
+                              {comps.map((comp, idx) => (
+                                <tr key={`${domain}-${idx}`} className="transition-colors hover:bg-muted/20">
+                                  <td className="w-[45%] px-4 py-2.5">
+                                    <div className="flex items-center gap-2.5">
+                                      <span className={cn("size-2 shrink-0 rounded-full", dotColors[domain])} />
+                                      <span className="font-medium text-foreground">{comp.name}</span>
+                                    </div>
+                                  </td>
+                                  <td className="w-[15%] px-4 py-2.5 text-xs text-muted-foreground">{comp.targetLevel}</td>
+                                  <td className="w-[22%] px-4 py-2.5">
+                                    <TierBadge tier={comp.proficiency} score={comp.score} />
+                                  </td>
+                                  <td className="w-[18%] px-4 py-2.5">
+                                    {comp.met ? (
+                                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 whitespace-nowrap">
+                                        <CircleCheck className="size-3.5 shrink-0" />
+                                        Met
+                                      </span>
+                                    ) : (
+                                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-500 whitespace-nowrap">
+                                        <CircleAlert className="size-3.5 shrink-0" />
+                                        Needs development
+                                      </span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </Fragment>
+              )
+            })}
           </tbody>
         </table>
       </div>
@@ -246,56 +410,93 @@ function PathwayTab({
   onMarkWeek: (candidateId: string, week: number, newStatus?: "DONE" | "READY") => void
 }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      {candidate.pathway.map((week) => (
-        <div
-          key={week.week}
-          className="rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
-        >
-          <div className="flex items-center justify-between">
-            <p className="font-display text-sm font-bold text-foreground">
-              Week {week.week} · {week.title}
+    <div className="space-y-4">
+      {/* Workflow Explanation Banner */}
+      <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3.5 shadow-2xs">
+        <div className="flex items-start gap-2.5">
+          <Route className="mt-0.5 size-4 shrink-0 text-indigo-600" />
+          <div className="text-xs text-indigo-950">
+            <span className="font-semibold text-indigo-900">4-Week Upskilling Pathway Workflow:</span>
+            <p className="mt-0.5 text-indigo-800/90 leading-relaxed">
+              Clicking <strong className="font-semibold text-indigo-950">&quot;Upskill / Reassess&quot;</strong> triggers the AI Diagnostic &amp; Routing Agent to simulate training execution for the next active week. Marking a week <strong className="font-semibold text-indigo-950">&quot;Not Yet&quot;</strong> resets that module for re-evaluation.
             </p>
-            <span
-              className={cn(
-                "rounded-full px-2 py-0.5 text-[11px] font-bold uppercase",
-                WEEK_STATUS_STYLE[week.status] || WEEK_STATUS_STYLE.READY,
-              )}
-            >
-              {week.status}
-            </span>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {week.skills.map((s, idx) => (
-              <span
-                key={idx}
-                className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50/80 px-2.5 py-1 text-xs font-semibold text-indigo-700 shadow-2xs"
-              >
-                <span className="size-1.5 rounded-full bg-indigo-500" />
-                {s.name}
-              </span>
-            ))}
-          </div>
-          <div className="mt-4 flex gap-2">
-            <button
-              onClick={() => onMarkWeek(candidate.id, week.week, "DONE")}
-              disabled={week.status === "DONE" || week.status === "LOCKED"}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Check className="size-3.5" />
-              Mark Accomplished
-            </button>
-            <button
-              onClick={() => onMarkWeek(candidate.id, week.week, "READY")}
-              disabled={week.status === "LOCKED" || week.status === "READY" || week.status === "ACTIVE"}
-              className="flex items-center justify-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:text-slate-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <X className="size-3.5 text-slate-500" />
-              Not Yet
-            </button>
           </div>
         </div>
-      ))}
+      </div>
+
+      {/* Week Cards Grid */}
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        {candidate.pathway.map((week) => {
+          const isDone = week.status === "DONE"
+          return (
+            <div
+              key={week.week}
+              className={cn(
+                "flex flex-col justify-between rounded-xl border p-4 transition-all duration-200 shadow-2xs",
+                isDone ? "border-emerald-200 bg-emerald-50/15" : "border-border bg-card hover:shadow-xs",
+              )}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-2.5">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Week {week.week}</p>
+                    <h4 className="font-display text-xs font-bold text-foreground text-balance mt-0.5">{week.title}</h4>
+                  </div>
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase shrink-0",
+                      WEEK_STATUS_STYLE[week.status] || WEEK_STATUS_STYLE.READY,
+                    )}
+                  >
+                    {week.status}
+                  </span>
+                </div>
+
+                {/* Specific Module Accomplishment Checklist */}
+                <div className="mt-3 space-y-2">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Required Skill Modules:</p>
+                  <ul className="space-y-1.5">
+                    {week.skills.map((s, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-center justify-between rounded-lg border border-border/50 bg-muted/30 px-2.5 py-1.5 text-xs"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className={cn("size-2 rounded-full", isDone ? "bg-emerald-500" : "bg-indigo-500")} />
+                          <span className="font-medium text-foreground">{s.name}</span>
+                        </div>
+                        <span className="rounded-md bg-card px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 border border-border/80">
+                          {s.tier || "Target: Expert"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="mt-4 flex gap-2 pt-2 border-t border-border/40">
+                <button
+                  onClick={() => onMarkWeek(candidate.id, week.week, "DONE")}
+                  disabled={isDone || week.status === "LOCKED"}
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <Check className="size-3.5" />
+                  Mark Accomplished
+                </button>
+                <button
+                  onClick={() => onMarkWeek(candidate.id, week.week, "READY")}
+                  disabled={week.status === "LOCKED" || week.status === "READY" || week.status === "ACTIVE"}
+                  className="flex items-center justify-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:text-slate-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <X className="size-3.5 text-slate-500" />
+                  Not Yet
+                </button>
+              </div>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

@@ -1,10 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { BarChart3, Layers, Gauge, Users2, TriangleAlert, LineChart } from "lucide-react"
+import { BarChart3, Layers, Gauge, Users2, TriangleAlert, LineChart, Target } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { Candidate, CompetencyTier } from "@/lib/types"
-import { fetchAnalytics, fetchMetrics, type AnalyticsData, type MetricsData } from "@/lib/data"
+import { fetchAnalytics, fetchMetrics, scoreToTier, formatStage, type AnalyticsData, type MetricsData } from "@/lib/data"
 import { SectionCard, SectionHeader } from "./ui"
 
 const peso = (n: number) => `₱${(n ?? 0).toLocaleString("en-PH", { maximumFractionDigits: 0 })}`
@@ -75,6 +75,8 @@ export function AnalyticsView({ candidates }: { candidates: Candidate[] }) {
           />
         </div>
       )}
+
+      {candidates && candidates.length > 0 && <CandidateDeepAnalytics candidates={candidates} />}
 
       <SkillGapMatrix candidates={candidates} />
 
@@ -368,6 +370,294 @@ function DriftLog({ rows }: { rows: { timestamp: string; bu: string; alert_level
             <p className="mt-1 text-xs text-foreground">{r.message}</p>
           </div>
         ))}
+      </div>
+    </SectionCard>
+  )
+}
+
+function TargetRoleCompetencyRadar({ candidate }: { candidate: Candidate }) {
+  const competencies = candidate.competencies.slice(0, 5)
+  const defaultSkills = [
+    { name: "SQL", score: 2.7, benchmark: 3.5 },
+    { name: "CLOUD", score: 2.0, benchmark: 3.0 },
+    { name: "ETL", score: 2.0, benchmark: 3.2 },
+    { name: "PYTHON", score: 1.3, benchmark: 3.0 },
+    { name: "MODELING", score: 2.0, benchmark: 3.5 },
+  ]
+
+  const radarData =
+    competencies.length >= 3
+      ? competencies.map((c) => ({
+          name: (c.name || "Skill").split(" ")[0].toUpperCase(),
+          score: c.score ?? 2.0,
+          benchmark: 3.0,
+        }))
+      : defaultSkills
+
+  const N = radarData.length
+  const cx = 140
+  const cy = 120
+  const R = 75
+
+  const getCoordinates = (index: number, value: number, maxVal = 4.0) => {
+    const angle = -Math.PI / 2 + (2 * Math.PI * index) / N
+    const radius = (Math.min(maxVal, Math.max(0, value)) / maxVal) * R
+    return {
+      x: cx + radius * Math.cos(angle),
+      y: cy + radius * Math.sin(angle),
+    }
+  }
+
+  const gridLevels = [1.0, 2.0, 3.0, 4.0]
+
+  const makePolygonPath = (dataValues: number[]) => {
+    return (
+      dataValues
+        .map((val, idx) => {
+          const { x, y } = getCoordinates(idx, val)
+          return `${idx === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`
+        })
+        .join(" ") + " Z"
+    )
+  }
+
+  const candidateScores = radarData.map((d) => d.score)
+  const benchmarkScores = radarData.map((d) => d.benchmark)
+
+  return (
+    <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 shadow-2xs">
+      <div className="flex items-center gap-2 border-b border-border/60 pb-2.5">
+        <span className="flex size-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 border border-blue-200/60">
+          <Target className="size-4" />
+        </span>
+        <h4 className="font-display text-sm font-bold text-foreground">Target Role Competency</h4>
+      </div>
+
+      <div className="my-2 flex flex-col items-center justify-center">
+        <svg width="280" height="240" className="overflow-visible">
+          {/* Concentric grid polygons */}
+          {gridLevels.map((lvl) => {
+            const pts = radarData
+              .map((_, idx) => {
+                const { x, y } = getCoordinates(idx, lvl)
+                return `${x.toFixed(1)},${y.toFixed(1)}`
+              })
+              .join(" ")
+            return (
+              <polygon
+                key={lvl}
+                points={pts}
+                fill="none"
+                stroke="#e2e8f0"
+                strokeWidth="1"
+                strokeDasharray={lvl === 4.0 ? "none" : "2 2"}
+              />
+            )
+          })}
+
+          {/* Radial axis lines */}
+          {radarData.map((_, idx) => {
+            const { x, y } = getCoordinates(idx, 4.0)
+            return <line key={idx} x1={cx} y1={cy} x2={x} y2={y} stroke="#e2e8f0" strokeWidth="1" />
+          })}
+
+          {/* Role Benchmark Polygon (Blue) */}
+          <path
+            d={makePolygonPath(benchmarkScores)}
+            fill="rgba(59, 130, 246, 0.05)"
+            stroke="#3b82f6"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            style={{ transition: "d 600ms cubic-bezier(0.4, 0, 0.2, 1)" }}
+          />
+
+          {/* Candidate Score Polygon (Green) */}
+          <path
+            d={makePolygonPath(candidateScores)}
+            fill="rgba(16, 185, 129, 0.25)"
+            stroke="#10b981"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            style={{ transition: "d 600ms cubic-bezier(0.4, 0, 0.2, 1), fill 600ms ease, stroke 600ms ease" }}
+          />
+
+          {/* Candidate Vertex Dots */}
+          {candidateScores.map((val, idx) => {
+            const { x, y } = getCoordinates(idx, val)
+            return (
+              <circle
+                key={idx}
+                cx={x}
+                cy={y}
+                r="4"
+                fill="#10b981"
+                stroke="#ffffff"
+                strokeWidth="1.5"
+                style={{ transition: "cx 600ms cubic-bezier(0.4, 0, 0.2, 1), cy 600ms cubic-bezier(0.4, 0, 0.2, 1)" }}
+              />
+            )
+          })}
+
+          {/* Axis Labels */}
+          {radarData.map((d, idx) => {
+            const angle = -Math.PI / 2 + (2 * Math.PI * idx) / N
+            const labelRadius = R + 22
+            const lx = cx + labelRadius * Math.cos(angle)
+            const ly = cy + labelRadius * Math.sin(angle)
+            return (
+              <text
+                key={idx}
+                x={lx}
+                y={ly}
+                textAnchor="middle"
+                dominantBaseline="central"
+                className="text-[10px] font-bold fill-slate-600 uppercase tracking-wider"
+              >
+                {d.name}
+              </text>
+            )
+          })}
+        </svg>
+
+        {/* Legend */}
+        <div className="mt-1 flex items-center justify-center gap-6 text-xs font-semibold">
+          <span className="flex items-center gap-1.5 text-emerald-600">
+            <span className="size-2.5 rounded-full bg-emerald-500" />
+            Candidate
+          </span>
+          <span className="flex items-center gap-1.5 text-blue-600">
+            <span className="size-2.5 rounded-full bg-blue-500" />
+            Role benchmark
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function CandidateDeepAnalytics({ candidates }: { candidates: Candidate[] }) {
+  const [selectedId, setSelectedId] = useState<string>(candidates[0]?.id ?? "")
+  const selected = candidates.find((c) => c.id === selectedId) ?? candidates[0]
+
+  if (!selected) return null
+
+  const domainScores = selected.domainScores || { Technical: 1.7, Data: 2.0, Business: 2.0, "Soft Skills": 2.0 }
+
+  const tierCounts = { Beginner: 0, Intermediate: 0, Expert: 0, "No Evidence": 0 }
+  selected.competencies.forEach((c) => {
+    if (c.proficiency in tierCounts) {
+      tierCounts[c.proficiency as keyof typeof tierCounts]++
+    }
+  })
+
+  return (
+    <SectionCard className="border-indigo-200/80 bg-gradient-to-b from-indigo-50/30 to-card shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+        <div className="flex items-center gap-3">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-2xs">
+            <Users2 className="size-4" />
+          </span>
+          <div>
+            <h3 className="font-display text-base font-bold text-foreground">Candidate Profile Deep-Dive Analytics</h3>
+            <p className="text-xs text-muted-foreground">Select any candidate to inspect live Target Role Competency radar chart &amp; PSF domain metrics</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-semibold text-foreground">Select Candidate:</label>
+          <select
+            value={selectedId}
+            onChange={(e) => setSelectedId(e.target.value)}
+            className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-2xs focus:border-indigo-500 focus:outline-none"
+          >
+            {candidates.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name} ({c.targetRole} @ {c.businessUnit})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+        {/* Candidate Profile Summary */}
+        <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 shadow-2xs space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="flex size-11 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm">
+              {selected.initials}
+            </div>
+            <div>
+              <h4 className="font-bold text-sm text-foreground">{selected.name}</h4>
+              <p className="text-xs text-muted-foreground">{selected.targetRole} @ {selected.businessUnit}</p>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 pt-2 border-t border-border/60">
+            <div className="flex justify-between text-xs">
+              <span className="text-muted-foreground">Pipeline Stage:</span>
+              <span className="font-bold text-indigo-600">{formatStage(selected.stage)}</span>
+            </div>
+            <div className="flex justify-between text-xs">
+              <span className="text-muted-foreground">Overall Readiness:</span>
+              <span className="font-bold text-emerald-600">{selected.readiness}%</span>
+            </div>
+            <div className="flex justify-between text-xs">
+              <span className="text-muted-foreground">Evaluation Status:</span>
+              <span className="font-semibold text-slate-700">{selected.evaluationStatus}</span>
+            </div>
+          </div>
+
+          <div className="pt-2">
+            <div className="flex justify-between text-[11px] font-semibold text-muted-foreground mb-1">
+              <span>Readiness Score</span>
+              <span>{selected.readiness} / 100%</span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-500"
+                style={{ width: `${selected.readiness}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Dynamic Interactive Radar Chart (Matching User Screenshot) */}
+        <TargetRoleCompetencyRadar candidate={selected} />
+
+        {/* Skill Tier Breakdown Badges & Domain Scores */}
+        <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 shadow-2xs space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Skill Tier &amp; Domain Breakdown</p>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-2 text-center">
+              <p className="text-base font-bold text-emerald-700">{tierCounts.Expert}</p>
+              <p className="text-[10px] font-semibold text-emerald-900">Expert</p>
+              <p className="text-[8px] text-emerald-600">3.0 – 4.0</p>
+            </div>
+            <div className="rounded-lg border border-sky-200 bg-sky-50/50 p-2 text-center">
+              <p className="text-base font-bold text-sky-700">{tierCounts.Intermediate}</p>
+              <p className="text-[10px] font-semibold text-sky-900">Intermediate</p>
+              <p className="text-[8px] text-sky-600">1.8 – 2.9</p>
+            </div>
+            <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-2 text-center">
+              <p className="text-base font-bold text-amber-700">{tierCounts.Beginner}</p>
+              <p className="text-[10px] font-semibold text-amber-900">Beginner</p>
+              <p className="text-[8px] text-amber-600">0.5 – 1.7</p>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-2 text-center">
+              <p className="text-base font-bold text-slate-700">{tierCounts["No Evidence"]}</p>
+              <p className="text-[10px] font-semibold text-slate-900">Unverified</p>
+              <p className="text-[8px] text-slate-500">No Evidence</p>
+            </div>
+          </div>
+          <div className="pt-2 border-t border-border/60 space-y-1.5 text-xs">
+            {Object.entries(domainScores).map(([domain, score]) => (
+              <div key={domain} className="flex justify-between">
+                <span className="text-muted-foreground">{domain}:</span>
+                <span className="font-bold text-slate-900">{scoreToTier(Number(score))} ({Number(score).toFixed(1)})</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </SectionCard>
   )

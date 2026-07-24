@@ -225,7 +225,7 @@ export default function Page() {
             onRunMatchmaking={runMatchmaking}
           />
         )}
-        {displayView === "analytics" && <AnalyticsView />}
+        {displayView === "analytics" && <AnalyticsView candidates={candidates} />}
         {displayView === "academic" && (
           <AcademicView onPropose={(course) => notify(`Realignment proposed for ${course}.`)} />
         )}
@@ -255,6 +255,10 @@ export default function Page() {
         open={showOverride}
         candidates={candidates}
         presetCandidateId={overrideCandidateId}
+        onSuccess={async () => {
+          await reloadData()
+          notify("✅ Pathway override successfully applied! Readiness & pathway updated.")
+        }}
         onClose={() => {
           setShowOverride(false)
           setOverrideCandidateId(undefined)

@@ -65,7 +65,7 @@ const STAGE_LABELS: Record<PipelineStage, string> = {
   ASSESSING: "Assessing",
   TARGETING: "Targeting",
   TRAINING: "Training",
-  DEPLOYMENT_READY: "Ready",
+  DEPLOYMENT_READY: "Deployment Ready",
   REDEPLOYED: "Redeployed",
 }
 

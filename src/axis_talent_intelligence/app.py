@@ -2083,7 +2083,8 @@ def build_ledger(rows: List[Any], rates: Dict[str, float]) -> Dict[str, Any]:
             comps = [c for c in (wk.get("competencies") or []) if c]
             if not comps and wk.get("competency"):
                 comps = [wk["competency"]]
-            complete = wk.get("status") in COMPLETED_MODULE_STATES
+            status_str = str(wk.get("status", "")).upper()
+            complete = status_str in {"DONE", "BYPASSED", "ACCOMPLISHED", "COMPLETE", "COMPLETED"}
             # An empty module is filler ("no outstanding competency assigned"),
             # not a saving. Skipping it here stops padding the total.
             if not complete or not comps:

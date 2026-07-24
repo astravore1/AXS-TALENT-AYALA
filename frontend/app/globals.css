@@ -48,24 +48,24 @@
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
-  --primary: #4f46e5;
+  --primary: #f04438;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --secondary-foreground: #003882;
+  --muted: #f8fafc;
   --muted-foreground: #64748b;
-  --accent: #eef2ff;
-  --accent-foreground: #4338ca;
+  --accent: #fef2f2;
+  --accent-foreground: #e53935;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: #e2e8f0;
   --input: #e2e8f0;
-  --ring: #6366f1;
+  --ring: #f04438;
   --navy: #0f172a;
-  --navy-foreground: #e2e8f0;
+  --navy-foreground: #ffffff;
   --success: #059669;
   --success-foreground: #ffffff;
-  --warning: #d97706;
+  --warning: #f04438;
   --warning-foreground: #ffffff;
   --radius: 0.75rem;
 }
@@ -78,6 +78,10 @@
     /* Always reserve the scrollbar gutter so switching tabs never shifts the layout */
     overflow-y: scroll;
     scrollbar-gutter: stable;
+  }
+  html.modal-open {
+    overflow-y: hidden !important;
+    scrollbar-gutter: stable !important;
   }
   body {
     @apply bg-background text-foreground;

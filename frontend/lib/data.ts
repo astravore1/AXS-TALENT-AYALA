@@ -318,72 +318,108 @@ export const PIPELINE_STEPS: PipelineStep[] = [
 
 
 
-const LEVEL_TO_TIER: Record<number, CompetencyTier> = {
-  4: "Expert",
-  3: "Expert",
-  2: "Intermediate",
+export const LEVEL_TO_TIER: Record<number, CompetencyTier> = {
+  6: "Expert",
+  5: "Expert",
+  4: "Intermediate",
+  3: "Intermediate",
+  2: "Beginner",
   1: "Beginner",
   0: "No Evidence"
+}
+
+function getDomainForCompetency(name: string): "Technical" | "Data" | "Business" | "Soft Skills" {
+  const cl = (name || "").toLowerCase()
+  if (/data|analytic|visuali|statist|research|learning|database|machine learning|intelligence/.test(cl)) {
+    return "Data"
+  }
+  if (/business|governance|budget|audit|compliance|strategy|ethics|needs|stakeholder|financial|product|process/.test(cl)) {
+    return "Business"
+  }
+  if (/management|communication|collaborat|people|agile|leadership|team|problem solving|soft/.test(cl)) {
+    return "Soft Skills"
+  }
+  return "Technical"
 }
 
 function parseCompetencies(compInput: any): Competency[] {
   if (!compInput) return []
   const list = Array.isArray(compInput) ? compInput : Object.values(compInput)
   return list.map((c: any) => {
-    const curLevel = c.current_level ?? (c.score >= 3.5 ? 3 : c.score >= 2.0 ? 2 : c.score > 0 ? 1 : 0)
-    const reqLevel = c.required_level ?? 2
+    const rawScore = c.current ?? c.score ?? 2.0
+    const curLevel = c.current_level ?? (rawScore >= 3.0 ? 5 : rawScore >= 1.8 ? 3 : rawScore >= 0.5 ? 2 : 0)
+    const reqLevel = c.required_level ?? 3
+    const compName = c.name || c.skill_name || "Competency"
+    const compDomain = (c.domain && ["Technical", "Data", "Business", "Soft Skills"].includes(c.domain))
+      ? c.domain
+      : getDomainForCompetency(compName)
     return {
-      name: c.name || c.skill_name || "Competency",
-      domain: c.domain || "Technical",
+      name: compName,
+      domain: compDomain,
       targetLevel: LEVEL_TO_TIER[reqLevel] || "Intermediate",
-      proficiency: LEVEL_TO_TIER[curLevel] || (curLevel === 0 ? "No Evidence" : "Intermediate"),
-      score: c.current ?? c.score ?? 2.0,
+      proficiency: LEVEL_TO_TIER[curLevel] || scoreToTier(rawScore),
+      score: rawScore,
       met: c.status === "Met" || Boolean(c.met)
+    }
+  })
+}
+
+function formatWeekTitle(compList: string[], weekNum: number): string {
+  if (!compList || compList.length === 0) return `Upskilling Module ${weekNum}`
+  if (compList.length === 1) return compList[0]
+  return `${compList[0]} & ${compList[1]}`
+}
+
+function parseEncodedPathwayStrings(encodedList: string[]): LearningWeek[] {
+  return encodedList.map((str, idx) => {
+    const compList = str.split("||").map((s) => s.trim()).filter(Boolean)
+    const weekNum = idx + 1
+    const title = formatWeekTitle(compList, weekNum)
+    return {
+      week: weekNum,
+      title: title,
+      status: idx === 0 ? "ACTIVE" : "READY",
+      skills: compList.map((name) => ({
+        name,
+        tier: "Intermediate" as const,
+      })),
     }
   })
 }
 
 function parsePathway(pathwayInput: any): LearningWeek[] {
   if (!pathwayInput || !Array.isArray(pathwayInput)) return []
-  // GET /ld/talents returns `pathway_plan` as ["a||b||c", "d||e", ...] — the
-  // stable week->competency mapping, NOT week objects. Mapping over those
-  // strings produced four identical "Upskilling Sprint" week-1 cards, which is
-  // what the override modal's module dropdown was showing. Only real week
-  // objects (from /ld/diagnostic_view) describe a module.
-  const weeks = pathwayInput.filter((w: any) => w && typeof w === "object" && !Array.isArray(w))
-  if (weeks.length === 0) return []
-  return weeks.map((w: any) => {
+  if (pathwayInput.length > 0 && typeof pathwayInput[0] === "string") {
+    return parseEncodedPathwayStrings(pathwayInput as string[])
+  }
+  return pathwayInput.map((w: any, idx: number) => {
     const compList: string[] = w.competencies || (w.competency ? [w.competency] : [])
-    const topic = w.topic || w.focus || w.title || (compList.length > 0 ? compList.join(", ") : "Upskilling Sprint")
+    const cleanTitle = w.title && !w.title.includes("+") ? w.title : formatWeekTitle(compList, w.week || idx + 1)
     const statusUpper = (w.status ? w.status.toUpperCase() : "READY") as WeekStatus
     const skills = compList.length > 0
       ? compList.map((skillName: string) => ({
           name: typeof skillName === "string" ? skillName : (skillName as any).name || "Skill",
-          tier: LEVEL_TO_TIER[w.target_level || 2] || "Intermediate"
+          tier: LEVEL_TO_TIER[w.target_level || 3] || "Intermediate"
         }))
-      : [{ name: topic, tier: "Expert" as const }]
+      : [{ name: cleanTitle, tier: "Expert" as const }]
 
     return {
-      week: w.week || 1,
-      title: topic,
+      week: w.week || idx + 1,
+      title: cleanTitle,
       status: statusUpper === "ACTIVE" ? "ACTIVE" : statusUpper === "DONE" ? "DONE" : statusUpper === "LOCKED" ? "LOCKED" : "READY",
       skills: skills
     }
   })
 }
 
-/* The backend emits ASSESSING | TARGETING | TRAINING | DEPLOYMENT_READY |
- * REDEPLOYED. types.ts previously declared a different set (DIAGNOSTIC/READY),
- * and pipeline-view.tsx compared against BOTH vocabularies — TypeScript flagged
- * six of those comparisons as having no overlap, so those branches were dead
- * and candidates landed in the wrong column. The backend vocabulary now wins;
+/** Legacy dashboard categories / scores are retained for compatibility;
  * legacy aliases are mapped here at the boundary. */
-/** 0-4 domain score -> display tier. Mirrors diagnostic_agent._level_word. */
+/** 0-4 domain score -> display tier. Standardized PSF Grading Scale. */
 export function scoreToTier(score: number): CompetencyTier {
-  if (score <= 0) return "No Evidence"
-  if (score < 1.6) return "Beginner"
-  if (score < 3.0) return "Intermediate"
-  return "Expert"
+  if (score >= 3.0) return "Expert"
+  if (score >= 1.8) return "Intermediate"
+  if (score >= 1.0) return "Beginner"
+  return "No Evidence"
 }
 
 export function normalizeStage(raw: any): PipelineStage {
@@ -396,32 +432,75 @@ export function normalizeStage(raw: any): PipelineStage {
   return "TRAINING"
 }
 
+export function formatStage(stage: string): string {
+  if (!stage) return "Assessing"
+  const s = String(stage).toUpperCase()
+  if (s === "DEPLOYMENT_READY" || s === "DEPLOYMENT READY") return "Deployment Ready"
+  if (s === "ASSESSING") return "Assessing"
+  if (s === "TARGETING") return "Targeting"
+  if (s === "TRAINING") return "Training"
+  if (s === "REDEPLOYED") return "Redeployed"
+  return stage
+    .toLowerCase()
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
 function transformBackendTalent(t: any): Candidate {
   const competencies = parseCompetencies(t.competency_results || t.competencies || t.skill_matrix)
   const pathway = parsePathway(t.pathway || t.learning_pathway || t.pathway_plan)
 
-  /* The backend sends per-domain scores on a 0-4 scale in `categories`
-   * (e.g. {Technical: 3.8, Data: 4.0, Business: 4.0, Soft: 4.0}).
-   * This used to read `t.skills`, which is a flat ARRAY of competency names —
-   * so `rawSkills.Technical` was always undefined and EVERY candidate rendered
-   * an identical "Intermediate / Intermediate / Intermediate / Intermediate"
-   * domain summary regardless of their actual evidence. */
-  const cats: Record<string, number> = t.categories || {}
-  const domainScores = {
-    Technical: cats.Technical ?? 0,
-    Data: cats.Data ?? 0,
-    Business: cats.Business ?? 0,
-    "Soft Skills": cats.Soft ?? cats["Soft Skills"] ?? 0
+  const rawReadiness = t.readiness_score ?? t.readiness ?? 50
+  const numericReadiness = Math.round(rawReadiness <= 1.0 ? rawReadiness * 100 : rawReadiness)
+
+  // Group competencies by domain to compute exact domain summary tiers
+  const domainMap: Record<string, Competency[]> = {
+    Technical: [],
+    Data: [],
+    Business: [],
+    "Soft Skills": []
   }
+
+  competencies.forEach((c) => {
+    const d = c.domain in domainMap ? c.domain : getDomainForCompetency(c.name)
+    domainMap[d].push(c)
+  })
+
+  const tierToVal: Record<CompetencyTier, number> = {
+    Expert: 3.0,
+    Intermediate: 2.0,
+    Beginner: 1.0,
+    "No Evidence": 0.0
+  }
+
+  const cats: Record<string, number> = t.categories || {}
+
+  const getDomainScore = (domain: "Technical" | "Data" | "Business" | "Soft Skills"): number => {
+    const comps = domainMap[domain]
+    if (comps && comps.length > 0) {
+      const sum = comps.reduce((acc, c) => acc + (c.score ?? tierToVal[c.proficiency] ?? 2.0), 0)
+      return Math.round((sum / comps.length) * 10) / 10
+    }
+    const catScore = cats[domain] ?? cats[domain.replace(" Skills", "")]
+    if (typeof catScore === "number" && catScore > 0) {
+      return Math.round(catScore * 10) / 10
+    }
+    return 0.0
+  }
+
+  const domainScores = {
+    Technical: getDomainScore("Technical"),
+    Data: getDomainScore("Data"),
+    Business: getDomainScore("Business"),
+    "Soft Skills": getDomainScore("Soft Skills")
+  }
+
   const domainSummary = {
     Technical: scoreToTier(domainScores.Technical),
     Data: scoreToTier(domainScores.Data),
     Business: scoreToTier(domainScores.Business),
     "Soft Skills": scoreToTier(domainScores["Soft Skills"])
   }
-
-  const rawReadiness = t.readiness_score ?? t.readiness ?? 50
-  const numericReadiness = Math.round(rawReadiness <= 1.0 ? rawReadiness * 100 : rawReadiness)
 
   const verifiedStrengths: string[] = []
   if (t.strengths && Array.isArray(t.strengths) && t.strengths.length > 0) {
@@ -538,6 +617,7 @@ export async function fetchCandidateDetail(talentId: string): Promise<Partial<Ca
       pipeline_stage: d.status,
       readiness_score: d.diagnostic?.readiness_score,
       competencies: d.diagnostic?.skill_matrix,
+      categories: d.diagnostic?.categories,
       pathway_plan: d.routing?.pathway,
       strengths: d.matchmaking?.strengths,
       justification: d.matchmaking?.agent_justification,
