@@ -1,0 +1,13 @@
+2026-07-17 08:24:20 | [AXIS][CHAIN] Validated agent AI providers (fallback order): OpenRouter -> Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 08:24:31 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 08:24:35 | [AXIS][CHAIN] Ontology[2 courses]: OpenRouter SUCCEEDED -- live AI used.
+2026-07-17 08:24:36 | [AXIS][CHAIN] Ontology[SQL]: OpenRouter FAILED (Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'nvidia/nemotron-3-super-120b-a12b:free is temporarily rate-) -> disabled 60s, shifting to Gemini...
+2026-07-17 08:24:42 | [AXIS][CHAIN] Ontology[SQL]: Gemini SUCCEEDED -- live AI used.
+2026-07-17 08:24:49 | [AXIS][CHAIN] Ontology[Quantitative Modeling]: Gemini SUCCEEDED -- live AI used.
+2026-07-17 08:24:54 | [AXIS][CHAIN] Routing[Jericho Tan]: Gemini SUCCEEDED -- live AI used.
+2026-07-17 08:24:56 | [AXIS][CHAIN] Ontology[1 courses]: Gemini SUCCEEDED -- live AI used.
+2026-07-17 08:24:58 | [AXIS][CHAIN] Ontology[Agile Methodologies]: Gemini SUCCEEDED -- live AI used.
+2026-07-17 08:25:00 | [AXIS][CHAIN] Ontology[Stakeholder Management]: Gemini SUCCEEDED -- live AI used.
+2026-07-17 08:25:09 | [AXIS][CHAIN] Ontology[Jira]: Gemini SUCCEEDED -- live AI used.
+2026-07-17 08:25:09 | [AXIS][CHAIN] Routing[Bianca Reyes]: Gemini FAILED (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on) -> disabled 900s, shifting to OpenAI...
+2026-07-17 08:25:10 | [AXIS][CHAIN] Routing[Bianca Reyes]: OpenAI FAILED (Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read t) -> disabled 900s, no providers left, using offline engine.

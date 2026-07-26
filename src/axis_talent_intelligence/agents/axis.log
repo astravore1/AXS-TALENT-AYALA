@@ -1,0 +1,165 @@
+2026-07-09 22:36:41 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-09 22:36:53 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-09 22:36:56 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-09 22:37:07 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-09 22:38:28 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-09 22:38:39 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-09 22:38:42 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-09 22:38:53 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-11 12:13:34 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-11 12:13:50 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-11 13:54:09 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-11 13:54:26 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-11 13:57:33 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-11 13:57:51 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-15 14:03:38 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 14:03:53 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 14:04:37 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 14:04:55 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 14:14:03 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 14:14:16 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 14:23:12 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 14:23:29 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 14:34:05 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 14:34:17 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 15:27:00 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 15:27:13 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 16:30:18 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 16:30:30 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 17:30:34 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 17:30:47 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-15 18:36:19 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-15 18:36:31 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-16 00:58:52 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-16 00:59:09 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-16 01:18:42 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-16 01:18:54 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 08:21:43 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 08:23:00 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 08:23:13 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-17 08:24:06 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 08:24:17 | [AXIS][PROVIDER] No provider API keys set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-17 10:01:45 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 10:02:00 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 10:55:03 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 10:55:16 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 12:03:58 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 12:04:12 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 17:03:22 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 17:03:37 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 18:22:28 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 18:22:42 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 21:10:21 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 21:10:43 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 22:02:53 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 22:03:12 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-17 22:51:49 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-17 22:52:03 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 12:52:31 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 12:52:47 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 16:52:31 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 16:52:46 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 17:51:17 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 17:51:35 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 18:08:01 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 18:08:18 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 18:51:00 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 18:51:17 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 19:27:51 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 19:28:05 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 20:32:15 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 20:32:35 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 22:04:48 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 22:05:05 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 22:25:11 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 22:25:25 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 22:47:52 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 22:48:05 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 22:58:21 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 22:58:36 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 23:33:32 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 23:33:45 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 23:42:50 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 23:43:04 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 23:44:49 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 23:45:02 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 23:52:55 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 23:53:08 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 23:58:31 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 23:58:44 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-18 23:59:37 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-18 23:59:49 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 09:38:56 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 09:39:13 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 10:04:40 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 10:04:53 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 13:20:27 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 13:20:42 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 13:31:13 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 13:31:27 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 13:50:11 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 13:50:25 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 18:27:02 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 18:27:18 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 20:32:54 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 20:33:09 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 21:00:26 | [AXIS][CHAIN] No validated agent AI providers -> Offline(deterministic) only.
+2026-07-19 21:00:46 | [AXIS][PROVIDER] Detected AI providers (priority order): Gemini -> OpenAI -> Offline(deterministic)
+2026-07-19 22:15:06 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-19 22:15:25 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 00:12:31 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 00:12:49 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 01:00:38 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 01:00:56 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 12:06:18 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 12:06:36 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 14:19:48 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 14:20:03 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 15:06:34 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 15:06:53 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-20 15:13:56 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-20 15:14:09 | [AXIS][PROVIDER] Orchestrator routing: OpenRouter (openrouter/nvidia/nemotron-3-super-120b-a12b:free) -> Offline(deterministic)
+2026-07-22 01:08:08 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 01:08:54 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 15:56:05 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 15:57:51 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 17:44:45 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 17:46:22 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-22 19:09:34 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-22 19:09:50 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-23 17:21:10 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-23 17:21:26 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-23 17:39:32 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-23 17:39:49 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 15:54:54 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 15:56:14 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:04:29 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:04:44 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:07:12 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:07:29 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:17:20 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:17:55 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:26:33 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:26:49 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:28:46 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:29:02 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:30:28 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:30:44 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:33:29 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:33:44 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 16:41:52 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 16:42:08 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 17:09:55 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 17:10:45 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 17:41:37 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 17:41:53 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 17:50:27 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 17:50:44 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 17:56:02 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 17:56:19 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 18:16:04 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 18:16:21 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 18:31:44 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 18:32:01 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.
+2026-07-26 18:52:20 | [AXIS][CHAIN] OPENROUTER_API_KEY not set -> Offline(deterministic) only.
+2026-07-26 18:52:38 | [AXIS][PROVIDER] OPENROUTER_API_KEY not set -> orchestrator runs in OFFLINE deterministic mode.

@@ -1,0 +1,636 @@
+role_id,role,critical_work_function,key_task
+ROLE_associate_data_analyst,Associate Data Analyst,Identify business needs,Assist in identifying potential business intelligence service offerings by supporting the analysis of business requirements.
+ROLE_associate_data_analyst,Associate Data Analyst,Identify business needs,Aid in understanding the information needs of stakeholders for decision-making.
+ROLE_associate_data_analyst,Associate Data Analyst,Identify business needs,Contribute to translating business needs into basic analytics and reporting requirements.
+ROLE_associate_data_analyst,Associate Data Analyst,Prepare and analyze data,"Perform elementary extract, transform, and load (ETL) tasks to prepare data for analysis."
+ROLE_associate_data_analyst,Associate Data Analyst,Prepare and analyze data,Assist in gathering data from internal systems and external sources.
+ROLE_associate_data_analyst,Associate Data Analyst,Prepare and analyze data,Conduct initial data validation and quality control checks.
+ROLE_associate_data_analyst,Associate Data Analyst,Prepare and analyze data,Participate in proposing basic solutions and recommendations to meet information needs.
+ROLE_associate_data_analyst,Associate Data Analyst,Prepare and analyze data,Execute data entry tasks in data collection systems.
+ROLE_associate_data_analyst,Associate Data Analyst,Prepare and analyze data,Assist in analyzing data to identify primary trends and patterns.
+ROLE_associate_data_analyst,Associate Data Analyst,Present insights,Support the development of simple data models and data output methods.
+ROLE_associate_data_analyst,Associate Data Analyst,Present insights,Help in designing basic data reports and visualization tools for initial data interpretation.
+ROLE_associate_data_analyst,Associate Data Analyst,Present insights,Assist in translating simple data analyses into understandable business language.
+ROLE_data_analyst,Data Analyst,Identify business needs,Independently identify and evaluate potential business intelligence service offerings based on business needs.
+ROLE_data_analyst,Data Analyst,Identify business needs,Determine the critical information needs of stakeholders for strategic decision-making.
+ROLE_data_analyst,Data Analyst,Identify business needs,Translate intermediate business needs into detailed analytics and advanced reporting requirements.
+ROLE_data_analyst,Data Analyst,Identify business needs,Recommend low-to-mid sophisticated types of data and data sources to obtain comprehensive insights.
+ROLE_data_analyst,Data Analyst,Identify business needs,Review existing operational processes and suggest improvements
+ROLE_data_analyst,Data Analyst,Prepare and analyze data,Conduct basic ETL activities to prepare and refine data for in-depth analysis.
+ROLE_data_analyst,Data Analyst,Prepare and analyze data,Collect and integrate data from diverse internal and external sources.
+ROLE_data_analyst,Data Analyst,Prepare and analyze data,Perform thorough data validation and implement quality control measures.
+ROLE_data_analyst,Data Analyst,Prepare and analyze data,Develop and propose innovative solutions and recommendations to fulfill simple information needs.
+ROLE_data_analyst,Data Analyst,Prepare and analyze data,"Analyze data comprehensively to uncover in-depth trends, patterns, and correlations that will help inform strategic decisions."
+ROLE_data_analyst,Data Analyst,Prepare and analyze data,Regularly clean and update databases to ensure data accuracy and relevance.
+ROLE_data_analyst,Data Analyst,Present insights,Design and implement automated and simple data models and data output methods.
+ROLE_data_analyst,Data Analyst,Present insights,Create detailed data reports and advanced visualization tools to enhance data understanding and storytelling.
+ROLE_data_analyst,Data Analyst,Present insights,Effectively translate data analyses into business language to help influence strategic decisions and actions.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Manage the implementation,Assist in developing procedures to address operational issues.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,of new solutions and/or,Help in creating dashboards and compiling status reports for project managers.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,of new solutions and/or,Support the translation of requirements documentation to systems requirement
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,enhancements,Contribute to resolving escalated issues as a secondary point of contact.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,enhancements,Assist in User Acceptance Testing (UAT) and integration testing.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,enhancements,Participate in reviews with team leaders or sponsors to secure their support.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,enhancements,Support change management initiatives to promote the adoption of new technologies.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Develop technical,Assist in mapping out roadmaps for transitioning from current to future-state system
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,specifications,Serve as a junior liaison between users and the technical team during the implementation cycle.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,specifications,Help identify risks in new solutions or enhancements and suggest mitigation strategies.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,specifications,Support incorporating business requirements into solution designs.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,specifications,Translate basic business requirements and user needs into functional specifications under supervision.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,specifications,Assist design and development teams in integrating solutions.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,"Identify business needs,",Support the analysis of business technology requirements and compare them against
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,"systems, and requirements",Assist in balancing stakeholder requests and priorities to optimize value delivery.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,"systems, and requirements",Participate in conducting cost-benefit and risk assessments for proposed solutions.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,"systems, and requirements","Help in presenting business cases that outline benefits, efficient solutions, and associated risks."
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,"systems, and requirements",Contribute to scoping proof-of-concepts for AI and analytics projects.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,"systems, and requirements",Translate business needs into potential AI and/or analytics problems under guidance.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,Analyze systems,Identify areas where AI and analytics can meet business and user needs.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,and propose solutions,Support the development of components within solutions or enhancements.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,and propose solutions,Assist in evaluating the impact of proposed solutions or enhancements on business environments.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,and propose solutions,Contribute to the assessment of proposed solutions for feasibility and efficiency.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,and propose solutions,"Help in designing solution blueprints, considering integration implications."
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,and propose solutions,Analyze system dependencies and connections under supervision.
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,and propose solutions,"Recommend improvements to optimize processes, workflows, and systems based on analysis."
+ROLE_business_intelligence_analyst,Business Intelligence Analyst,and propose solutions,Examine system interactions and performance issues at a basic level.
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Manage the implementation,Devise procedures to solve complex operational issues
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,of new solutions and/or,Develop dashboards and provide regular status reports to stakeholders
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,of new solutions and/or,Oversee the translation of requirements documentation to systems requirement
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,enhancements,Act as the main point of contact for escalated issues
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,enhancements,Oversee the conduct of User Acceptance Testing (UAT) and integration testing
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,enhancements,Review work at critical milestones with team leader or sponsor to maintain their commitment and support
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,enhancements,Manage the conduct of change management programs and initiatives to drive the adoption of new and/or enhanced technologies including data- and AI-related solutions
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Develop technical,Develop a roadmap to translate existing system specifications into future-state
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,specifications,Function as the liaison between users and technical team throughout the implementation cycle
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,specifications,Manage risks associated with new solutions and/or proposed enhancements
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,specifications,Ensure that business requirements are incorporated into the solution design
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,specifications,Translate business requirements and user needs into functional and technical specifications
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,specifications,the design and development teams towards smooth solutions integration
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,Analyze systems,Identify opportunities where AI and analytics can address business and user needs and
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,and propose solutions,Oversee the development of different components within the proposed solutions and/ or enhancements
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,and propose solutions,"Evaluate the feasibility, viability, and implications of proposed solutions and/or enhancements to systems on the current and future business environment"
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,and propose solutions,"Oversee the evaluation of proposed solutions and/or enhancements to ensure its feasibility, viability, and efficiency"
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,and propose solutions,Design the solution blueprints for the specific areas of expertise with the consideration of implications for integration across the entire solution
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,and propose solutions,Analyze inter-dependencies and inter-linkages of systems and processes across the organization
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,and propose solutions,"Recommend proposed solutions and/or enhancements to improve and optimize processes, workflows, performance, and systems"
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,and propose solutions,"Examine interactions between systems elements, performance, and issues"
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,"Identify business needs,",Analyze business technology requirements and specifications against value and risk of
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,"systems, and requirements",Balance requests and competing priorities from key stakeholders to maximize the value delivered to the organization
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,"systems, and requirements",Conduct cost-benefit and risk assessment analyses for proposed solutions to determine suitability of solutions
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,"systems, and requirements","Present business cases defining potential benefits, solutions to increase efficiencies of business processes and associated risks"
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,"systems, and requirements",Scope proof-of-concepts for AI and analytics related use cases and projects
+ROLE_senior_business_intelligence_analyst,Senior Business Intelligence Analyst,"systems, and requirements",Translate business needs and requirements into potential Artificial Intelligence (AI) and/ or analytics problems
+ROLE_business_analytics_manager,Business Analytics Manager,Prepare and analyze data,Define data and/or information quality metrics and lead data quality reviews
+ROLE_business_analytics_manager,Business Analytics Manager,Prepare and analyze data,"Oversee data sourcing, acquisition, cleansing, integration, warehousing, exploration and delivery"
+ROLE_business_analytics_manager,Business Analytics Manager,Prepare and analyze data,Manage the problem definition and hypothesis formulation process
+ROLE_business_analytics_manager,Business Analytics Manager,Prepare and analyze data,"Synthesize trends, patterns and correlations from analyses to formulate insights and actionable recommendations"
+ROLE_business_analytics_manager,Business Analytics Manager,Prepare and analyze data,Provide guidance on validation methodology and criteria
+ROLE_business_analytics_manager,Business Analytics Manager,Prepare and analyze data,Provide advice on the development of data analysis models based on project requirements
+ROLE_business_analytics_manager,Business Analytics Manager,Present insights,Advise the design of complex reporting and analytical solutions
+ROLE_business_analytics_manager,Business Analytics Manager,Present insights,Develop narratives to communicate key from analyses through storytelling
+ROLE_business_analytics_manager,Business Analytics Manager,Present insights,Develop roadmaps for optimizing the BI analysis insights
+ROLE_business_analytics_manager,Business Analytics Manager,Present insights,Set the guidelines for the development of end user reports
+ROLE_business_analytics_manager,Business Analytics Manager,Identify business needs,Influence integration of data from across the enterprise to enhance information accessibility
+ROLE_business_analytics_manager,Business Analytics Manager,Identify business needs,Oversee the development of design and specification proposals including feasibility and functional studies
+ROLE_business_analytics_manager,Business Analytics Manager,Identify business needs,Create new BI service offerings
+ROLE_business_analytics_manager,Business Analytics Manager,Identify business needs,Evaluate business plans and priorities to the identification of information needs for decision-making
+ROLE_business_analytics_manager,Business Analytics Manager,Identify business needs,"Recommend types of data needed to measure performance, predict outcomes and make decisions"
+ROLE_business_analytics_manager,Business Analytics Manager,Manage people and,"Manage the performance and development process, including providing coaching and"
+ROLE_business_analytics_manager,Business Analytics Manager,organization,Manage the budget expenditure and allocation across teams and projects
+ROLE_business_analytics_manager,Business Analytics Manager,organization,"Acquire, allocate and optimize the use of resources"
+ROLE_business_analytics_manager,Business Analytics Manager,organization,"Propose new operational plans, including targeted budgets, work allocations and staff forecasts"
+ROLE_business_analytics_manager,Business Analytics Manager,organization,Develop learning roadmaps to support the professional development of the team
+ROLE_business_analytics_manager,Business Analytics Manager,organization,Monitor and track the team’s achievements and key performance indicators
+ROLE_business_analytics_director,Business Analytics Director,Present insights,"Define the structure and tools to be applied in conceptualization, design, and building of visual dashboards and graphs"
+ROLE_business_analytics_director,Business Analytics Director,Present insights,"Provide BI insight updates and tactical, actionable recommendations to senior leaders and clients"
+ROLE_business_analytics_director,Business Analytics Director,Present insights,Determine key to communicate from analyses and oversee the creation of a narrative for storytelling
+ROLE_business_analytics_director,Business Analytics Director,Establish BI standards and,Create long-term data governance initiatives that serve to improve data quality across
+ROLE_business_analytics_director,Business Analytics Director,governance,Provide guidance on best practices related to BI data governance
+ROLE_business_analytics_director,Business Analytics Director,governance,"Develop standards, policies and procedures for the form, structure and attributes of the BI tools and systems"
+ROLE_business_analytics_director,Business Analytics Director,Manage people and,Review the utilization of resources
+ROLE_business_analytics_director,Business Analytics Director,organization,Implement succession planning initiatives for key management positions
+ROLE_business_analytics_director,Business Analytics Director,organization,"Review operational strategies, policies and targets across teams and projects"
+ROLE_business_analytics_director,Business Analytics Director,organization,Oversee the development of learning roadmaps for teams and functions
+ROLE_business_analytics_director,Business Analytics Director,organization,Establish performance indicators to benchmark effectiveness of learning and development programs against best practices
+ROLE_business_analytics_director,Business Analytics Director,organization,Develop strategies for resource planning and utilization
+ROLE_business_analytics_director,Business Analytics Director,Define analysis process for BI,Set guidelines for appropriate structuring and enrichment of data
+ROLE_business_analytics_director,Business Analytics Director,Define analysis process for BI,Advise on processes and procedures for gathering of operational data to examine past business performance
+ROLE_business_analytics_director,Business Analytics Director,Define analysis process for BI,"Establish guidelines and criteria to direct historical data analytics, architecture, and technology"
+ROLE_business_analytics_director,Business Analytics Director,Set business intelligence (BI),Provide thought leadership to stakeholders in determining which BI solutions will
+ROLE_business_analytics_director,Business Analytics Director,strategy,"Establish approach for identifying business and information needs to enhance decision-making, polices and processes"
+ROLE_business_analytics_director,Business Analytics Director,strategy,Oversee ongoing development and operations of BI architecture
+ROLE_business_analytics_director,Business Analytics Director,strategy,"Provide rationale, business cases and return on investment (ROI) models to get buy-in on the Business Intelligence investment"
+ROLE_business_analytics_director,Business Analytics Director,strategy,Outline the organization’s BI vision and strategy
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Develop business,Review organizational analysis
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,opportunities,Direct organizational performance roadmap and plans
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,opportunities,"Develop business continuity strategies, policies and guidelines"
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,opportunities,Lead formulation of technology strategies and roadmaps
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,opportunities,Direct new market entry strategies
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Drive organization’s,"Articulate organizational strategic priorities, directions and plans"
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,"vision, mission and values","Develop organization vision, mission, values and culture"
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,"vision, mission and values","Provide organizational leadership, direction and governance"
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Drive innovation and,Develop framework for productivity and innovation initiatives
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,productivity,Transform service through strategic innovation
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,productivity,Promote productivity and innovation culture in the organization
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,Foster relationships,Develop strategic leadership networks
+ROLE_chief_business_function_officer,Chief [Business Function] Officer,with stakeholders,Represent and promote the organization
+ROLE_data_quality_specialist,Data Quality Specialist,Develop data quality,Analyze development processes to identify data quality standards at each stage of the
+ROLE_data_quality_specialist,Data Quality Specialist,standards,Identify user requirements and expectations to develop data quality standards for end products
+ROLE_data_quality_specialist,Data Quality Specialist,standards,Develop data quality standards that incorporates international standards and best practices in quality
+ROLE_data_quality_specialist,Data Quality Specialist,standards,Identify matrices to assess for data quality
+ROLE_data_quality_specialist,Data Quality Specialist,standards,"Develop user guides on data quality standards to define requirements, specifications, guidelines, and characteristics of processes and products"
+ROLE_data_quality_specialist,Data Quality Specialist,standards,Analyze compliance level to data quality standards and identify areas for change
+ROLE_data_quality_specialist,Data Quality Specialist,standards,"Conduct assessments of existing data quality standards against evolving user requirements, business needs and regulatory changes"
+ROLE_data_quality_specialist,Data Quality Specialist,Develop data quality testing,Identify data quality testing types and variations for each phase of the product
+ROLE_data_quality_specialist,Data Quality Specialist,processes,Identify objectives of data quality tests for each phase of the development process or lifecycle
+ROLE_data_quality_specialist,Data Quality Specialist,processes,Outline steps in the data quality test process required to achieve test objectives
+ROLE_data_quality_specialist,Data Quality Specialist,processes,Identify applicable and relevant international standards and practices
+ROLE_data_quality_specialist,Data Quality Specialist,processes,Develop data quality testing processes for each phase of the development process or lifecycle
+ROLE_data_quality_specialist,Data Quality Specialist,Develop plans to execute data,Identify suitable data quality measures for testing based on product attributes valued
+ROLE_data_quality_specialist,Data Quality Specialist,quality testing,Develop test plans
+ROLE_data_quality_specialist,Data Quality Specialist,quality testing,Develop data quality testing approaches and steps to satisfy test objectives
+ROLE_data_quality_specialist,Data Quality Specialist,quality testing,Create test scenarios that complies with established testing procedures and guidelines
+ROLE_data_quality_specialist,Data Quality Specialist,quality testing,Work with relevant teams to plan for quality testing based on established testing procedures and guidelines
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Conduct data quality tests across phases of the product development process or lifecycle to assess performance of quality measures under different operational and usage conditions
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Analyze data from quality tests to determine optimal operational and usage conditions
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Utilize tools to test and analyze factors leading to failure of quality standards
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Identify operating and usage conditions in which performance of quality measures drops
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Document quality testing outcomes
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Provide suggestions to improve performance of data quality measures
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Develop tools to automate quality testing for suitable types of tests
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Implement automated test cases and codes for quality testing
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Conduct applicable security testing with relevant functional teams
+ROLE_data_quality_specialist,Data Quality Specialist,Perform data quality testing,Address quality issues and impediments to achieving quality standards in an Agile environment
+ROLE_data_governance_manager,Data Governance Manager,Drive awareness of data,Develop training programs to educate staff on personal data protection policies and
+ROLE_data_governance_manager,Data Governance Manager,protection requirements in,Oversee activities to foster personal data protection awareness within the organization
+ROLE_data_governance_manager,Data Governance Manager,the organization,Foster a culture of organizational data protection within the organization
+ROLE_data_governance_manager,Data Governance Manager,the organization,Ensure employees are aware of their roles and responsibilities in managing data breaches
+ROLE_data_governance_manager,Data Governance Manager,the organization,Oversee the implementation and efficiency of the due diligence policies and frameworks across the organization
+ROLE_data_governance_manager,Data Governance Manager,Manage data breaches,Consult with key departments in the event of data breaches
+ROLE_data_governance_manager,Data Governance Manager,Manage data breaches,Oversee the conduct of simulation exercises to test the data breach response plans to ensure operational readiness
+ROLE_data_governance_manager,Data Governance Manager,Manage data breaches,Conduct investigations into data protection breach incidents
+ROLE_data_governance_manager,Data Governance Manager,Manage data breaches,Conduct in-depth assessment of the data breaches to mitigate and address risks
+ROLE_data_governance_manager,Data Governance Manager,Manage data breaches,Report data breaches to regulatory authorities and senior management
+ROLE_data_governance_manager,Data Governance Manager,Ensure organization’s,Oversee the maintenance of records required to demonstrate data protection
+ROLE_data_governance_manager,Data Governance Manager,compliance to relevant data,Evaluate the organization’s data lifecycle and data processing activities to determine
+ROLE_data_governance_manager,Data Governance Manager,protection regulations,Assess data protection audit findings and recommendations to introduce changes to ensure continued compliance with data protection regulations
+ROLE_data_governance_manager,Data Governance Manager,protection regulations,Create roadmaps to implement new requirements of data protection regulations
+ROLE_data_governance_manager,Data Governance Manager,protection regulations,Develop a Data Protection Management Program (DPMP) to ensure organization’s compliance to data protection regulations
+ROLE_data_governance_manager,Data Governance Manager,protection regulations,Provide updates on data protection compliance to senior management
+ROLE_data_governance_manager,Data Governance Manager,protection regulations,Monitor the handling of organizational data across the organization
+ROLE_data_governance_manager,Data Governance Manager,"Handle queries, complaints and",Propose and implement measures to safeguard data based on the vulnerability and
+ROLE_data_governance_manager,Data Governance Manager,disputes on the organization’s,Maintain oversight over access and correction requests to personal data
+ROLE_data_governance_manager,Data Governance Manager,management of organizational,Act as the organization’s key point of contact with data protection regulatory authorities and to data subjects when exercising their individual data rights
+ROLE_data_governance_manager,Data Governance Manager,data,Analyze complaints relating to the organization’s management of personal data and respond with remedial action
+ROLE_data_governance_manager,Data Governance Manager,data,"Provide advice on data protection, privacy and compliance"
+ROLE_data_governance_manager,Data Governance Manager,data,Act as the organization’s liaison for laws and guidelines concerning data collection and usage
+ROLE_data_governance_manager,Data Governance Manager,Manage people and,"Manage the performance and development process, including providing coaching and"
+ROLE_data_governance_manager,Data Governance Manager,organization,Manage the budget expenditure and allocation across teams and projects
+ROLE_data_governance_manager,Data Governance Manager,organization,"Acquire, allocate and optimize the use of resources"
+ROLE_data_governance_manager,Data Governance Manager,organization,"Propose new operational plans, including targeted budgets, work allocations and staff forecasts"
+ROLE_data_governance_manager,Data Governance Manager,organization,Develop learning roadmaps to support the professional development of the team
+ROLE_data_governance_manager,Data Governance Manager,organization,Monitor and track the team’s achievements and key performance indicators
+ROLE_data_governance_manager,Data Governance Manager,Advise on data innovation,Participate in data innovation projects to provide guidance on regulatory and
+ROLE_data_governance_manager,Data Governance Manager,projects in the organization,Ensure a balanced approach in resolving data protection and data innovation issues
+ROLE_data_governance_manager,Data Governance Manager,projects in the organization,Act as the organization’s subject matter expert in data protection matters
+ROLE_data_governance_manager,Data Governance Manager,projects in the organization,Act as a liaison for data protection and privacy during the entire data-related product development lifecycle
+ROLE_data_governance_manager,Data Governance Manager,projects in the organization,Ensure compliance with the data protection regulations when sharing data
+ROLE_data_governance_manager,Data Governance Manager,Manage risks associated,"Propose measures to manage risks associated with the collection, use, disclosure and"
+ROLE_data_governance_manager,Data Governance Manager,"with collection, use, disclosure","Conduct Data Protection and Impact Assessments (DPIA) to identify, assess and address"
+ROLE_data_governance_manager,Data Governance Manager,and storage of organizational,Propose cloud and on-site storage practices that ensure the protection of data from
+ROLE_data_governance_officer,Data Governance Officer,Drive awareness of data,Manage the assignment of responsibilities to deliver compliance with data protection
+ROLE_data_governance_officer,Data Governance Officer,protection requirements in,Collaborate with regional offices to ensure compliance with cross border data
+ROLE_data_governance_officer,Data Governance Officer,the organization,Act as a subject matter expert in cross-border data protection compliance
+ROLE_data_governance_officer,Data Governance Officer,the organization,Champion the organization’s data protection culture
+ROLE_data_governance_officer,Data Governance Officer,the organization,Formulate strategies and standards on due diligence policies and frameworks for the entire organization
+ROLE_data_governance_officer,Data Governance Officer,Manage data breaches,Lead in public communication of data breaches to regulatory authorities and stakeholders
+ROLE_data_governance_officer,Data Governance Officer,Manage data breaches,Oversee the conduct of investigations into data breaches
+ROLE_data_governance_officer,Data Governance Officer,Manage data breaches,Evaluate the organization’s response to the data breach incident
+ROLE_data_governance_officer,Data Governance Officer,Ensure organization’s,Oversee the assignment of roles and responsibilities to ensure compliance with the data
+ROLE_data_governance_officer,Data Governance Officer,compliance to relevant data,"Advise on data ethics and data governance, and facilitate business functions in their"
+ROLE_data_governance_officer,Data Governance Officer,protection regulations,Inform and advise on data protection laws and the organization’s policies
+ROLE_data_governance_officer,Data Governance Officer,protection regulations,Endorse the organization’s data protection policies and Data Protection Management Program (DPMP)
+ROLE_data_governance_officer,Data Governance Officer,protection regulations,Drive the development of the organization’s DPMP
+ROLE_data_governance_officer,Data Governance Officer,protection regulations,Oversee data transfer activities and provide advice on personal data protection law in other countries
+ROLE_data_governance_officer,Data Governance Officer,protection regulations,"Establish a group and/or regional-level data governance strategy, and audit and compliance strategy to strengthen internal controls"
+ROLE_data_governance_officer,Data Governance Officer,"Handle queries, complaints and","Oversee requests for disclosure of data to public agencies, courts, and law enforcement"
+ROLE_data_governance_officer,Data Governance Officer,disputes on the organization’s,Represent the organization in cross-border disputes relating to data protection
+ROLE_data_governance_officer,Data Governance Officer,management of organizational,Act as the point of contact for International and Regional Regulations that govern Data Protection and Privacy
+ROLE_data_governance_officer,Data Governance Officer,data,Oversee the necessary safeguard measures for data protection for the internal data sources
+ROLE_data_governance_officer,Data Governance Officer,data,Approve the DPIA plan and proposed action plans and solutions arising from the DPIA
+ROLE_data_governance_officer,Data Governance Officer,data,"Develop remediation actions to minimize the risk of personal data protection breach, and managing data breach incidents at group/regional level"
+ROLE_data_governance_officer,Data Governance Officer,Manage people and,Review the utilization of resources
+ROLE_data_governance_officer,Data Governance Officer,organization,Implement succession planning initiatives for key management positions
+ROLE_data_governance_officer,Data Governance Officer,organization,"Review operational strategies, policies and targets across teams and projects"
+ROLE_data_governance_officer,Data Governance Officer,organization,Oversee the development of learning roadmaps for teams and functions
+ROLE_data_governance_officer,Data Governance Officer,organization,Establish performance indicators to benchmark effectiveness of learning and development programs against best practices
+ROLE_data_governance_officer,Data Governance Officer,Advise on data innovation,Formulate data protection and privacy strategies during the entire data-related
+ROLE_data_governance_officer,Data Governance Officer,projects in the organization,Explore new ways to harness data in delivering innovative products and/or services
+ROLE_data_governance_officer,Data Governance Officer,projects in the organization,Keep abreast of evolving data innovation needs and expectations and its impact on the organization
+ROLE_data_governance_officer,Data Governance Officer,projects in the organization,Generate potential use cases of data form the ecosystem the organization operates in
+ROLE_data_governance_officer,Data Governance Officer,projects in the organization,Determine the need to value the organization’s data to gain competitive advantage
+ROLE_data_governance_officer,Data Governance Officer,Manage risks associated,Oversee measures for the safeguarding of data protection for internal data sources
+ROLE_data_governance_officer,Data Governance Officer,"with collection, use, disclosure",Establish guidelines for cloud and on-site storage practices that would ensure protection of data from threats
+ROLE_data_governance_officer,Data Governance Officer,and storage of organizational,Develop strategies and guidelines on ethical data collection and usage practices
+ROLE_data_governance_officer,Data Governance Officer,and storage of organizational,Commission the conduct of Data Protection Impact Assessments (DPIA)
+ROLE_chief_data_officer,Chief Data Officer,Establish data strategy,Formulate approaches to maximize the value of data analytics capabilities and technological investments for the organization
+ROLE_chief_data_officer,Chief Data Officer,Establish data strategy,"Align data strategy, priorities and plans of the data function to the organization’s vision and mission"
+ROLE_chief_data_officer,Chief Data Officer,Establish data strategy,Develop strategies to ensure seamless integration of technologies with workflows and processes across the organization
+ROLE_chief_data_officer,Chief Data Officer,Establish data strategy,Promote the adoption of industry-leading practices and new data management technologies across the organization
+ROLE_chief_data_officer,Chief Data Officer,Establish data strategy,"Drive the organization’s culture of compliance to data privacy policies, relevant ethics and governance frameworks"
+ROLE_chief_data_officer,Chief Data Officer,Establish data strategy,"Establish the organization’s data strategy, data privacy policies, and relevant ethics and governance frameworks"
+ROLE_chief_data_officer,Chief Data Officer,Establish data strategy,Review ethics and governance framework and measures to ensure continued relevance and effectiveness
+ROLE_chief_data_officer,Chief Data Officer,Optimize business value,Lead the identification of high business value business opportunities through the
+ROLE_chief_data_officer,Chief Data Officer,from data,Design data-driven initiatives to leverage the value of data assets in the organization
+ROLE_chief_data_officer,Chief Data Officer,from data,Advise the team on new and innovative tools and techniques to derive greater value from data
+ROLE_chief_data_officer,Chief Data Officer,from data,Determine and showcase the potential value and impact of analytics on existing business processes
+ROLE_chief_data_officer,Chief Data Officer,Formulate objectives and,Advise the team on new and innovative tools and techniques to derive greater value
+ROLE_chief_data_officer,Chief Data Officer,requirements from a business,"Establish performance measures to evaluate data initiatives, programs, and value"
+ROLE_chief_data_officer,Chief Data Officer,perspective,Oversee the implementation of data-driven initiatives across the organization
+ROLE_chief_data_officer,Chief Data Officer,perspective,Formulate project prioritization and resourcing strategies for data projects across the organization
+ROLE_chief_data_officer,Chief Data Officer,Build strategic relationships,Lead engagement initiatives with key leaders and senior stakeholders to obtain buy-in for data initiatives
+ROLE_chief_data_officer,Chief Data Officer,Build strategic relationships,"Build strategic relationships and alliances with key business and industry stakeholders, and partners to achieve organizational objectives and maximize the value of investments"
+ROLE_chief_data_officer,Chief Data Officer,Build strategic relationships,Source for data analytics opportunities for the business and ensure data compliance with business policies and external legal requirements
+ROLE_chief_data_officer,Chief Data Officer,Build strategic relationships,Develop stakeholder management plans to create shared vision and objectives on the use of data in the organization
+ROLE_associate_data_engineer,Associate Data Engineer,Prepare and analyze data,"Perform basic extract, transform and load related activities to prepare data for analysis or transfer"
+ROLE_associate_data_engineer,Associate Data Engineer,Prepare and analyze data,Gather data from internal systems and external sources
+ROLE_associate_data_engineer,Associate Data Engineer,Prepare and analyze data,Perform data validation and quality control checks
+ROLE_associate_data_engineer,Associate Data Engineer,Prepare and analyze data,Propose solutions and recommendations to address information need
+ROLE_associate_data_engineer,Associate Data Engineer,Prepare and analyze data,Perform data entry tasks in data collection systems
+ROLE_associate_data_engineer,Associate Data Engineer,Prepare and analyze data,"Analyze data to identify trends, patterns and correlations to support decision-making"
+ROLE_associate_data_engineer,Associate Data Engineer,Prepare and analyze data,"Clean and update databases to remove duplicated, outdated or irrelevant information"
+ROLE_associate_data_engineer,Associate Data Engineer,Present insights,Develop automated and logical data models and data output methods
+ROLE_associate_data_engineer,Associate Data Engineer,Present insights,Design data reports and visualization tools to facilitate data understanding through storytelling
+ROLE_associate_data_engineer,Associate Data Engineer,Present insights,Translate analyses into common business language to influence business decisions or actions
+ROLE_associate_data_engineer,Associate Data Engineer,Identify business needs,Assist in identifying potential business intelligence service offerings required by the business
+ROLE_associate_data_engineer,Associate Data Engineer,Identify business needs,Identify information needs of stakeholders required for decision-making
+ROLE_associate_data_engineer,Associate Data Engineer,Identify business needs,Assist in the translation of business needs into analytics and reporting requirements
+ROLE_associate_data_engineer,Associate Data Engineer,Identify business needs,Recommend types of data and data sources needed to obtain the required information and insights
+ROLE_data_engineer,Data Engineer,Optimize solution,Develop tools to improve data flows between internal and/or external systems and the data warehouse
+ROLE_data_engineer,Data Engineer,Optimize solution,Test data system configurations to increase efficiency
+ROLE_data_engineer,Data Engineer,Optimize solution,"Automate the data collection and analysis processes, data releasing and reporting tools"
+ROLE_data_engineer,Data Engineer,Optimize solution,Assist in the integration of data systems with existing infrastructure
+ROLE_data_engineer,Data Engineer,Identify business needs,Determine technical system requirements based on data needs
+ROLE_data_engineer,Data Engineer,Identify business needs,Identify suitable data structures based on business needs to ensure availability and accessibility of data
+ROLE_data_engineer,Data Engineer,Identify business needs,"Keep abreast of latest technologies and products in database and data processing software, and technologies"
+ROLE_data_engineer,Data Engineer,Build and maintain data,Develop backup data archiving systems to ensure system continuity
+ROLE_data_engineer,Data Engineer,pipeline,Consolidate and create data storage solutions for storage and retrieval of information
+ROLE_data_engineer,Data Engineer,pipeline,Support the handling and logging of errors
+ROLE_data_engineer,Data Engineer,pipeline,Develop clean code and self-documenting scripts to process structured and unstructured data in real-time from a variety of data sources
+ROLE_data_engineer,Data Engineer,pipeline,"Build data flow channels and processing systems to extract, transform, load and integrate data"
+ROLE_data_engineer,Data Engineer,pipeline,Build a metadata system to ensure documentation and cataloguing of all available data
+ROLE_data_engineer,Data Engineer,pipeline,Monitor data system performance
+ROLE_data_engineer,Data Engineer,pipeline,Implement and monitor data security and privacy measures on existing data solutions
+ROLE_data_engineer,Data Engineer,pipeline,"Assist in building scalable data pipelines to extract, transform, load and integrate data"
+ROLE_data_engineer,Data Engineer,pipeline,"Test data pipelines for scalability and reliability to process high data volume, variety and velocity"
+ROLE_data_engineer,Data Engineer,pipeline,Develop prototypes and Proof-of-Concepts for data solutions
+ROLE_senior_data_engineer,Senior Data Engineer,Optimize performance of,Evaluate existing technologies and technology practices
+ROLE_senior_data_engineer,Senior Data Engineer,solutions,Automate processes focusing on repeatability and reliability
+ROLE_senior_data_engineer,Senior Data Engineer,solutions,Identify opportunities for improvements and optimization to systems and processes
+ROLE_senior_data_engineer,Senior Data Engineer,solutions,"Resolve data integrity, performance, and availability issues"
+ROLE_senior_data_engineer,Senior Data Engineer,Identify business needs,Translate business data needs to technical system requirements
+ROLE_senior_data_engineer,Senior Data Engineer,Identify business needs,Evaluate the suitability of technologies and products in database and data processing for integration and storage
+ROLE_senior_data_engineer,Senior Data Engineer,Identify business needs,"Assess the suitability of data structures to ensure availability, integrity, quality, scalability and accessibility of data"
+ROLE_senior_data_engineer,Senior Data Engineer,Build and maintain data,Create data storage plans and solutions for information storage and extraction
+ROLE_senior_data_engineer,Senior Data Engineer,pipeline,"Build and validate data flow channels and processing systems to extract, transform, load and integrate data"
+ROLE_senior_data_engineer,Senior Data Engineer,pipeline,"Validate data extraction, preparation and processing systems for accuracy of data and outputs"
+ROLE_senior_data_engineer,Senior Data Engineer,pipeline,"Lead project rollouts, upgrades, implementation and release of data system changes"
+ROLE_senior_data_engineer,Senior Data Engineer,pipeline,Build and validate a metadata system to ensure documentation and cataloguing of all available data
+ROLE_senior_data_engineer,Senior Data Engineer,pipeline,Analyze data system performance and develop solutions for improvements
+ROLE_senior_data_engineer,Senior Data Engineer,pipeline,"Ensure the security, privacy and anonymity of users accessing data systems"
+ROLE_senior_data_engineer,Senior Data Engineer,pipeline,Formulate data backup and fail-safe plans as part of business continuity planning
+ROLE_data_architect,Data Architect,Design data architecture,Define the desired state of information flows through the organization to determine the organization’s data architecture
+ROLE_data_architect,Data Architect,Design data architecture,"Communicate the data architecture, design and recommendations to stakeholders"
+ROLE_data_architect,Data Architect,Design data architecture,the alignment of information management standards with the enterprise architectural plan and information security standards
+ROLE_data_architect,Data Architect,Design data architecture,"Assess existing systems to evaluate their usability, usefulness, visual design and content"
+ROLE_data_architect,Data Architect,Design data architecture,Develop strategies for seamless and low-risk migration of data between systems
+ROLE_data_architect,Data Architect,Identify business needs,"Advise on latest machine learning libraries, strategies, and products in database and data processing software based on business requirements"
+ROLE_data_architect,Data Architect,Identify business needs,"Determine data engineering requirements across all systems, platforms and applications based on artificial intelligence solutions"
+ROLE_data_architect,Data Architect,Identify business needs,"Establish and implement data ethics, privacy and security guidelines and policies for potential new business cases that involve data engineering processes"
+ROLE_data_architect,Data Architect,Identify business needs,Advise the business on data requirements based on information and insights desired
+ROLE_data_architect,Data Architect,Manage people and,Review the utilization of resources
+ROLE_data_architect,Data Architect,organization,Implement succession planning initiatives for key management positions
+ROLE_data_architect,Data Architect,organization,"Review operational strategies, policies and targets across teams and projects"
+ROLE_data_architect,Data Architect,organization,Oversee the development of learning roadmaps for teams and functions
+ROLE_data_architect,Data Architect,organization,Establish performance indicators to benchmark effectiveness of learning and development programs against best practices
+ROLE_data_architect,Data Architect,organization,Develop strategies for resource planning and utilization
+ROLE_chief_data_architect,Chief Data Architect,Design data architecture,"Envision and articulate the future state of data flow throughout the organization, shaping the overarching data architecture strategy."
+ROLE_chief_data_architect,Chief Data Architect,Design data architecture,"Effectively communicate the conceptualized data architecture and its implications to key stakeholders, ensuring alignment with organizational objectives."
+ROLE_chief_data_architect,Chief Data Architect,Design data architecture,Lead the integration of information management standards with the enterprise’s architectural framework and information security policies.
+ROLE_chief_data_architect,Chief Data Architect,Design data architecture,"Conduct comprehensive assessments of existing systems to determine their effectiveness, usability, and alignment with the organization’s data strategy."
+ROLE_chief_data_architect,Chief Data Architect,Design data architecture,"Strategize and oversee complex data migration projects, ensuring minimal risk and seamless transition between systems."
+ROLE_chief_data_architect,Chief Data Architect,Identify business needs,"Provide strategic guidance on the latest advancements in machine learning, database technologies, and data processing tools, aligning them with business needs."
+ROLE_chief_data_architect,Chief Data Architect,Identify business needs,"Spearhead the determination of data engineering requirements, integrating artificial intelligence solutions across various systems and platforms."
+ROLE_chief_data_architect,Chief Data Architect,Identify business needs,"Champion the development and enforcement of data ethics, privacy, and security guidelines, particularly for emerging business scenarios involving advanced data engineering."
+ROLE_chief_data_architect,Chief Data Architect,Identify business needs,"Offer expert advice to business units on data requirements, focusing on deriving actionable insights and intelligence from data."
+ROLE_chief_data_architect,Chief Data Architect,Manage people and,Conduct high-level reviews of resource allocation and utilization within the data
+ROLE_chief_data_architect,Chief Data Architect,organization,"Lead succession planning for critical management roles, ensuring continuity and leadership development."
+ROLE_chief_data_architect,Chief Data Architect,organization,"Oversee and refine operational strategies, policies, and objectives across multiple teams and projects, aligning them with the department’s vision."
+ROLE_chief_data_architect,Chief Data Architect,organization,"Direct the creation and implementation of comprehensive learning roadmaps, fostering skill development and knowledge enhancement across teams."
+ROLE_chief_data_architect,Chief Data Architect,organization,Establish key performance indicators to evaluate the effectiveness of learning and development programs against industry best practices.
+ROLE_chief_data_architect,Chief Data Architect,organization,"Develop and execute strategic plans for resource planning and optimization, ensuring efficient use of talent and resources in line with organizational goals."
+ROLE_chief_information_officer,Chief Information Officer,Develop IT policies and,"Agreements (SLAs), policies and standards"
+ROLE_chief_information_officer,Chief Information Officer,standards,Establish objectives and Key Performance Indicators (KPI) for the IT function
+ROLE_chief_information_officer,Chief Information Officer,standards,Establish plans for the offshoring and outsourcing of IT service delivery
+ROLE_chief_information_officer,Chief Information Officer,standards,Set direction for the development and maintenance of Service Level
+ROLE_chief_information_officer,Chief Information Officer,standards,Establish organization-wide IT policies and governance framework
+ROLE_chief_information_officer,Chief Information Officer,Facilitate continuous,Endorse opportunities for automation and/or streamlining of IT processes
+ROLE_chief_information_officer,Chief Information Officer,improvement through,Foster an environment conducive to innovation and technological change
+ROLE_chief_information_officer,Chief Information Officer,improvement through,Develop high-level strategy and guidelines for roll out of IT process changes and/or
+ROLE_chief_information_officer,Chief Information Officer,technology,Foster IT awareness and savviness within the organization
+ROLE_chief_information_officer,Chief Information Officer,Manage IT development,Review results from risk assessments for mitigation
+ROLE_chief_information_officer,Chief Information Officer,and operation risk,Establish organization wide risk assessment and management frameworks
+ROLE_chief_information_officer,Chief Information Officer,and operation risk,"risk management strategies, disaster recovery and business continuity efforts"
+ROLE_chief_information_officer,Chief Information Officer,and operation risk,Advise policy reviews in line with evolving internal and external environments
+ROLE_chief_information_officer,Chief Information Officer,Manage people and,Review the utilization of resources
+ROLE_chief_information_officer,Chief Information Officer,organization,Implement succession planning initiatives for key management positions
+ROLE_chief_information_officer,Chief Information Officer,organization,"Review operational strategies, policies and targets across teams and projects"
+ROLE_chief_information_officer,Chief Information Officer,organization,Oversee the development of learning roadmaps for teams and functions
+ROLE_chief_information_officer,Chief Information Officer,organization,Establish performance indicators to benchmark effectiveness of learning and development programs against best practices
+ROLE_chief_information_officer,Chief Information Officer,organization,Develop strategies for resource planning and utilization
+ROLE_chief_information_officer,Chief Information Officer,organization,Advise stakeholders toward reaching compromises and agreeing on expectations
+ROLE_chief_information_officer,Chief Information Officer,Manage stakeholders,the dissemination of IT information throughout the organization
+ROLE_chief_information_officer,Chief Information Officer,Manage stakeholders,Inspire internal and external stakeholders to pursue the organization’s technology vision
+ROLE_chief_information_officer,Chief Information Officer,Manage stakeholders,Manage internal and external stakeholders’ expectations
+ROLE_chief_information_officer,Chief Information Officer,Manage stakeholders,Drive the organization’s technology alignment with business needs
+ROLE_chief_information_officer,Chief Information Officer,Manage stakeholders,Build strategic relationships and alliances with stakeholders to achieve common goals
+ROLE_chief_information_officer,Chief Information Officer,Establish information,Establish the whole-of-enterprise IT vision and strategy
+ROLE_chief_information_officer,Chief Information Officer,strategy,Define the IT roadmap
+ROLE_chief_information_officer,Chief Information Officer,strategy,Secure investments for IT initiatives to enable business operations
+ROLE_chief_information_officer,Chief Information Officer,strategy,Establish systems that facilitate data analytics throughout the organization
+ROLE_chief_information_officer,Chief Information Officer,strategy,"Communicate the organization’s information strategy to partners, management, investors and employees"
+ROLE_chief_information_officer,Chief Information Officer,strategy,Advise senior leaders on technology trends to influence the formulation of business strategy
+ROLE_machine_learning_engineer,Machine Learning Engineer,Deploy ML models in,Research and implement machine learning algorithms and tools for ML model
+ROLE_machine_learning_engineer,Machine Learning Engineer,solutions,"Prepare documentation to outline data sources, models and algorithms used and developed"
+ROLE_machine_learning_engineer,Machine Learning Engineer,solutions,Perform statistical analysis and fine tuning of the models using test results
+ROLE_machine_learning_engineer,Machine Learning Engineer,solutions,Test the operation and performance of the deployed models
+ROLE_machine_learning_engineer,Machine Learning Engineer,solutions,Engage in code reviews to improve ML models
+ROLE_machine_learning_engineer,Machine Learning Engineer,solutions,Identify bugs during deployment and create bug fixes to address issues
+ROLE_machine_learning_engineer,Machine Learning Engineer,Build and assess ML models,Scale ML models for production
+ROLE_machine_learning_engineer,Machine Learning Engineer,Build and assess ML models,Support continuous improvement of ML solutions
+ROLE_machine_learning_engineer,Machine Learning Engineer,Build and assess ML models,Develop ML development pipeline and infrastructure
+ROLE_machine_learning_engineer,Machine Learning Engineer,Build and assess ML models,Develop codes to package the ML models for scaling
+ROLE_machine_learning_engineer,Machine Learning Engineer,Conduct research on ML,Select appropriate datasets and data representation methods for analysis
+ROLE_machine_learning_engineer,Machine Learning Engineer,models and algorithms,Identify appropriate algorithms based on user requirements
+ROLE_machine_learning_engineer,Machine Learning Engineer,models and algorithms,Research and implement ML algorithms and tools for ML model development
+ROLE_machine_learning_engineer,Machine Learning Engineer,models and algorithms,Evaluate ML models for production
+ROLE_data_scientist,Data Scientist,Present data driven business,"Contribute to the creation of leading-edge resources, including playbooks, guides, blog"
+ROLE_data_scientist,Data Scientist,value of data science models,"Develop compelling, logically structured presentations including storytelling of research and/or analytics findings to secure stakeholder commitment"
+ROLE_data_scientist,Data Scientist,value of data science models,Create reports and deliverables based on insights derived from the model results
+ROLE_data_scientist,Data Scientist,Build and assess models,Document modelling techniques used and assumptions made against test outcomes
+ROLE_data_scientist,Data Scientist,Build and assess models,Conduct testing on final model in real-time business conditions prior to deployment
+ROLE_data_scientist,Data Scientist,Build and assess models,Enable end user capability to use data science products effectively
+ROLE_data_scientist,Data Scientist,Build and assess models,Initiate autonomous monitoring to scale human oversight
+ROLE_data_scientist,Data Scientist,Build and assess models,Scale and deploy models in real-time business conditions for end user consumption
+ROLE_data_scientist,Data Scientist,Manage data preparation and,Interpret and evaluate model performance for scaling and deployment
+ROLE_data_scientist,Data Scientist,modelling,Select the best model based on pre-defined evaluation criteria
+ROLE_data_scientist,Data Scientist,modelling,Perform model comparison to draw inferences on variable importance
+ROLE_data_scientist,Data Scientist,modelling,Develop multiple models and algorithms suitable for the use case
+ROLE_data_scientist,Data Scientist,modelling,Analyze the ways in which datasets may be biased and address this in safety measures and deployment strategies
+ROLE_data_scientist,Data Scientist,modelling,Conduct extraction and integration of data including features from different data sources
+ROLE_data_scientist,Data Scientist,modelling,Account for data ethics and policies in model selection and evaluation process
+ROLE_data_scientist,Data Scientist,modelling,Define objectives and hypothesis for research on data models
+ROLE_senior_data_scientist,Senior Data Scientist,Present data driven business,"Lead in the development of advanced resources such as playbooks, guides, blog posts,"
+ROLE_senior_data_scientist,Senior Data Scientist,value of data science models,"Craft and present detailed, story-driven analysis of research and analytics to key stakeholders, ensuring buy-in and support."
+ROLE_senior_data_scientist,Senior Data Scientist,value of data science models,"Oversee the creation of comprehensive reports and deliverables, translating complex model insights into actionable business strategies."
+ROLE_senior_data_scientist,Senior Data Scientist,Build and assess models,"Oversee the documentation of sophisticated modeling techniques and assumptions, comparing them against test outcomes for optimization."
+ROLE_senior_data_scientist,Senior Data Scientist,Build and assess models,"Lead the testing of models under real-time business conditions, ensuring readiness for deployment."
+ROLE_senior_data_scientist,Senior Data Scientist,Build and assess models,Empower users with the skills and tools needed to effectively utilize data science products.
+ROLE_senior_data_scientist,Senior Data Scientist,Build and assess models,Implement advanced autonomous monitoring systems to enhance scalability and reduce the need for continuous human supervision.
+ROLE_senior_data_scientist,Senior Data Scientist,Build and assess models,"Champion the scaling and deployment of models in real-time business environments, ensuring seamless integration for end users."
+ROLE_senior_data_scientist,Senior Data Scientist,Manage data preparation and,"Evaluate and interpret model performance, making strategic decisions scaling"
+ROLE_senior_data_scientist,Senior Data Scientist,modelling,"Select optimal models based on rigorous evaluation criteria, guiding the team in making informed decisions."
+ROLE_senior_data_scientist,Senior Data Scientist,modelling,Conduct comprehensive model comparisons to understand variable significance and influence on outcomes.
+ROLE_senior_data_scientist,Senior Data Scientist,modelling,"Develop a variety of models and algorithms, tailoring them to specific use cases."
+ROLE_senior_data_scientist,Senior Data Scientist,modelling,Analyze potential dataset biases and implement strategies to mitigate these in safety protocols and deployment plans.
+ROLE_senior_data_scientist,Senior Data Scientist,modelling,"Supervise the extraction and integration of data from diverse sources, ensuring robust feature representation."
+ROLE_senior_data_scientist,Senior Data Scientist,modelling,Enforce data ethics and compliance with policies throughout the model selection and evaluation process.
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,"Develop and execute strategies for data acquisition, processing, and utilization."
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,Lead the adoption of advanced data management technologies.
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,Ensure that research and development in data science align with the organization’s goals and strategy.
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,Promote understanding and value of data science within the organization.
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,"Enforce compliance with data privacy, ethics, and governance policies."
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,Create policies for ongoing data model optimization to reflect evolving customer behaviors.
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,"Spearhead the organization’s data science research and development, focusing on current and future needs."
+ROLE_chief_data_scientist,Chief Data Scientist,Implement data science strategy,the direction of data science research to meet organizational objectives.
+ROLE_chief_data_scientist,Chief Data Scientist,Formulate objectives and,"Conduct feasibility studies for data science projects, assessing business needs and"
+ROLE_chief_data_scientist,Chief Data Scientist,requirements from a business,Validate data science solutions based on cost-benefit analysis and market feasibility.
+ROLE_chief_data_scientist,Chief Data Scientist,perspective,Analyze market trends and environmental factors to support data science project feasibility.
+ROLE_chief_data_scientist,Chief Data Scientist,perspective,Forge partnerships to foster data science adoption across industries.
+ROLE_chief_data_scientist,Chief Data Scientist,perspective,Relay feasibility study insights to stakeholders for informed decision-making.
+ROLE_chief_data_scientist,Chief Data Scientist,Manage intellectual,Collaborate with vendors for IP-related matters in data science.
+ROLE_chief_data_scientist,Chief Data Scientist,"property (IP) strategies,",Identify and exploit IP commercialization opportunities in data science.
+ROLE_chief_data_scientist,Chief Data Scientist,"property (IP) strategies,",Adhere to IP laws and regulations in data science initiatives.
+ROLE_chief_data_scientist,Chief Data Scientist,Present data driven business,Communicate the business impact of data science solutions.
+ROLE_chief_data_scientist,Chief Data Scientist,value of data science models,Share data science insights and model results with stakeholders.
+ROLE_chief_data_scientist,Chief Data Scientist,value of data science models,Develop and distribute resources like guides and videos on data science.
+ROLE_chief_data_scientist,Chief Data Scientist,Manage people and,Optimize resource allocation in data science teams.
+ROLE_chief_data_scientist,Chief Data Scientist,organization,Plan for leadership succession in key data science roles.
+ROLE_chief_data_scientist,Chief Data Scientist,organization,Set operational goals and review policies in data science teams.
+ROLE_chief_data_scientist,Chief Data Scientist,organization,Direct learning and development plans for data science personnel.
+ROLE_chief_data_scientist,Chief Data Scientist,organization,Establish benchmarks for data science training effectiveness.
+ROLE_chief_analytics_officer,Chief Analytics Officer,Establish data analytics,Formulate approaches to maximize the value of data analytics capabilities and
+ROLE_chief_analytics_officer,Chief Analytics Officer,strategy,"Align data analytics strategy, priorities and plans of the data function to the organization’s vision and mission"
+ROLE_chief_analytics_officer,Chief Analytics Officer,strategy,Develop strategies to ensure seamless integration of technologies with workflows and processes across the organization
+ROLE_chief_analytics_officer,Chief Analytics Officer,strategy,Promote the adoption of industry leading practices and new data management technologies across the organization
+ROLE_chief_analytics_officer,Chief Analytics Officer,strategy,"Drive the organization’s culture of compliance to data privacy policies, relevant ethics and governance frameworks"
+ROLE_chief_analytics_officer,Chief Analytics Officer,strategy,Review ethics and governance framework and measures to ensure continued relevance and effectiveness
+ROLE_chief_analytics_officer,Chief Analytics Officer,Optimize business value,Lead the identification of high business value business opportunities through
+ROLE_chief_analytics_officer,Chief Analytics Officer,from data,Design data-driven initiatives to leverage the value of data assets in the organization
+ROLE_chief_analytics_officer,Chief Analytics Officer,from data,Advise the team on new and innovative tools and techniques to derive greater value from data
+ROLE_chief_analytics_officer,Chief Analytics Officer,from data,Determine and showcase the potential value and impact of analytics and intelligent systems on existing business processes
+ROLE_chief_analytics_officer,Chief Analytics Officer,Formulate objectives and,Advise the team on new and innovative tools and techniques to derive greater value
+ROLE_chief_analytics_officer,Chief Analytics Officer,requirements from a business,"Establish performance measures to evaluate data initiatives, programs, and value"
+ROLE_chief_analytics_officer,Chief Analytics Officer,perspective,Oversee the implementation of analytics initiatives across the organization
+ROLE_chief_analytics_officer,Chief Analytics Officer,perspective,Formulate project prioritization and resourcing strategies for data analytics projects across the organization
+ROLE_chief_analytics_officer,Chief Analytics Officer,Manage intellectual,"Review emerging trends and intelligence, and analyze technology landscape reports"
+ROLE_chief_analytics_officer,Chief Analytics Officer,"property (IP) strategies,",Act as a subject matter expert and resource person for infringements against the
+ROLE_chief_analytics_officer,Chief Analytics Officer,processes and procedures,Oversee systems and processes to manage IP related to data solutions and/or models
+ROLE_chief_analytics_officer,Chief Analytics Officer,Build strategic relationships,Lead engagement initiatives with key leaders and senior stakeholders to obtain buy-in for data analytics initiatives
+ROLE_chief_analytics_officer,Chief Analytics Officer,Build strategic relationships,"Build strategic relationships and alliances with key business and industry stakeholders, and partners to achieve organizational objectives and maximize the value of investments"
+ROLE_chief_analytics_officer,Chief Analytics Officer,Build strategic relationships,Source for data analytics opportunities for the business and ensure data compliance with business policies and external legal requirements
+ROLE_chief_analytics_officer,Chief Analytics Officer,Build strategic relationships,Develop stakeholder management plans to create shared vision and objectives on the use of data in the organization
+ROLE_chief_analytics_officer,Chief Analytics Officer,Develop organization’s,"Drive talent management initiatives to attract, motivate and retain talent for data"
+ROLE_chief_analytics_officer,Chief Analytics Officer,data analytics capabilities,Develop strategies and plans to build capabilities within the data analytics function
+ROLE_chief_analytics_officer,Chief Analytics Officer,data analytics capabilities,Ensure data solutions and deployment are guided by organization’s corporate values
+ROLE_chief_analytics_officer,Chief Analytics Officer,data analytics capabilities,Lead succession planning and management for key leadership roles in the data analytics function
+ROLE_ai_engineer,AI Engineer,Manage AI/ML projects,"Plan the end-to-end deployment of AI/ML solutions from initial testing, and deployment, to optimization in terms of system performance and run time"
+ROLE_ai_engineer,AI Engineer,Manage AI/ML projects,Deliver scalable AI/ML solutions
+ROLE_ai_engineer,AI Engineer,Manage AI/ML projects,Communicate project objectives at critical junctions to obtain buy-in from all stakeholders
+ROLE_ai_engineer,AI Engineer,Manage AI/ML projects,Set project timelines and work quality guidelines
+ROLE_ai_engineer,AI Engineer,Manage AI/ML projects,Lead project estimations and code reviews
+ROLE_ai_engineer,AI Engineer,Manage AI/ML projects,Apply project management tools and processes to ensure the project is cost-effective
+ROLE_ai_engineer,AI Engineer,Deploy AI/ML models,Create test plans for post-deployment
+ROLE_ai_engineer,AI Engineer,Deploy AI/ML models,Lead the development and deployment of supervised and/or unsupervised techniques for problem solving
+ROLE_ai_engineer,AI Engineer,Deploy AI/ML models,Oversee the deployment of AI/ML solutions
+ROLE_ai_engineer,AI Engineer,Deploy AI/ML models,Communicate deployment issues and resolution plans to stakeholders
+ROLE_ai_engineer,AI Engineer,Develop AI/ ML models for,Drive optimization of AI solutions to increase performance
+ROLE_ai_engineer,AI Engineer,production,Review scaled AI/ML models to ensure desired performance can be achieved when deployed
+ROLE_ai_engineer,AI Engineer,production,Evaluate AI/ML model scaling and packaging codes for refinement
+ROLE_ai_engineer,AI Engineer,production,"Lead the extraction, transformation, loading and integration of unstructured data for modelling"
+ROLE_ai_engineer,AI Engineer,production,Assess performance of production-level AI/ML models for scalability
+ROLE_ai_engineer,AI Engineer,production,Manage AI/ML development pipeline and infrastructure
+ROLE_senior_ai_engineer,Senior AI Engineer,Manage AI/ML projects,"Spearhead the strategic planning and execution of AI/ML initiatives, ensuring end-to- end deployment from testing to optimization for system performance."
+ROLE_senior_ai_engineer,Senior AI Engineer,Manage AI/ML projects,Develop and implement scalable AI/ML strategies.
+ROLE_senior_ai_engineer,Senior AI Engineer,Manage AI/ML projects,Facilitate effective communication of project goals at critical stages to secure stakeholder engagement and alignment.
+ROLE_senior_ai_engineer,Senior AI Engineer,Manage AI/ML projects,Define project milestones and establish standards for work quality and performance.
+ROLE_senior_ai_engineer,Senior AI Engineer,Manage AI/ML projects,Lead project estimations and oversee comprehensive code reviews.
+ROLE_senior_ai_engineer,Senior AI Engineer,Manage AI/ML projects,Implement advanced project management methodologies to enhance cost-efficiency and resource allocation.
+ROLE_senior_ai_engineer,Senior AI Engineer,Deploy AI/ML models,Architect and direct comprehensive test strategies for post-deployment evaluation.
+ROLE_senior_ai_engineer,Senior AI Engineer,Deploy AI/ML models,the development and deployment of sophisticated supervised and unsupervised AI/ML techniques for complex problem-solving.
+ROLE_senior_ai_engineer,Senior AI Engineer,Deploy AI/ML models,Oversee and ensure the successful deployment of AI/ML solutions.
+ROLE_senior_ai_engineer,Senior AI Engineer,Deploy AI/ML models,"Manage communication regarding deployment challenges and resolutions to stakeholders, ensuring transparency and collaboration."
+ROLE_senior_ai_engineer,Senior AI Engineer,Develop AI/ ML models for,"Drive the optimization of AI solutions, enhancing performance and efficiency."
+ROLE_senior_ai_engineer,Senior AI Engineer,production,Conduct high-level reviews of scaled AI/ML models to guarantee optimal performance upon deployment.
+ROLE_senior_ai_engineer,Senior AI Engineer,production,Oversee the evaluation and refinement of AI/ML model scaling and packaging processes.
+ROLE_senior_ai_engineer,Senior AI Engineer,production,"Lead initiatives in data handling, including extraction, transformation, loading, and integration of unstructured data for model development."
+ROLE_senior_ai_engineer,Senior AI Engineer,production,"Evaluate the performance of AI/ML models in production, focusing on scalability and effectiveness."
+ROLE_senior_ai_engineer,Senior AI Engineer,production,"Administer the AI/ML development pipeline and infrastructure, ensuring seamless integration and deployment of new technologies."
+ROLE_chief_ai_engineer,Chief AI Engineer,Implement artificial,Devise and implement AI strategies for model selection and application.
+ROLE_chief_ai_engineer,Chief AI Engineer,intelligence (AI) strategy,Lead the integration of cutting-edge AI technologies.
+ROLE_chief_ai_engineer,Chief AI Engineer,intelligence (AI) strategy,Review AI project outcomes for alignment with organizational vision and strategy.
+ROLE_chief_ai_engineer,Chief AI Engineer,intelligence (AI) strategy,Drive organizational understanding and adoption of AI.
+ROLE_chief_ai_engineer,Chief AI Engineer,intelligence (AI) strategy,"Ensure adherence to AI ethics, privacy, and governance standards."
+ROLE_chief_ai_engineer,Chief AI Engineer,intelligence (AI) strategy,Set up processes for continuous AI model refinement based on customer behavior changes.
+ROLE_chief_ai_engineer,Chief AI Engineer,intelligence (AI) strategy,Direct the organization’s AI engineering research and development focus.
+ROLE_chief_ai_engineer,Chief AI Engineer,intelligence (AI) strategy,Steer AI research towards meeting immediate and long-term organizational needs.
+ROLE_chief_ai_engineer,Chief AI Engineer,Formulate objectives and,Plan feasibility analysis for AI engineering projects according to business requirements.
+ROLE_chief_ai_engineer,Chief AI Engineer,requirements from a business,Approve AI engineering solutions after thorough cost-benefit and feasibility assessments.
+ROLE_chief_ai_engineer,Chief AI Engineer,perspective,Gather insights from market research to inform AI project feasibility.
+ROLE_chief_ai_engineer,Chief AI Engineer,perspective,Build cross-industry partnerships to enhance AI engineering initiatives.
+ROLE_chief_ai_engineer,Chief AI Engineer,perspective,Communicate AI project feasibility and strategy insights to business stakeholders.
+ROLE_chief_ai_engineer,Chief AI Engineer,Manage intellectual,Coordinate with external parties on AI-related IP matters.
+ROLE_chief_ai_engineer,Chief AI Engineer,"property (IP) strategies,",Explore commercial opportunities for AI models and solutions.
+ROLE_chief_ai_engineer,Chief AI Engineer,"property (IP) strategies,",Comply with AI-focused IP laws and guidelines.
+ROLE_chief_ai_engineer,Chief AI Engineer,Present data driven,Highlight the business benefits of AI engineering solutions.
+ROLE_chief_ai_engineer,Chief AI Engineer,business value of artificial,Present AI engineering insights and outcomes to stakeholders.
+ROLE_chief_ai_engineer,Chief AI Engineer,business value of artificial,Produce educational and promotional AI engineering content.
+ROLE_chief_ai_engineer,Chief AI Engineer,Manage people and,Review and optimize AI engineering team resource use.
+ROLE_chief_ai_engineer,Chief AI Engineer,organization,Implement succession planning for AI engineering leadership roles.
+ROLE_chief_ai_engineer,Chief AI Engineer,organization,Evaluate and adjust operational strategies within AI engineering teams.
+ROLE_chief_ai_engineer,Chief AI Engineer,organization,Develop AI engineering training and development roadmaps.
+ROLE_chief_ai_engineer,Chief AI Engineer,organization,Set performance metrics for AI engineering training programs.
+ROLE_chief_ai_engineer,Chief AI Engineer,organization,Plan resource allocation and management for AI engineering teams.
+ROLE_chief_technology_officer,Chief Technology Officer,Manage portfolio of,Govern the integration of all solutions to ensure smooth and efficient flow of
+ROLE_chief_technology_officer,Chief Technology Officer,technology solutions,"Set objectives for IT investments, projects, services and activities to meet current and future business needs"
+ROLE_chief_technology_officer,Chief Technology Officer,Establish technology,Develop enterprise-wide digital strategy
+ROLE_chief_technology_officer,Chief Technology Officer,strategy,"Provide leadership in identifying, assessing and managing technology needs within an organization"
+ROLE_chief_technology_officer,Chief Technology Officer,strategy,Advise senior leadership on business opportunities arising from technology developments
+ROLE_chief_technology_officer,Chief Technology Officer,strategy,Develop a technology roadmap to align to the organization’s overall strategy and growth plans
+ROLE_chief_technology_officer,Chief Technology Officer,strategy,Influence strategic decisions on future business initiatives related to technology
+ROLE_chief_technology_officer,Chief Technology Officer,Develop technology,Provide leadership in the design and development of major technical initiatives
+ROLE_chief_technology_officer,Chief Technology Officer,solutions,the final decisions on the feasibility of use of a technology solution for business implementation
+ROLE_chief_technology_officer,Chief Technology Officer,Enable innovation,Act as a Technology Evangelist to explore and adopt appropriate technology
+ROLE_chief_technology_officer,Chief Technology Officer,to improve organization’s,Foster an environment conducive to innovation and technological change
+ROLE_chief_technology_officer,Chief Technology Officer,to improve organization’s,"Evaluate new approaches to redesign IT systems or optimize performance, quality and"
+ROLE_chief_technology_officer,Chief Technology Officer,goal,Set the direction for research as well as a framework for measuring innovation research outcomes
+ROLE_chief_technology_officer,Chief Technology Officer,Manage people and,Review the utilization of resources
+ROLE_chief_technology_officer,Chief Technology Officer,organization,Implement succession planning initiatives for key management positions
+ROLE_chief_technology_officer,Chief Technology Officer,organization,"Review operational strategies, policies and targets across teams and projects"
+ROLE_chief_technology_officer,Chief Technology Officer,organization,Oversee the development of learning roadmaps for teams and functions
+ROLE_chief_technology_officer,Chief Technology Officer,organization,Establish performance indicators to benchmark effectiveness of learning and development programs against best practices
+ROLE_chief_technology_officer,Chief Technology Officer,organization,Develop strategies for resource planning and utilization
+ROLE_chief_technology_officer,Chief Technology Officer,organization,Advise stakeholders toward reaching compromises and agreeing on expectations
+ROLE_chief_technology_officer,Chief Technology Officer,Manage stakeholders,Drive technology alignment with the organization’s business needs
+ROLE_chief_technology_officer,Chief Technology Officer,Manage stakeholders,Build strategic relationships and alliances with internal and external stakeholders
+ROLE_chief_technology_officer,Chief Technology Officer,Manage stakeholders,Inspire stakeholders to pursue the organization’s technology vision
+ROLE_chief_technology_officer,Chief Technology Officer,Manage stakeholders,Manage critical internal and external stakeholders’ changes in needs and priorities
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Manage data collection and,Evaluate potential biases in datasets and contribute to developing safety measures to
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,preparation,Assist in verifying the quality and appropriateness of data used in AI research projects
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,preparation,Support the assessment of data extraction methods to ensure they align with specific research needs
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,preparation,Participate in the exploration of new data sources and methodologies to augment the effectiveness of research initiatives
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Manage intellectual,Conduct basic evaluations to determine the potential patentability of newly developed
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,property (IP) processes and,"Support the process of drafting and filing IP applications for AI innovations, ensuring"
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,procedures,Contribute to IP due diligence activities and participate in analyzing the AI IP landscape to identify opportunities for new patents
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Build data and AI models,Assist in designing and executing experiments for testing AI models under the guidance of senior researchers
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Build data and AI models,Contribute to the analysis of results from various AI research projects to help identify potential new areas of research
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Build data and AI models,"Support the development of new AI models, learning from team guidance on appropriate methods and techniques"
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Build data and AI models,Participate in the analysis and preliminary testing of AI models to ensure their accuracy and effectiveness
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Build data and AI models,"Assist in the initial stages of developing AI solution prototypes, focusing on scalability and efficiency"
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Build data and AI models,"Aid in improving the understandability of AI algorithms by working on aspects of explainability, repeatability, and traceability"
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,Conduct data and AI,"Assist in reviewing AI-related literature to stay informed current trends, methods,"
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,research and development,Engage with academic communities and institutions under supervision to foster collaborative relationships.
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,research and development,Support the planning and designing of AI research and development projects.
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,research and development,Help in synthesizing research findings to uncover potential use cases and suggest new research directions.
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,research and development,"Participate in evaluating existing AI research methodologies and processes, identifying possible areas for refinement."
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,research and development,Contribute to managing timelines and documentation for ongoing AI research projects.
+ROLE_applied_data_ai_researcher,Applied Data/AI Researcher,research and development,Assist in preparing AI research and development reports for presentation to senior management and stakeholders.
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Manage data collection and,Lead the analysis of dataset biases and implement advanced strategies to address
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,preparation,"Oversee the evaluation and validation of data quality, ensuring its optimal use in AI research and development"
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,preparation,"Direct the assessment and selection of suitable data extraction methods, tailoring them to complex research requirements"
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,preparation,Innovate in identifying and leveraging novel data sources and techniques to significantly improve research outcomes
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Manage intellectual,"Lead detailed analyses on the patentability of advanced AI solutions, making"
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,property (IP) processes and,"Oversee the creation and submission of IP applications, ensuring robust protection for"
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,procedures,Direct comprehensive IP due diligence and landscape analysis to strategically position the organization’s AI innovations in the market
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Build data and AI models,Lead the design and implementation of complex experiments to validate the efficacy of AI models
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Build data and AI models,Analyze insights from multiple AI research initiatives to uncover innovative research topics
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Build data and AI models,"Mentor junior team members in developing cutting-edge AI models, advising on advanced learning and modeling methods"
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Build data and AI models,"Oversee detailed analysis, simulations, and rigorous testing of AI models to ensure their robustness and reliability"
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Build data and AI models,"Direct the development of AI solution prototypes, preparing them for large-scale implementation"
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Build data and AI models,Enhance the clarity and accountability of AI algorithms by focusing on advanced concepts of explainability and traceability
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,Conduct data and AI,Conduct in-depth reviews of AI literature to identify and leverage emerging trends and
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,research and development,Initiate and maintain collaborative connections with academics and research institutions.
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,research and development,Lead the planning and design of complex AI research and development projects.
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,research and development,Analyze and synthesize research findings to identify innovative use cases and future R&D activities.
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,research and development,Critically assess and improve AI research methodologies and processes.
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,research and development,Oversee project plans and schedules for multiple AI research initiatives.
+ROLE_senior_applied_data_ai_researcher,Senior Applied Data/AI Researcher,research and development,Present detailed AI research and development outcomes to senior executives and at public forums.
+ROLE_research_manager,Research Manager,Manage data collection and,Manage the team’s efforts in analyzing and mitigating dataset biases to uphold
+ROLE_research_manager,Research Manager,preparation,Ensure the team consistently achieves high standards in data quality and relevance for AI research applications
+ROLE_research_manager,Research Manager,preparation,"Supervise the evaluation of data extraction methods, ensuring efficiency and alignment with research objectives"
+ROLE_research_manager,Research Manager,preparation,the team in exploring and integrating new data sources and methods to enhance research productivity and insights
+ROLE_research_manager,Research Manager,Manage intellectual,"Manage the team’s efforts in assessing the patentability of AI solutions, ensuring"
+ROLE_research_manager,Research Manager,property (IP) processes and,"Coordinate the development and execution of IP applications, and oversee the"
+ROLE_research_manager,Research Manager,procedures,"Supervise the IP due diligence process and landscape analysis, guiding the team in identifying valuable new IP opportunities"
+ROLE_research_manager,Research Manager,Build data and AI models,"Coordinate the team’s efforts in designing and conducting AI model testing experiments, ensuring alignment with project goals"
+ROLE_research_manager,Research Manager,Build data and AI models,Facilitate the synthesis of insights across projects to identify promising new research directions
+ROLE_research_manager,Research Manager,Build data and AI models,"Provide strategic guidance to researchers on the creation of innovative AI models, emphasizing state-of-the-art methods"
+ROLE_research_manager,Research Manager,Build data and AI models,"Manage the comprehensive analysis and testing of AI models, ensuring adherence to best practices and standards"
+ROLE_research_manager,Research Manager,Build data and AI models,"Lead the team in developing prototypes for AI solutions, focusing on scalability and real-world applicability"
+ROLE_research_manager,Research Manager,Build data and AI models,"Champion the enhancement of algorithm transparency in AI models, prioritizing explainability, repeatability, and traceability"
+ROLE_research_manager,Research Manager,Conduct data and AI,Oversee the review process of AI literature to the team’s focus on relevant trends
+ROLE_research_manager,Research Manager,research and development,"Manage partnerships with academic institutions and research bodies, enhancing collaborative research efforts."
+ROLE_research_manager,Research Manager,research and development,Coordinate and oversee the design and execution of AI research and development projects.
+ROLE_research_manager,Research Manager,research and development,Synthesize insights from various projects to drive new research initiatives and practical applications.
+ROLE_research_manager,Research Manager,research and development,Evaluate and refine AI research methodologies and processes within the team.
+ROLE_research_manager,Research Manager,research and development,Ensure efficient management of project timelines and deliverables for all AI research activities.
+ROLE_research_manager,Research Manager,research and development,Supervise the documentation and presentation of AI research outcomes to key stakeholders.
+ROLE_director_of_research,Director of Research,Manage data collection and,Strategize and oversee the organization-wide approach to identifying and addressing
+ROLE_director_of_research,Director of Research,preparation,"Lead the quality assurance of data across all research projects, setting standards for data suitability in AI research"
+ROLE_director_of_research,Director of Research,preparation,Champion the adoption of innovative data extraction methods that align with the organization’s strategic research goals
+ROLE_director_of_research,Director of Research,preparation,"Spearhead initiatives to explore and capitalize on emerging data sources and techniques, driving forward research advancements"
+ROLE_director_of_research,Director of Research,Manage intellectual,Strategize and direct organization-wide initiatives to analyze and secure patents for AI
+ROLE_director_of_research,Director of Research,property (IP) processes and,"Lead the planning and implementation of comprehensive IP strategies, encompassing"
+ROLE_director_of_research,Director of Research,procedures,Champion the execution of extensive IP due diligence and landscape analysis to identify and capitalize on strategic IP opportunities
+ROLE_director_of_research,Director of Research,Build data and AI models,Strategize and oversee the design of experiments for AI model testing across various research teams
+ROLE_director_of_research,Director of Research,Build data and AI models,Lead the integration of insights from diverse AI research efforts to define new and impactful research agendas
+ROLE_director_of_research,Director of Research,Build data and AI models,"Set the direction for the development of sophisticated AI models, ensuring the adoption of cutting-edge learning and modeling techniques"
+ROLE_director_of_research,Director of Research,Build data and AI models,"the comprehensive analysis and validation of AI models, ensuring they meet the highest standards of performance and accuracy"
+ROLE_director_of_research,Director of Research,Build data and AI models,"Oversee the advanced development of AI solution prototypes, preparing them for efficient and effective large-scale deployment"
+ROLE_director_of_research,Director of Research,Build data and AI models,"Ensure the transparency and accountability of AI algorithms across all projects, emphasizing advanced principles of explainability and traceability"
+ROLE_director_of_research,Director of Research,Conduct data and AI,Strategically the review of AI literature to inform the organization’s research
+ROLE_director_of_research,Director of Research,research and development,Lead initiatives to establish and strengthen relationships with leading academics and research institutions.
+ROLE_director_of_research,Director of Research,research and development,Direct the overall planning and execution of major AI research and development projects.
+ROLE_director_of_research,Director of Research,research and development,Integrate research findings across projects to identify new opportunities for innovative R&D activities.
+ROLE_director_of_research,Director of Research,research and development,Oversee the evaluation and enhancement of AI research methodologies and processes at an organizational level.
+ROLE_director_of_research,Director of Research,research and development,"Manage the overall project portfolio, ensuring timely completion of AI research initiatives."
+ROLE_director_of_research,Director of Research,research and development,Represent the organization in communicating AI research and development achievements to external stakeholders and at industry events.
+ROLE_chief_scientific_officer,Chief Scientific Officer,Manage data collection and,"Set the vision and policies for managing dataset biases, ensuring ethical and effective"
+ROLE_chief_scientific_officer,Chief Scientific Officer,preparation,"Establish organizational standards for data quality and suitability, aligning them with overarching scientific and business goals"
+ROLE_chief_scientific_officer,Chief Scientific Officer,preparation,"Define the strategic direction for data extraction methodologies, ensuring they support high-level research and development aims"
+ROLE_chief_scientific_officer,Chief Scientific Officer,preparation,Lead the charge in identifying and integrating cutting-edge data sources and methods to keep the organization at the forefront of AI research
+ROLE_chief_scientific_officer,Chief Scientific Officer,Manage intellectual,Establish high-level policies and guidelines for analyzing the patentability of AI
+ROLE_chief_scientific_officer,Chief Scientific Officer,property (IP) processes and,"Set the direction for the organization’s IP creation, application, and management,"
+ROLE_chief_scientific_officer,Chief Scientific Officer,procedures,"Oversee the organization’s IP due diligence and landscape analysis, shaping the strategic approach to securing and leveraging IP in AI"
+ROLE_chief_scientific_officer,Chief Scientific Officer,Build data and AI models,"Define the organizational vision for experimenting and testing AI models, ensuring alignment with the company’s strategic goals"
+ROLE_chief_scientific_officer,Chief Scientific Officer,Build data and AI models,"Lead the organization-wide initiative to draw actionable insights from AI research, paving the way for groundbreaking new research areas"
+ROLE_chief_scientific_officer,Chief Scientific Officer,Build data and AI models,"Establish high-level guidelines for the development of innovative AI models, focusing on best-in-class methodologies and technologies"
+ROLE_chief_scientific_officer,Chief Scientific Officer,Build data and AI models,"Oversee the strategic analysis and testing processes of AI models, ensuring they are industry-leading in terms of performance and reliability"
+ROLE_chief_scientific_officer,Chief Scientific Officer,Build data and AI models,"Direct the prototype development of AI solutions for large-scale deployment, emphasizing scalability, efficiency, and market readiness"
+ROLE_chief_scientific_officer,Chief Scientific Officer,Build data and AI models,"Champion the advancement of algorithm transparency in AI, setting the standard for explainability, repeatability, and traceability across the industry"
+ROLE_chief_scientific_officer,Chief Scientific Officer,Conduct data and AI,"Define the strategic direction for reviewing AI literature, aligning it with the"
+ROLE_chief_scientific_officer,Chief Scientific Officer,research and development,Foster high-level collaborations with academia and research institutions to advance organizational research capabilities.
+ROLE_chief_scientific_officer,Chief Scientific Officer,research and development,Set the vision for the planning and development of groundbreaking AI research and development projects.
+ROLE_chief_scientific_officer,Chief Scientific Officer,research and development,Lead the synthesis of research across the organization to identify cutting-edge use cases and direct future R&D strategies.
+ROLE_chief_scientific_officer,Chief Scientific Officer,research and development,Establish and monitor best practices for AI research methodologies and process improvements.
+ROLE_chief_scientific_officer,Chief Scientific Officer,research and development,"Oversee the management of the entire AI research project lifecycle, ensuring alignment with business objectives."
+ROLE_chief_scientific_officer,Chief Scientific Officer,research and development,"Present key AI research and development achievements to senior executives, stakeholders, and at prestigious public forums, shaping the organization’s reputation in the field."

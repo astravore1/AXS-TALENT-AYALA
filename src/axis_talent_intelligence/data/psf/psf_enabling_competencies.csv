@@ -1,0 +1,17 @@
+competency_id,competency,description,range_of_application
+ESC_adaptability,Adaptability,Exercise flexibility in behaviors or approaches to respond to changes and evolving contexts,
+ESC_building_inclusivity,Building Inclusivity,"Collaborate with stakeholders from different backgrounds or with different abilities, including diversity dimensions such as race, ethnicity, religion, gender orientation, age, physical and learning ability, education, socio-economic status and political belief, to understand the interests of diverse groups and build an inclusive work environment",
+ESC_collaboration,Collaboration,Manage relationships and work collaboratively and effectively with others to achieve goals,
+ESC_communication,Communication,"Convey and exchange thoughts, ideas and information effectively through various mediums and approaches",
+ESC_creative_thinking,Creative Thinking,"Adopt diverse perspectives in combining ideas or information and making connections between different fields to create different ideas, improvements and solutions",
+ESC_customer_orientation,Customer Orientation,"Identify the needs of customers, both internal and external, to deliver an effective customer experience",
+ESC_decision_making,Decision Making,Choose a course of action from several alternatives developed through a structured process in order to achieve intended goals,
+ESC_developing_people,Developing People,Empower others to learn and develop their capabilities to enhance their performance and achieve personal or professional goals,
+ESC_digital_fluency,Digital Fluency,"Leverage digital technology tools, systems, and software across work processes and activities to solve problems, drive efficiency and facilitate information sharing",Including prompt engineering
+ESC_global_perspective,Global Perspective,"Operate in cross-cultural environments, demonstrating an awareness of the wider global context and markets to identify potential opportunities and risks",
+ESC_influence,Influence,"Influence behaviors, beliefs or attitudes in order to achieve desired outcomes and solutions",
+ESC_learning_agility,Learning Agility,Deploy different learning approaches which enable continuous learning across different contexts to drive self-development and the achievement of long-term career goals,
+ESC_problem_solving,Problem Solving,Generate effective and efficient solutions to solve problems and capitalize on new opportunities,
+ESC_self_management,Self Management,"Take ownership of managing one’s personal effectiveness, personal brand and holistic physical, mental, emotional and social well-being",
+ESC_sense_making,Sense Making,"Leverage sources of qualitative and quantitative information and data to recognize patterns, spot opportunities, infer insights and inform decisions",
+ESC_transdisciplinary_thinking,Transdisciplinary Thinking,"Apply concepts from multiple disciplines, and synthesize different areas of knowledge and insights to guide decisions, foster cooperation and drive continuous improvement",

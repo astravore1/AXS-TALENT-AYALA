@@ -1,0 +1,34 @@
+# --- Web framework / server ---
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+pydantic>=2.0
+
+# --- Database (async SQLite) ---
+sqlalchemy>=2.0.0
+aiosqlite
+# NOTE: do NOT add "asyncio" here. It is part of the Python standard library;
+# the PyPI "asyncio" package is an obsolete backport that can break modern Python.
+
+# --- Numerics / vector search ---
+numpy
+# sentence-transformers powers the semantic matchmaker. It is HEAVY (pulls in
+# PyTorch, ~1GB+). If you don't want that, delete the line below and the code
+# automatically falls back to the built-in deterministic embedder.
+sentence-transformers
+
+# --- Job "scraper" (parses mock HTML) ---
+beautifulsoup4
+
+# --- LLM provider (optional; app runs offline without a key) ---
+# AXIS routes ALL agent traffic through OpenRouter, which speaks the OpenAI wire
+# format -- so the openai SDK is the only client needed. Set OPENROUTER_API_KEY
+# and pick the upstream model with OPENROUTER_MODEL.
+# google-genai is intentionally NOT listed: nothing imports it any more.
+openai
+# CrewAI orchestrator; reaches OpenRouter via LiteLLM's "openrouter/" prefix
+crewai
+
+#Configs and .env file
+python-dotenv
+python-multipart
+pdfplumber

@@ -1,0 +1,14 @@
+<svg width="280" height="48" viewBox="0 0 280 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="6" width="36" height="36" rx="12" fill="url(#paint0_linear)"/>
+  <path d="M18 14L26.66 19V29L18 34L9.34 29V19L18 14Z" fill="white"/>
+  <text x="48" y="26" font-family="Inter, sans-serif" font-weight="800" font-size="15" fill="#0F172A">AXIS <tspan fill="#0A66C2">Ayala Talent Intelligence</tspan></text>
+  <rect x="48" y="31" width="128" height="15" rx="7.5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <circle cx="56" cy="38.5" r="3" fill="#2563EB"/>
+  <text x="64" y="42" font-family="Inter, sans-serif" font-weight="600" font-size="9" fill="#004182">AI Multi-Agent Ready</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="0" y1="6" x2="36" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A66C2"/>
+      <stop offset="1" stop-color="#004182"/>
+    </linearGradient>
+  </defs>
+</svg>
