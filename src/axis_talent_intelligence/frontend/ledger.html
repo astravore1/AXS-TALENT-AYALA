@@ -54,6 +54,15 @@
             .flow-seg, .chev { transition: none; }
         }
     </style>
+    <script>
+        if (window.self !== window.top) {
+            document.documentElement.classList.add('in-iframe');
+        }
+    </script>
+    <style>
+        html.in-iframe header { display: none !important; }
+        html.in-iframe main { padding-top: 1.5rem !important; }
+    </style>
 </head>
 <body class="min-h-screen antialiased">
 
@@ -388,31 +397,38 @@
                     </div>` : ''}
 
                     ${c.modules.length ? c.modules.map(m => `
-                    <div class="bg-white border border-slate-200 rounded-xl p-3.5">
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="min-w-0">
-                                <p class="text-xs font-bold text-slate-700">Week ${esc(m.week)} · ${esc(m.status)}</p>
-                                <p class="text-[11px] text-slate-500 truncate">${esc(m.topic || '')}</p>
+                    <details class="bg-white border border-slate-200 rounded-xl overflow-hidden group shadow-sm">
+                        <summary class="row-toggle p-3.5 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 transition-colors" tabindex="0">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <svg class="chev w-4 h-4 text-slate-400 shrink-0 group-open:rotate-90 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-slate-800">Week ${esc(m.week)} · ${esc(m.status)}</p>
+                                    <p class="text-[11px] text-slate-500 truncate">${esc(m.topic || '')}</p>
+                                </div>
                             </div>
-                            <span class="text-xs font-bold text-slate-800 tnum shrink-0">${php(m.module_value_php)}</span>
+                            <span class="text-xs font-black text-slate-900 tnum shrink-0">${php(m.module_value_php)}</span>
+                        </summary>
+                        <div class="px-4 pb-3.5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-2.5">
+                            <p class="text-[10px] font-semibold text-slate-500">
+                                ${php(m.module_value_php)} split across ${num(m.competency_count)} competenc${m.competency_count === 1 ? 'y' : 'ies'}
+                                = ${php(m.value_per_competency_php)} each
+                            </p>
+                            <ul class="divide-y divide-slate-100 border border-slate-200 rounded-xl bg-white px-3.5">
+                                ${m.competencies.map(k => `
+                                <li class="flex items-center justify-between gap-3 py-2">
+                                    <span class="text-[11px] font-medium text-slate-700 truncate">${esc(k.competency)}</span>
+                                    <span class="flex items-center gap-2 shrink-0">
+                                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${k.basis === 'asserted'
+                                            ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                            : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${k.basis}</span>
+                                        <span class="text-[11px] font-bold text-slate-800 tnum">${php(k.value_php)}</span>
+                                    </span>
+                                </li>`).join('')}
+                            </ul>
                         </div>
-                        <p class="text-[10px] text-slate-400 mt-1.5">
-                            ${php(m.module_value_php)} split across ${num(m.competency_count)} competenc${m.competency_count === 1 ? 'y' : 'ies'}
-                            = ${php(m.value_per_competency_php)} each
-                        </p>
-                        <ul class="mt-2.5 divide-y divide-slate-100 border-t border-slate-100">
-                            ${m.competencies.map(k => `
-                            <li class="flex items-center justify-between gap-3 py-1.5">
-                                <span class="text-[11px] text-slate-600 truncate">${esc(k.competency)}</span>
-                                <span class="flex items-center gap-2 shrink-0">
-                                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${k.basis === 'asserted'
-                                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                                        : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${k.basis}</span>
-                                    <span class="text-[11px] font-bold text-slate-700 tnum">${php(k.value_php)}</span>
-                                </span>
-                            </li>`).join('')}
-                        </ul>
-                    </div>`).join('') : `
+                    </details>`).join('') : `
                     <p class="text-[11px] text-slate-500">No completed modules. This candidate's amount comes from redeployment only.</p>`}
                 </div>
             </details>`;

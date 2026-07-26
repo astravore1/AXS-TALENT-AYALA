@@ -24,7 +24,7 @@ load_dotenv(dotenv_path=env_path)
 # upstream model (e.g. "openai/gpt-4o-mini", "google/gemini-2.5-flash") without
 # needing another key or SDK.
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "inclusionai/ling-3.0-flash:free")
 
 
 def check_keys():

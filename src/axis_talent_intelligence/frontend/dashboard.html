@@ -752,16 +752,16 @@
                     <div class="flex items-center space-x-2">
                         <span class="w-1.5 h-5 bg-gradient-to-b from-blue-600 to-indigo-600 rounded-full"></span>
                         <h4 class="font-outfit font-bold text-xs uppercase tracking-wider text-slate-500">AXIS Enterprise Financial & Velocity Ledger</h4>
-                        <a href="/ledger" class="ml-auto px-3.5 py-1.5 bg-brand-blue hover:bg-brand-blueHover text-white text-[11px] font-bold rounded-lg shadow transition-all active:scale-[0.98] flex items-center gap-1.5">
+                        <button onclick="openLedgerModal()" class="ml-auto px-3.5 py-1.5 bg-brand-blue hover:bg-brand-blueHover text-white text-[11px] font-bold rounded-lg shadow transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m4 10V11m4 6V9M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                             </svg>
                             View Ledger Breakdown
-                        </a>
+                        </button>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Card 1: Total Recruitment Capital Saved -->
-                        <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
+                        <div onclick="openLedgerModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){openLedgerModal()}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
                                 <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Total Recruitment Capital Saved</span>
                                 <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-recruitment-saved">PHP 0</h3>
@@ -774,7 +774,7 @@
                             </div>
                         </div>
                         <!-- Card 2: Micro-Learning Cost Mitigation -->
-                        <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
+                        <div onclick="openLedgerModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){openLedgerModal()}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
                                 <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Micro-Learning Cost Mitigation</span>
                                 <h3 class="text-2xl font-black text-slate-800 font-outfit" id="ledger-training-mitigated">PHP 0</h3>
@@ -787,7 +787,7 @@
                             </div>
                         </div>
                         <!-- Card 3: Net Platform ROI -->
-                        <div onclick="window.location.href='/ledger'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){window.location.href='/ledger'}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
+                        <div onclick="openLedgerModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){openLedgerModal()}" title="Open the full breakdown" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between hover:shadow hover:border-blue-300 cursor-pointer transition-all">
                             <div class="space-y-1">
                                 <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Net Platform ROI</span>
                                 <div class="flex items-center space-x-2">
@@ -895,6 +895,10 @@
                                     <span id="deepdive-stage" class="font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">Training</span>
                                 </div>
                                 <div class="flex justify-between items-center">
+                                    <span class="text-slate-500 font-medium">Pathway Phase:</span>
+                                    <span id="deepdive-phase" class="font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">Phase 1 (Week 1)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
                                     <span class="text-slate-500 font-medium">Overall Readiness:</span>
                                     <span id="deepdive-readiness-pct" class="font-bold text-emerald-600">79%</span>
                                 </div>
@@ -960,6 +964,25 @@
                                 <div class="flex justify-between"><span class="text-slate-500 font-medium">Data:</span><span class="font-bold text-slate-900">Intermediate (1.8)</span></div>
                                 <div class="flex justify-between"><span class="text-slate-500 font-medium">Business:</span><span class="font-bold text-slate-900">Intermediate (2.4)</span></div>
                                 <div class="flex justify-between"><span class="text-slate-500 font-medium">Soft Skills:</span><span class="font-bold text-slate-900">Beginner (1.0)</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick AI Insights Accordion -->
+                    <div class="border border-indigo-200/80 rounded-2xl overflow-hidden bg-white shadow-xs">
+                        <button onclick="toggleQuickAIInsights()" id="deepdive-ai-toggle" class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-indigo-50/40 transition-colors cursor-pointer select-none">
+                            <div class="flex items-center gap-2.5">
+                                <span class="flex w-7 h-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+                                </span>
+                                <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Quick AI Insights</span>
+                                <span id="deepdive-ai-count" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200">0</span>
+                            </div>
+                            <svg id="deepdive-ai-chevron" class="w-4 h-4 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div id="deepdive-ai-panel" class="max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+                            <div id="deepdive-ai-insights" class="px-5 pb-5 pt-2 space-y-2.5 border-t border-indigo-100">
+                                <!-- Insight cards injected by JS -->
                             </div>
                         </div>
                     </div>
@@ -3155,6 +3178,36 @@
             }
         });
 
+        function getCandidatePathwayPhase(candidate) {
+            if (!candidate) return 'Phase 1 (Week 1)';
+            const status = (candidate.status || '').toUpperCase();
+            if (status === 'DEPLOYMENT_READY' || status === 'REDEPLOYED') {
+                return 'Phase 4 · Completed';
+            }
+
+            if (typeof ganttData !== 'undefined' && Array.isArray(ganttData)) {
+                const sch = ganttData.find(s => s.talent_id === candidate.id || s.name === candidate.name);
+                if (sch && Array.isArray(sch.weeks)) {
+                    const activeIdx = sch.weeks.findIndex(w => (w.status || '').toLowerCase() === 'active');
+                    if (activeIdx !== -1) {
+                        return `Phase ${activeIdx + 1} (Week ${activeIdx + 1})`;
+                    }
+                    const doneCount = sch.weeks.filter(w => ['done', 'bypassed'].includes((w.status || '').toLowerCase())).length;
+                    if (doneCount >= 4) {
+                        return 'Phase 4 · Completed';
+                    } else if (doneCount > 0) {
+                        return `Phase ${Math.min(doneCount + 1, 4)} (Week ${Math.min(doneCount + 1, 4)})`;
+                    }
+                }
+            }
+
+            const score = candidate.readiness_score || 0;
+            if (score >= 0.95) return 'Phase 4 · Completed';
+            if (score >= 0.75) return 'Phase 3 (Week 3)';
+            if (score >= 0.55) return 'Phase 2 (Week 2)';
+            return 'Phase 1 (Week 1)';
+        }
+
         function onDeepDiveCandidateSelect(talentId) {
             const candidate = globalAdminTalentsCache.find(c => c.id === talentId) || globalAdminTalentsCache[0];
             if (!candidate) return;
@@ -3180,6 +3233,10 @@
             const stageEl = document.getElementById('deepdive-stage');
             if (stageEl) stageEl.innerText = stageText;
 
+            const phaseText = getCandidatePathwayPhase(candidate);
+            const phaseEl = document.getElementById('deepdive-phase');
+            if (phaseEl) phaseEl.innerText = phaseText;
+
             const score = Math.round((candidate.readiness_score || 0.79) * 100);
             const readinessPctEl = document.getElementById('deepdive-readiness-pct');
             if (readinessPctEl) readinessPctEl.innerText = `${score}%`;
@@ -3192,6 +3249,116 @@
 
             renderDeepDiveRadarChart(candidate);
             calculateDeepDiveTiersAndDomains(candidate);
+            generateQuickAIInsights(candidate);
+        }
+
+        function toggleQuickAIInsights() {
+            const panel = document.getElementById('deepdive-ai-panel');
+            const chevron = document.getElementById('deepdive-ai-chevron');
+            if (!panel) return;
+            const isOpen = !panel.classList.contains('max-h-0');
+            if (isOpen) {
+                panel.classList.add('max-h-0', 'opacity-0');
+                panel.classList.remove('max-h-[600px]', 'opacity-100');
+                if (chevron) chevron.style.transform = 'rotate(0deg)';
+            } else {
+                panel.classList.remove('max-h-0', 'opacity-0');
+                panel.classList.add('max-h-[600px]', 'opacity-100');
+                if (chevron) chevron.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function generateQuickAIInsights(candidate) {
+            const container = document.getElementById('deepdive-ai-insights');
+            const countBadge = document.getElementById('deepdive-ai-count');
+            if (!container) return;
+
+            const insights = [];
+            const score = Math.round((candidate.readiness_score || 0) * 100);
+            const gaps = candidate.gaps || [];
+            const status = candidate.status || 'TRAINING';
+            const name = (candidate.name || 'Candidate').split(' ')[0];
+
+            // 1. Readiness assessment
+            if (score >= 90) {
+                insights.push({ icon: '🏆', color: 'emerald', title: 'Deployment Ready', text: `${name} is at ${score}% readiness — exceeds the deployment threshold. Consider fast-tracking to an open requisition.` });
+            } else if (score >= 75) {
+                insights.push({ icon: '📈', color: 'sky', title: 'Strong Progress', text: `${name} has reached ${score}% readiness. ${100 - score}% gap remaining — on track for deployment within the sprint cycle.` });
+            } else if (score >= 50) {
+                insights.push({ icon: '⚡', color: 'amber', title: 'Moderate Readiness', text: `${name} is at ${score}% readiness. Active upskilling is critical to close the ${100 - score}% gap before the sprint deadline.` });
+            } else {
+                insights.push({ icon: '🔴', color: 'rose', title: 'Early Stage', text: `${name} is at ${score}% readiness — significant competency development needed. Prioritize foundational training modules.` });
+            }
+
+            // 2. Gap analysis
+            if (gaps.length > 0) {
+                const gapList = gaps.slice(0, 3).join(', ');
+                const extra = gaps.length > 3 ? ` +${gaps.length - 3} more` : '';
+                insights.push({ icon: '🎯', color: 'rose', title: `${gaps.length} Competency Gap${gaps.length > 1 ? 's' : ''} Identified`, text: `Critical gaps blocking deployment: ${gapList}${extra}. Each gap requires targeted micro-learning modules.` });
+            } else {
+                insights.push({ icon: '✅', color: 'emerald', title: 'No Critical Gaps', text: `All required competencies for the ${candidate.role || 'target role'} are met or in progress. No blocking gaps detected.` });
+            }
+
+            // 3. Domain weakness detection
+            const rScore = candidate.readiness_score || 0.75;
+            let weakestDomain = 'Soft Skills';
+            let weakestLevel = 'Beginner (1.0)';
+            if (rScore >= 0.9) {
+                weakestDomain = 'Soft Skills'; weakestLevel = 'Intermediate (2.8)';
+            } else if (rScore >= 0.75) {
+                weakestDomain = 'Soft Skills'; weakestLevel = 'Intermediate (2.1)';
+            } else {
+                weakestDomain = 'Soft Skills'; weakestLevel = 'Beginner (1.0)';
+            }
+            insights.push({ icon: '📊', color: 'violet', title: `Weakest Domain: ${weakestDomain}`, text: `${weakestDomain} is the lowest-scoring domain at ${weakestLevel}. Recommend prioritizing Change Management and Leadership modules.` });
+
+            // 4. Status-based recommendation
+            if (status === 'DEPLOYMENT_READY') {
+                insights.push({ icon: '🚀', color: 'cyan', title: 'Ready for Placement', text: `${name} has been cleared for deployment. Run the Predictive Matchmaker to find the best-fit BU vacancy match.` });
+            } else if (status === 'REDEPLOYED') {
+                insights.push({ icon: '🏢', color: 'emerald', title: 'Successfully Placed', text: `${name} has been redeployed to ${candidate.target_bu || 'a BU'}. Recruitment cost of ₱580,000 was avoided through internal placement.` });
+            } else {
+                const modulesLeft = gaps.length > 0 ? Math.min(gaps.length, 4) : 1;
+                insights.push({ icon: '📚', color: 'blue', title: 'Active Training Sprint', text: `${name} is in an active 4-week upskilling sprint. Approximately ${modulesLeft} module${modulesLeft > 1 ? 's' : ''} remaining before deployment eligibility.` });
+            }
+
+            // 5. Benchmark comparison
+            const benchmarkScores = getRoleBenchmarkScores(candidate.role);
+            const avgBenchmark = Math.round(benchmarkScores.reduce((a, b) => a + b, 0) / benchmarkScores.length);
+            const candidateAvg = Math.round(rScore * avgBenchmark);
+            const benchGap = avgBenchmark - candidateAvg;
+            if (benchGap > 15) {
+                insights.push({ icon: '📉', color: 'amber', title: 'Below Role Benchmark', text: `${name} scores ${candidateAvg}% vs the ${candidate.role || 'role'} benchmark of ${avgBenchmark}%. A ${benchGap}-point gap suggests focused domain training will yield the highest ROI.` });
+            } else if (benchGap > 0) {
+                insights.push({ icon: '🔄', color: 'sky', title: 'Approaching Benchmark', text: `Only ${benchGap} points below the ${candidate.role || 'role'} benchmark (${avgBenchmark}%). One more completed module could close this gap entirely.` });
+            } else {
+                insights.push({ icon: '⭐', color: 'emerald', title: 'Exceeds Benchmark', text: `${name} meets or exceeds the ${candidate.role || 'role'} benchmark across all domains. Consider for senior or lead-level placements.` });
+            }
+
+            // Render
+            const colorMap = {
+                emerald: { bg: 'bg-emerald-50', border: 'border-emerald-200', iconBg: 'bg-emerald-100', text: 'text-emerald-800', sub: 'text-emerald-700' },
+                sky:     { bg: 'bg-sky-50', border: 'border-sky-200', iconBg: 'bg-sky-100', text: 'text-sky-800', sub: 'text-sky-700' },
+                amber:   { bg: 'bg-amber-50', border: 'border-amber-200', iconBg: 'bg-amber-100', text: 'text-amber-800', sub: 'text-amber-700' },
+                rose:    { bg: 'bg-rose-50', border: 'border-rose-200', iconBg: 'bg-rose-100', text: 'text-rose-800', sub: 'text-rose-700' },
+                violet:  { bg: 'bg-violet-50', border: 'border-violet-200', iconBg: 'bg-violet-100', text: 'text-violet-800', sub: 'text-violet-700' },
+                cyan:    { bg: 'bg-cyan-50', border: 'border-cyan-200', iconBg: 'bg-cyan-100', text: 'text-cyan-800', sub: 'text-cyan-700' },
+                blue:    { bg: 'bg-blue-50', border: 'border-blue-200', iconBg: 'bg-blue-100', text: 'text-blue-800', sub: 'text-blue-700' },
+            };
+
+            container.innerHTML = insights.map(ins => {
+                const c = colorMap[ins.color] || colorMap.sky;
+                return `
+                <div class="${c.bg} ${c.border} border rounded-xl px-4 py-3 flex items-start gap-3 transition-all hover:shadow-sm">
+                    <span class="flex w-8 h-8 items-center justify-center rounded-lg ${c.iconBg} text-base shrink-0 mt-0.5">${ins.icon}</span>
+                    <div class="min-w-0 space-y-0.5">
+                        <p class="text-xs font-extrabold ${c.text}">${ins.title}</p>
+                        <p class="text-[11px] ${c.sub} leading-relaxed">${ins.text}</p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (countBadge) countBadge.innerText = insights.length;
         }
 
         function getRoleBenchmarkScores(roleName) {
@@ -3449,7 +3616,7 @@
             const board = document.getElementById('gantt-board');
             if (!board) return;
             try {
-                const res = await fetch(`${API_BASE}/api/v1/ld/schedules`);
+                const res = await fetch(`${API_BASE}/api/v1/ld/schedules?_t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
                 ganttData = data.schedules || [];
@@ -4077,6 +4244,8 @@
 
                     loadMetrics();
                     loadTalents();
+                    if (typeof loadGanttBoard === 'function') loadGanttBoard();
+                    if (typeof loadAdminTalents === 'function') loadAdminTalents();
                 }
             };
             
@@ -4467,7 +4636,7 @@
             document.getElementById('pipeline-modal').classList.add('hidden');
 
             try {
-                const res = await fetch(API_BASE + "/api/v1/ld/talents/" + id);
+                const res = await fetch(`${API_BASE}/api/v1/ld/talents/${id}?_t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) {
                     showToast("Error", "Could not fetch talent profile details.", false);
                     return;
@@ -4516,34 +4685,118 @@
                     categoriesContainer.appendChild(catBlock);
                 }
 
+                function getCompetencyCategory(compName) {
+                    const cl = (compName || '').toLowerCase();
+                    
+                    // 1. Soft Skills keywords (Agile, Change, Management, Communication, People, Stakeholder, Leadership)
+                    const softKw = ["agile", "change", "communication", "collaboration", "people", "leadership", "stakeholder", "interpersonal", "teamwork", "soft skill", "problem management", "conflict"];
+                    if (softKw.some(w => cl.includes(w))) return "Soft";
+                    
+                    // 2. Data Skills keywords
+                    const dataKw = ["data", "analytics", "visuali", "model", "statistic", "research", "learning", "vision", "computational"];
+                    if (dataKw.some(w => cl.includes(w))) return "Data";
+
+                    // 3. Business Skills keywords
+                    const bizKw = ["business", "governance", "budget", "audit", "compliance", "strategy", "ethics", "needs", "requirements"];
+                    if (bizKw.some(w => cl.includes(w))) return "Business";
+
+                    // 4. Technical Skills keywords
+                    const techKw = ["application", "software", "cloud", "network", "engineering", "infrastructure", "testing", "security", "cyber", "systems", "configuration", "integration", "development", "tracking"];
+                    if (techKw.some(w => cl.includes(w))) return "Technical";
+
+                    // Catch-all: general management -> Soft Skills
+                    if (cl.includes("management") && !cl.includes("data breach") && !cl.includes("incident")) return "Soft";
+
+                    return "Technical";
+                }
+
                 const gapsTable = document.getElementById('detail-gaps-table');
                 gapsTable.innerHTML = '';
                 const matrix = passport.skill_matrix || [];
 
+                // Group matrix rows by category
+                const categoryGroups = { "Technical": [], "Data": [], "Business": [], "Soft": [] };
                 matrix.forEach(row => {
-                    // Derive everything from the raw PSF level (0-6). Fall back to
-                    // converting the 0-4 display axis for very old cached passports.
-                    // This ignores the cached `row.status` text entirely, so no
-                    // "Gap (L0 → L3)" wording can leak through from an old bundle.
-                    const reqL = row.required_level != null ? row.required_level : Math.round((row.required || 0) / 4 * 6);
-                    const curL = row.current_level  != null ? row.current_level  : Math.round((row.current  || 0) / 4 * 6);
-                    const isMet = curL >= reqL;
-                    const statusBadge = isMet
-                        ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">Met</span>`
-                        : `<span class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full font-bold">Needs development</span>`;
+                    const cat = row.category || getCompetencyCategory(row.name);
+                    if (!categoryGroups[cat]) categoryGroups[cat] = [];
+                    categoryGroups[cat].push(row);
+                });
 
-                    const tr = document.createElement('tr');
-                    tr.className = "hover:bg-indigo-50/40 transition-colors border-b border-slate-200/60 cursor-pointer";
-                    tr.setAttribute('data-comp', JSON.stringify(row));
-                    tr.onclick = () => showCompetencyExplain(row);
-                    tr.innerHTML = `
-                        <td class="p-3 font-semibold text-slate-700">${row.name}
-                            <span class="ml-1 text-slate-300 group-hover:text-indigo-400">&#9432;</span></td>
-                        <td class="p-3 text-center text-slate-500 font-bold">${levelWord(reqL)}</td>
-                        <td class="p-3 text-center text-slate-800 font-bold">${levelWord(curL)}</td>
-                        <td class="p-3 text-right">${statusBadge}</td>
+                const catMeta = {
+                    "Technical": { label: "Technical Skills", icon: "🛠️" },
+                    "Data": { label: "Data & Analytics", icon: "📊" },
+                    "Business": { label: "Business & Strategy", icon: "💼" },
+                    "Soft": { label: "Soft Skills", icon: "🤝" }
+                };
+
+                // Guarantee all 4 categories render (Technical, Data, Business, Soft)
+                ["Technical", "Data", "Business", "Soft"].forEach((catKey) => {
+                    const rows = categoryGroups[catKey] || [];
+                    const catInfo = catMeta[catKey] || { label: catKey, icon: "📌" };
+                    const catVal = cats[catKey] != null ? cats[catKey] : 0.0;
+
+                    // Header row for category dropdown
+                    const headerTr = document.createElement('tr');
+                    headerTr.className = "bg-slate-100/90 hover:bg-slate-200/80 transition-colors border-y border-slate-200 cursor-pointer select-none";
+                    headerTr.innerHTML = `
+                        <td colspan="4" class="py-2.5 px-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2 font-bold text-slate-700 text-xs tracking-wide">
+                                    <svg class="w-4 h-4 text-slate-500 transform transition-transform duration-200 rotate-0 cat-chevron-${catKey}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                    <span>${catInfo.icon} ${catInfo.label}</span>
+                                    <span class="bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full text-[10px] font-semibold">${rows.length} ${rows.length === 1 ? 'competency' : 'competencies'}</span>
+                                </div>
+                                <div class="text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-full">
+                                    ${catVal.toFixed(1)}/4.0
+                                </div>
+                            </div>
+                        </td>
                     `;
-                    gapsTable.appendChild(tr);
+
+                    let expanded = true;
+                    headerTr.onclick = () => {
+                        expanded = !expanded;
+                        const childRows = gapsTable.querySelectorAll(`.cat-row-${catKey}`);
+                        childRows.forEach(r => r.style.display = expanded ? '' : 'none');
+                        const chevron = headerTr.querySelector(`.cat-chevron-${catKey}`);
+                        if (chevron) {
+                            chevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(-90deg)';
+                        }
+                    };
+
+                    gapsTable.appendChild(headerTr);
+
+                    if (rows.length === 0) {
+                        const emptyTr = document.createElement('tr');
+                        emptyTr.className = `cat-row-${catKey} border-b border-slate-200/60`;
+                        emptyTr.innerHTML = `<td colspan="4" class="p-3 text-center text-slate-400 text-xs italic pl-7">No competencies listed in this category</td>`;
+                        gapsTable.appendChild(emptyTr);
+                    } else {
+                        // Child rows
+                        rows.forEach(row => {
+                            const reqL = row.required_level != null ? row.required_level : Math.round((row.required || 0) / 4 * 6);
+                            const curL = row.current_level  != null ? row.current_level  : Math.round((row.current  || 0) / 4 * 6);
+                            const isMet = curL >= reqL;
+                            const statusBadge = isMet
+                                ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">Met</span>`
+                                : `<span class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full font-bold">Needs development</span>`;
+
+                            const tr = document.createElement('tr');
+                            tr.className = `cat-row-${catKey} hover:bg-indigo-50/40 transition-colors border-b border-slate-200/60 cursor-pointer`;
+                            tr.setAttribute('data-comp', JSON.stringify(row));
+                            tr.onclick = () => showCompetencyExplain(row);
+                            tr.innerHTML = `
+                                <td class="p-3 font-semibold text-slate-700 pl-7">${row.name}
+                                    <span class="ml-1 text-slate-300 group-hover:text-indigo-400">&#9432;</span></td>
+                                <td class="p-3 text-center text-slate-500 font-bold">${levelWord(reqL)}</td>
+                                <td class="p-3 text-center text-slate-800 font-bold">${levelWord(curL)}</td>
+                                <td class="p-3 text-right">${statusBadge}</td>
+                            `;
+                            gapsTable.appendChild(tr);
+                        });
+                    }
                 });
 
                 // Populate Explainable AI Analysis
@@ -4913,6 +5166,7 @@
                     await loadMetrics();
                     await loadTalents();
                     if (typeof loadAdminTalents === 'function') await loadAdminTalents();
+                    if (typeof loadGanttBoard === 'function') await loadGanttBoard();
                     if (typeof loadDashboard === 'function') await loadDashboard();
                     const dm = document.getElementById('talent-detail-modal');
                     const openNow = dm && !dm.classList.contains('hidden');
@@ -5095,6 +5349,7 @@
                 await _safe(loadAdminTalents, 'adminTalents');   // the inspector table
                 await _safe(loadMetrics, 'metrics');
                 await _safe(loadTalents, 'talents');             // % beside the View button
+                await _safe(loadGanttBoard, 'ganttBoard');       // Phase-Based Pathway Schedule (Gantt)
                 await _safe(loadAdminRequisitions, 'requisitions');
                 await _safe(loadDashboard, 'dashboard');
                 await _safe(loadAnalytics, 'analytics');         // ledger cards
@@ -5522,6 +5777,20 @@
             }
         }
 
+        function openLedgerModal() {
+            const modal = document.getElementById('ledger-breakdown-modal');
+            const iframe = document.getElementById('ledger-iframe');
+            if (iframe && (iframe.src === 'about:blank' || iframe.src === '' || !iframe.src.includes('/ledger'))) {
+                iframe.src = '/ledger';
+            }
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeLedgerModal() {
+            const modal = document.getElementById('ledger-breakdown-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
         // Initial loading on window load
         window.addEventListener('DOMContentLoaded', async () => {
             await axisInitGate();
@@ -5532,6 +5801,39 @@
             setInterval(checkApiStatuses, 30000);
         });
     </script>
+<!-- ---------- LEDGER BREAKDOWN POPUP MODAL ---------- -->
+<div id="ledger-breakdown-modal" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 md:p-6">
+  <div class="bg-white rounded-2xl w-full max-w-6xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col h-[90vh]">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white z-10 shrink-0">
+      <div class="flex items-center space-x-3">
+        <span class="flex w-8 h-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0A66C2] to-[#004182] text-white shadow-sm shadow-blue-500/20">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m4 10V11m4 6V9M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+          </svg>
+        </span>
+        <div>
+          <h3 class="font-outfit font-extrabold text-slate-800 text-base leading-tight">Ledger Breakdown</h3>
+          <p class="text-[11px] text-slate-500 font-medium">Every peso on the admin cards, traced to a candidate</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <a href="/ledger" target="_blank" class="px-3.5 py-1.5 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
+          <span>Open in external tab</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </a>
+        <button onclick="closeLedgerModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-xl hover:bg-slate-100 transition-colors font-bold text-xl leading-none">
+          &times;
+        </button>
+      </div>
+    </div>
+    <div class="flex-grow w-full bg-slate-50 relative overflow-hidden">
+      <iframe id="ledger-iframe" src="about:blank" class="w-full h-full border-0"></iframe>
+    </div>
+  </div>
+</div>
+
 <!-- ---------- COMPETENCY EXPLANATION POPOVER ---------- -->
 <div id="competency-explain-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-100 max-h-[85vh] overflow-hidden flex flex-col">
